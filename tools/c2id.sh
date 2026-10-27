@@ -38,7 +38,7 @@ out=$2
 # a call, and a return clause is a name or a literal. c2id obeys both now (the
 # umbrella's docs/GAPS.md B6/B7), so the translator and the projects it emits are
 # held to the same language.
-if [[ ! -x $c2id_bin ]]; then
+if [[ ! -x $c2id_bin || -n $(find "$here/c2id" -name '*.id' -newer "$c2id_bin" -print -quit) ]]; then
     mkdir -p "$(dirname "$c2id_bin")"
     echo "c2id: building the compiler from c2id/ ..." >&2
     "$idc" "$here/c2id" -o "$c2id_bin" >&2
