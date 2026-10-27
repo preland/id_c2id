@@ -25,5 +25,5 @@ blk0(word fp) {
   poke32(fp + 16, 0);
   poke32(fp + 24, 1);
 } return word 1;
-given lo_frame_fixture ((import lfp)):(1) then lo_read_t:(0)
-given lo_frame_fixture ((import lfp)):(1) then lo_read_i:(1)
+given lo_frame_fixture ((import lfp)):(1) then lo_read_at(16):(0)
+given lo_frame_fixture ((import lfp)):(1) then lo_read_at(24):(1)

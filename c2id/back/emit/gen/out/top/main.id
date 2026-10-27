@@ -26,3 +26,13 @@ given boot_a given boot_b stdin "int main(void) { return nosuch(); }" ():() then
 given boot_a given boot_b stdin "int main(void) { return missing(); }" ():() then eprints:("error: 1 function(s) called here are neither defined in this program nor provided by the c2id runtime:\n  missing  first called at :1\nc2id: 1 refusal(s); nothing was written\n")
 given boot_a given boot_b stdin "int x;" ():() then calls parse_one:[1] then eprints:("")
 given boot_a given boot_b stdin "" ():() then calls parse_one:[0]
+
+mg_dispatch(int argc, string[] argv) {
+  if(argc >= 2 && argv[1] == "--merge") {
+    mg_main();
+  } else {
+    run();
+  }
+} return void;
+stdin "ab\n" (2, ["c2id", "--merge"]):() then prints:("ab\n")
+given boot_a given boot_b stdin "int x;" (1, ["c2id"]):() then calls parse_one:[1]

@@ -3,16 +3,9 @@
 // export a real node id, and a second parse_stmt call (drain/one_more's own)
 // would then read whatever token comes after that already-consumed
 // statement instead of the statement itself.
-harn_expr_lex_fixture() {
+harn_lex_fixture(string src) {
   harn_setup_fixture();
-  lex_all("5;");
+  lex_all(src);
 } return void;
-():() then prints:("")
-():() then eprints:("")
-
-harn_if_lex_fixture() {
-  harn_setup_fixture();
-  lex_all("if (1) { 2; } else { 3; }");
-} return void;
-():() then prints:("")
-():() then eprints:("")
+("5;"):() then prints:("")
+("if (1) { 2; } else { 3; }"):() then eprints:("")

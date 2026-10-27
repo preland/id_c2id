@@ -47,13 +47,3 @@ mg_main() {
 } return void;
 stdin "x\n" ():() then prints:("x\n")
 stdin "" ():() then prints:("")
-
-mg_dispatch(int argc, string[] argv) {
-  if(argc >= 2 && argv[1] == "--merge") {
-    mg_main();
-  } else {
-    run();
-  }
-} return void;
-stdin "ab\n" (2, ["c2id", "--merge"]):() then prints:("ab\n")
-given boot_a given boot_b stdin "int x;" (1, ["c2id"]):() then calls parse_one:[1]

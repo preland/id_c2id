@@ -1,0 +1,42 @@
+// Parenthesis scans over operand text for diff_walk. A pointer difference
+// whose left operand is `((q + k1) + k2)` cannot be matched by prefix alone,
+// so the text is peeled one `+ k` at a time; every scan here counts depth so a
+// `)` that closes an inner group is never mistaken for the one that ends the
+// whole operand.
+diff_is(string dis, int dii, int dic) {
+  int dir = 0;
+  if(character_code_at(dis, dii) == dic) {
+    dir = 1;
+  }
+} return int dir;
+("(a)", 0, 40):(1)
+("(a)", 1, 40):(0)
+
+diff_close_from(string dcs, int dci, int dcd) {
+  int dcr = -1;
+  while(dcr < 0 && dci < len(dcs)) {
+    dcd = dcd + diff_is(dcs, dci, 40) - diff_is(dcs, dci, 41);
+    if(dcd == 0) {
+      dcr = dci;
+    }
+    dci = dci + 1;
+  }
+} return int dcr;
+("(a)", 0, 0):(2)
+("((a) + (b))", 0, 0):(10)
+("(a) + (b)", 0, 0):(2)
+("", 0, 0):(-1)
+
+diff_split_from(string dss, int dsi, int dsd) {
+  int dsr = -1;
+  while(dsi < len(dss)) {
+    dsd = dsd + diff_is(dss, dsi, 40) - diff_is(dss, dsi, 41);
+    if(dsd == 1 && string_equals_at(dss, dsi, " + ") == 1) {
+      dsr = dsi;
+    }
+    dsi = dsi + 1;
+  }
+} return int dsr;
+("(fp + 4)", 0, 0):(3)
+("((fp + 384) + 16)", 0, 0):(11)
+("(fp)", 0, 0):(-1)

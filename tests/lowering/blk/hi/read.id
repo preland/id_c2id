@@ -1,10 +1,14 @@
 // Read-back witnesses for the frame lo_frame_fixture builds, since a block's
 // return value alone never surfaces what it wrote to fp+16 or fp+0.
-lo_read_t() {
-  word x = peek32((import lfp) + 16);
+// Takes the frame offset: t is fp+16, the local `i` is fp+24, and blk1's
+// dispatch and blk3's own return value never surface either directly.
+lo_read_at(word slot_off) {
+  word x = peek32((import lfp) + slot_off);
 } return word x;
-given lo_frame_fixture ():(9000)
-given lo_after_blk0_fixture ():(0)
+given lo_frame_fixture (16):(9000)
+given lo_after_blk0_fixture (16):(0)
+given lo_frame_fixture (24):(9001)
+given lo_after_blk0_fixture (24):(1)
 
 lo_read_ret() {
   word x = peek64((import lfp));

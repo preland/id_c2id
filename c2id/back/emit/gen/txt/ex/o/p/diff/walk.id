@@ -1,0 +1,41 @@
+// Folds `p - q` when p is q plus several left-nested offsets
+// (`(((fp + 384) + 16) + 16)` against `(fp + 384)`): diff_off matches one
+// offset by prefix, so the outermost offset is peeled into an accumulator and
+// the rest retried until the prefix matches or nothing is left to peel.
+diff_walk(string dwl, string dwr, string dwa) {
+  string dwk = "";
+  while(dwl != "" && dwk == "") {
+    dwk = diff_off(dwl, dwr);
+    dwa = diff_acc(dwl, dwa, dwk);
+    dwl = diff_lhs(dwl);
+  }
+  dwk = diff_join(dwk, dwa);
+} return string dwk;
+("(((fp + 384) + 16) + 16)", "(fp + 384)", ""):("(16 + 16)")
+("((fp + 384) + 16)", "(fp + 384)", ""):("16")
+("((((fp + 1) + 2) + 3) + 4)", "(fp + 1)", ""):("(2 + 3 + 4)")
+("(fp + 8)", "(fp + 4)", ""):("")
+
+diff_acc(string dal, string daa, string dak) {
+  string dar = daa;
+  if(dak == "") {
+    string dah = diff_rhs(dal);
+    dar = dah;
+    if(daa != "") {
+      dar = dah + " + " + daa;
+    }
+  }
+} return string dar;
+("((fp + 4) + 8)", "", ""):("8")
+("((fp + 4) + 8)", "16", ""):("8 + 16")
+("x", "16", "3"):("16")
+
+diff_join(string djk, string dja) {
+  string djr = djk;
+  if(djk != "" && dja != "") {
+    djr = "(" + djk + " + " + dja + ")";
+  }
+} return string djr;
+("16", "16"):("(16 + 16)")
+("16", ""):("16")
+("", "16"):("")

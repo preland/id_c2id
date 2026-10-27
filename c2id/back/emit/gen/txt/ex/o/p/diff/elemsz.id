@@ -10,12 +10,27 @@ given txt_fixture (0):(4) then calls elem_ty:(0)
 given txt_fixture (1):(4) then calls elem_ty:(0)
 
 // One pair of parentheses off an operand that has two, so diff_off2 can retry
-// the fold on operands that `&a[i]` wrapped twice.
+// the fold on operands that `&a[i]` wrapped twice. The inner text must itself
+// be one whole group: `((a) + (b))` has "((" and "))" at its ends but its
+// outer pair wraps a sum, and stripping it would leave `(a) + (b)`.
 diff_unwrap(string dfw) {
   string dfu = dfw;
-  if(string_starts_with(dfw, "((") == 1 && string_ends_with(dfw, "))") == 1) {
-    dfu = str_sub(dfw, 1, len(dfw) - 2);
+  string dfin = diff_inner(dfw);
+  if(string_starts_with(dfin, "(") == 1 && diff_close_from(dfin, 0, 0) == len(dfin) - 1) {
+    dfu = dfin;
   }
 } return string dfu;
 ("((fp + 4))"):("(fp + 4)")
 ("(fp + 4)"):("(fp + 4)")
+("((a) + (b))"):("((a) + (b))")
+("((a) + b)"):("((a) + b)")
+("(((a) + (b)))"):("((a) + (b))")
+
+diff_inner(string dfw) {
+  string dfq = "";
+  if(len(dfw) > 3 && string_starts_with(dfw, "(") == 1 && string_ends_with(dfw, ")") == 1) {
+    dfq = str_sub(dfw, 1, len(dfw) - 2);
+  }
+} return string dfq;
+("((fp + 4))"):("(fp + 4)")
+("a"):("")

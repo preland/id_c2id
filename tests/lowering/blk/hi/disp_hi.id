@@ -14,8 +14,8 @@ blk3(word fp) {
   word t0 = peek32(fp + 24);
   poke32(fp + 24, t0 + 1);
 } return word 1;
-given lo_frame_fixture ((import lfp)):(1) then lo_read_i:(9002)
-given lo_after_blk0_fixture ((import lfp)):(1) then lo_read_i:(2)
+given lo_frame_fixture ((import lfp)):(1) then lo_read_at(24):(9002)
+given lo_after_blk0_fixture ((import lfp)):(1) then lo_read_at(24):(2)
 
 // return t
 blk4(word fp) {

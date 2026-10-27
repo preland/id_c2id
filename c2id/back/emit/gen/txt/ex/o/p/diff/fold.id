@@ -13,16 +13,22 @@ diff_txt(string dfl, string dfr) {
 ("((fp + 69) + (3 * 5))", "(fp + 69)"):("(3 * 5)")
 ("((fp + 192) + 16)", "(fp + 192)"):("16")
 ("(((fp + 69) + (3 * 5)))", "((fp + 69))"):("(3 * 5)")
+("(((fp + 384) + 16) + 16)", "(fp + 384)"):("(16 + 16)")
 ("(fp + 8)", "(fp + 4)"):("((fp + 8) - (fp + 4))")
 ("(fp + 4)", "(fp + 4)"):("((fp + 4) - (fp + 4))")
 
 diff_off2(string dfl, string dfr) {
-  string dfk = diff_off(dfl, dfr);
+  string dfk = diff_walk(dfl, dfr, "");
   if(dfk == "") {
-    dfk = diff_off(diff_unwrap(dfl), diff_unwrap(dfr));
+    dfk = diff_walk(diff_unwrap(dfl), diff_unwrap(dfr), "");
+  }
+  if(dfk == "") {
+    dfk = diff_walk(diff_unwrap(dfl), diff_inner(dfr), "");
   }
 } return string dfk;
+("(((fp + 384 + 16) + 16))", "(fp + 384)"):("(16 + 16)")
 ("((fp + 69) + (3 * 5))", "(fp + 69)"):("(3 * 5)")
+("(((fp + 384) + 16) + 16)", "(fp + 384)"):("(16 + 16)")
 ("(((fp + 192) + 16))", "((fp + 192))"):("16")
 ("(fp + 8)", "(fp + 4)"):("")
 

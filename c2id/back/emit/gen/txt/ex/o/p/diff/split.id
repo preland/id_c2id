@@ -1,0 +1,33 @@
+// Splits `(X + k)` at its outermost sum so diff_walk can fold X against the
+// other operand and carry k along. The split refuses text whose first group
+// closes before the end (`(a) + (b)`): that is two operands, not one sum.
+diff_split(string dpt) {
+  int dpp = diff_split_from(dpt, 0, 0);
+  if(diff_close_from(dpt, 0, 0) != len(dpt) - 1) {
+    dpp = -1;
+  }
+} return int dpp;
+("((fp + 384) + 16)"):(11)
+("(fp + 4)"):(3)
+("(a + b) + (c)"):(-1)
+("x"):(-1)
+
+diff_lhs(string dlt) {
+  string dlx = "";
+  int dlp = diff_split(dlt);
+  if(dlp > 0) {
+    dlx = str_sub(dlt, 1, dlp - 1);
+  }
+} return string dlx;
+("((fp + 384) + 16)"):("(fp + 384)")
+("x"):("")
+
+diff_rhs(string drt) {
+  string drx = "";
+  int drp = diff_split(drt);
+  if(drp > 0) {
+    drx = str_sub(drt, drp + 3, len(drt) - drp - 4);
+  }
+} return string drx;
+("((fp + 384) + 16)"):("16")
+("x"):("")
