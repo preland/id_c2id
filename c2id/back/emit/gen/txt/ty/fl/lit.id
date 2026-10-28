@@ -13,8 +13,10 @@ fl_lit_txt(string op) {
     flv = name_val("cfl_rnd32(" + flv + ")");
   }
 } return string flv;
-given txt_fixture given pend_setup ("1.5"):("t0") then (import pend)[0]:("word t0 = bits_of_float(1.5);")
-given txt_fixture given pend_setup ("2.5f"):("t1") then (import pend)[1]:("word t1 = cfl_rnd32(t0);")
+given txt_fixture {
+  given pend_setup ("1.5"):("t0") then (import pend)[0]:("word t0 = bits_of_float(1.5);")
+  given pend_setup ("2.5f"):("t1") then (import pend)[1]:("word t1 = cfl_rnd32(t0);")
+}
 
 fl_blen(string raw) {
   int n = len(raw);

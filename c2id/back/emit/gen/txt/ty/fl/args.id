@@ -12,8 +12,10 @@ fl_args(int id) {
     fl_args_run(ids, (import nl)[ft]);
   }
 } return void;
-given boot_a given boot_b given lexfix given tu_load given fl_call_fixture stdin "double g(double x);" ((import flck)):() then len((import nk)):(13)
-given boot_a given boot_b given lexfix given tu_load given fl_call_fixture stdin "int g(int x);" ((import flck)):() then len((import nk)):(12)
+given boot_a {
+  given boot_b given lexfix given tu_load given fl_call_fixture stdin "double g(double x);" ((import flck)):() then len((import nk)):(13)
+  given boot_b given lexfix given tu_load given fl_call_fixture stdin "int g(int x);" ((import flck)):() then len((import nk)):(12)
+}
 
 fl_fnty(int callee) {
   int ct = ex_ty(callee);
@@ -26,5 +28,7 @@ fl_fnty(int callee) {
     f = 0 - 1;
   }
 } return int f;
-given boot_a given boot_b given lexfix given tu_load given fl_call_fixture stdin "double g(double x);" ((import flcg)):(8)
-given boot_a given boot_b given lexfix given tu_load given fl_call_fixture stdin "int g;" ((import flcg)):(-1)
+given boot_a {
+  given boot_b given lexfix given tu_load given fl_call_fixture stdin "double g(double x);" ((import flcg)):(8)
+  given boot_b given lexfix given tu_load given fl_call_fixture stdin "int g;" ((import flcg)):(-1)
+}

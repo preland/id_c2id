@@ -3,8 +3,10 @@ parse_special(int[] pos, int k) {
   advance(pos);
   int id = parse_special1(pos, k);
 } return int id;
-given boot_a given lexfix stdin "( x );" ([0], 0):(0)
-given boot_a given ty_setup given lexfix stdin "( 1 , 2 , 3 );" ([0], 1):(1)
+given boot_a {
+  given lexfix stdin "( x );" ([0], 0):(0)
+  given ty_setup given lexfix stdin "( 1 , 2 , 3 );" ([0], 1):(1)
+}
 
 parse_special1(int[] pos, int k) {
   int id = 0;
@@ -14,8 +16,10 @@ parse_special1(int[] pos, int k) {
     id = parse_special2(pos, k);
   }
 } return int id;
-given boot_a given lexfix stdin "x ) ;" ([0], 0):(0)
-given boot_a given ty_setup given lexfix stdin "1 , 2 , 3 ) ;" ([0], 1):(1)
+given boot_a {
+  given lexfix stdin "x ) ;" ([0], 0):(0)
+  given ty_setup given lexfix stdin "1 , 2 , 3 ) ;" ([0], 1):(1)
+}
 
 parse_special2(int[] pos, int k) {
   int id = 0;
@@ -25,5 +29,7 @@ parse_special2(int[] pos, int k) {
     id = bi_compat(pos);
   }
 } return int id;
-given boot_a given ty_setup given lexfix stdin "1 , 2 , 3 );" ([0], 1):(1)
-given boot_a given ty_setup given lexfix stdin "int , long );" ([0], 2):(2)
+given boot_a {
+  given ty_setup given lexfix stdin "1 , 2 , 3 );" ([0], 1):(1)
+  given ty_setup given lexfix stdin "int , long );" ([0], 2):(2)
+}

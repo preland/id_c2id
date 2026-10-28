@@ -8,8 +8,10 @@ tof_free(int tf_id) {
     tf_n = tof_free_at(tf_id, (import nk)[tf_id]);
   }
 } return int tf_n;
-given boot_a given boot_b given lexfix given tu_load stdin "int g; int f(void) { return g + 1; }" (10):(0)
-given boot_a given boot_b given lexfix given tu_load stdin "int g; int f(void) { return h; }" (10):(1)
+given boot_a {
+  given boot_b given lexfix given tu_load stdin "int g; int f(void) { return g + 1; }" (10):(0)
+  given boot_b given lexfix given tu_load stdin "int g; int f(void) { return h; }" (10):(1)
+}
 
 tof_free_at(int ta_id, string ta_kn) {
   int ta_n = 0;
@@ -19,8 +21,10 @@ tof_free_at(int ta_id, string ta_kn) {
     ta_n = tof_free_nv(ta_id, ta_kn);
   }
 } return int ta_n;
-given boot_a given boot_b given lexfix given tu_load stdin "int g; int f(void) { return g; }" (10, "var"):(0)
-given boot_a given boot_b given lexfix given tu_load stdin "int g; int f(void) { return g; }" (10, "decl"):(1)
+given boot_a {
+  given boot_b given lexfix given tu_load stdin "int g; int f(void) { return g; }" (10, "var"):(0)
+  given boot_b given lexfix given tu_load stdin "int g; int f(void) { return g; }" (10, "decl"):(1)
+}
 
 tof_name_bad(string tb_name) {
   int tb_n = 1;
@@ -28,5 +32,7 @@ tof_name_bad(string tb_name) {
     tb_n = 0;
   }
 } return int tb_n;
-given boot_a given boot_b given lexfix given tu_load stdin "int g;" ("g"):(0)
-given boot_a given boot_b given lexfix given tu_load given list_string_insert((import lnames), 0, "g") stdin "int g;" ("g"):(1)
+given boot_a {
+  given boot_b given lexfix given tu_load stdin "int g;" ("g"):(0)
+  given boot_b given lexfix given tu_load given list_string_insert((import lnames), 0, "g") stdin "int g;" ("g"):(1)
+}

@@ -5,9 +5,11 @@ cl_branch(int cb_id, string cb_kn, int cb_brk, int cb_cont) {
     cl_scan_list((import nm)[cb_id], cb_brk, cb_cont);
   }
 } return void;
-given cl_fix (7, "block", 0, 0):() then (import nk)[4]:("block")
-given cl_fix (10, "if", 0, 0):() then (import nk)[5]:("block")
-given cl_fix (10, "block", 0, 0):() then (import nk)[5]:("continue")
+given cl_fix {
+  (7, "block", 0, 0):() then (import nk)[4]:("block")
+  (10, "if", 0, 0):() then (import nk)[5]:("block")
+  (10, "block", 0, 0):() then (import nk)[5]:("continue")
+}
 
 // A loop body is one level deeper for break and continue, a switch body for break
 // only; any other statement is a jump or a label itself (cl_exit).
@@ -20,9 +22,11 @@ cl_loops(int cp_id, string cp_kn, int cp_brk, int cp_cont) {
     cl_switch(cp_id, cp_kn, cp_brk, cp_cont);
   }
 } return void;
-given cl_fix (8, "while", 0, 0):() then (import nk)[4]:("break")
-given cl_fix (11, "for", 0, 0):() then (import nk)[4]:("break")
-given cl_fix (8, "xx", 0, 0):() then (import nk)[4]:("break")
+given cl_fix {
+  (8, "while", 0, 0):() then (import nk)[4]:("break")
+  (11, "for", 0, 0):() then (import nk)[4]:("break")
+  (8, "xx", 0, 0):() then (import nk)[4]:("break")
+}
 
 cl_switch(int cw_id, string cw_kn, int cw_brk, int cw_cont) {
   if(cw_kn == "switch") {
@@ -31,5 +35,7 @@ cl_switch(int cw_id, string cw_kn, int cw_brk, int cw_cont) {
     cl_exit(cw_id, cw_kn, cw_brk, cw_cont);
   }
 } return void;
-given cl_fix (9, "switch", 0, 0):() then (import nk)[4]:("break") then (import nk)[5]:("block")
-given cl_fix (4, "break", 0, 0):() then (import nk)[4]:("block")
+given cl_fix {
+  (9, "switch", 0, 0):() then (import nk)[4]:("break") then (import nk)[5]:("block")
+  (4, "break", 0, 0):() then (import nk)[4]:("block")
+}

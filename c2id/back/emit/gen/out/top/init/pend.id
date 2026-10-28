@@ -25,5 +25,7 @@ pend_setup() {
 pend_reset() {
   integer_list_set((import pendn), 0, 0);
 } return void;
-given pend_setup given pend_grow_fixture ():() then (import pendn)[0]:(0)
-given pend_setup ():() then (import pendn)[0]:(0)
+given pend_setup {
+  given pend_grow_fixture ():() then (import pendn)[0]:(0)
+  ():() then (import pendn)[0]:(0)
+}

@@ -4,8 +4,10 @@ go() {
   lex_all(src);
   drain([0], 0);
 } return void;
-given harn_setup_fixture stdin "5;\n" ():() then prints:("0: (expr  a6)\n")
-given harn_setup_fixture stdin "" ():() then calls drain:[1]
+given harn_setup_fixture {
+  stdin "5;\n" ():() then prints:("0: (expr  a6)\n")
+  stdin "" ():() then calls drain:[1]
+}
 
 drain(int[] pos, int n) {
   while(cur_kind(pos) != "eof") {

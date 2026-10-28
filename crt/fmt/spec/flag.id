@@ -5,8 +5,10 @@ scan_flags(word fmt, word[] st, word[] fs) {
     c = peek8(fmt + st[0]);
   }
 } return void;
-given crt_fmt_fixture ((import fmtbuf), [0], [0, 0, 0, 0, 0]):((import fmtbuf), [2], [0, 1, 1, 0, 0])
-given crt_fmt_fixture ((import fmtbuf), [2], [0, 0, 0, 0, 0]):((import fmtbuf), [2], [0, 0, 0, 0, 0])
+given crt_fmt_fixture {
+  ((import fmtbuf), [0], [0, 0, 0, 0, 0]):((import fmtbuf), [2], [0, 1, 1, 0, 0])
+  ((import fmtbuf), [2], [0, 0, 0, 0, 0]):((import fmtbuf), [2], [0, 0, 0, 0, 0])
+}
 
 // The flags: '-' '0' '+' ' ' and '#'.
 is_flag(word c) {

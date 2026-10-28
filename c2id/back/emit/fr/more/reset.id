@@ -2,8 +2,10 @@ bump_size(int off, int sz) {
   push((import lvwid), sz);
   integer_list_set((import frsz), 0, off + sz);
 } return void;
-given init_frame given init_frame2 (8, 4):() then (import frsz)[0]:(12)
-given init_frame given init_frame2 (8, 12):() then (import frsz)[0]:(20)
+given init_frame {
+  given init_frame2 (8, 4):() then (import frsz)[0]:(12)
+  given init_frame2 (8, 12):() then (import frsz)[0]:(20)
+}
 
 // Start a new function. `id` lists have no clear operation, so they are
 // emptied by popping.

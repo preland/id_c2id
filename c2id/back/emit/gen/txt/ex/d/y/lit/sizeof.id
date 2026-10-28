@@ -5,8 +5,10 @@ sizeof_sz(int id) {
   int ty = sizeof_ty(id);
   int sz = sizeof_meas(id, ty);
 } return int sz;
-given txt_fixture (0):(4)
-given txt_fixture (1):(4) then calls ex_ty:(4)
+given txt_fixture {
+  (0):(4)
+  (1):(4) then calls ex_ty:(4)
+}
 
 sizeof_ty(int id) {
   int ty = (import nb)[id];
@@ -15,8 +17,10 @@ sizeof_ty(int id) {
     ty = ex_ty(a);
   }
 } return int ty;
-given txt_fixture (1):(0) then calls ex_ty:(4)
-given txt_fixture (5):(0)
+given txt_fixture {
+  (1):(0) then calls ex_ty:(4)
+  (5):(0)
+}
 
 sizeof_meas(int id, int ty) {
   int sz = type_size(ty);
@@ -24,5 +28,7 @@ sizeof_meas(int id, int ty) {
     sz = type_align(ty);
   }
 } return int sz;
-given tynode_fix (0, 3):(12)
-given tynode_fix given string_list_set((import ns), 0, "align") (0, 3):(4)
+given tynode_fix {
+  (0, 3):(12)
+  given string_list_set((import ns), 0, "align") (0, 3):(4)
+}

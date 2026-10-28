@@ -9,8 +9,10 @@ mark_static(int[] l, int st0) {
     i = i + 1;
   }
 } return void;
-given boot_a given exprfix stdin "static x;" ([0], 0):() then (import nt)[0]:("static")
-given boot_a given exprfix stdin "x;" ([0], 0):() then (import nt)[0]:("")
+given boot_a {
+  given exprfix stdin "static x;" ([0], 0):() then (import nt)[0]:("static")
+  given exprfix stdin "x;" ([0], 0):() then (import nt)[0]:("")
+}
 
 // 1 when `static` comes before the first declarator, scanning the tokens from st0.
 static_head(int st0) {
@@ -23,7 +25,9 @@ static_head(int st0) {
     k = k + 1;
   }
 } return int hit;
-given lexfix stdin "static int x;" (0):(1)
-given lexfix stdin "int static x;" (0):(1)
-given lexfix stdin "int x = static_y;" (0):(0)
+given lexfix {
+  stdin "static int x;" (0):(1)
+  stdin "int static x;" (0):(1)
+  stdin "int x = static_y;" (0):(0)
+}
 

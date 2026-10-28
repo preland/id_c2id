@@ -3,8 +3,10 @@ su_head(int[] pos) {
   advance(pos);
   skip_attrs(pos);
 } return int un;
-given lexfix stdin "union x" ([0]):(1)
-given lexfix stdin "struct x" ([0]):(0)
+given lexfix {
+  stdin "union x" ([0]):(1)
+  stdin "struct x" ([0]):(0)
+}
 
 // A registered tag, "struct foo" -> 5, for rec_look's found branch.
 struct_foo_fix() {

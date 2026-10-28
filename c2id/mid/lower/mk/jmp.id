@@ -14,8 +14,10 @@ lower_jmp(int e) {
     r = lower_setjmp(e);
   }
 } return int r;
-given low_fix given exprfix stdin "setjmp(x);" ((import extop)):(22)
-given low_fix given exprfix stdin "f(x);" ((import extop)):((import extop)) then len((import bkind)):(1)
+given low_fix {
+  given exprfix stdin "setjmp(x);" ((import extop)):(22)
+  given exprfix stdin "f(x);" ((import extop)):((import extop)) then len((import bkind)):(1)
+}
 
 lower_setjmp(int e) {
   int[] args = (import nl)[e];
@@ -32,8 +34,10 @@ lower_setjmp(int e) {
 } chain (int e) {
   jmp_split(cn, rb);
 } return int t;
-given low_fix given exprfix stdin "setjmp(x);" ((import extop)):(22) then (import sjf)[0]:(1)
-given low_fix given exprfix stdin "setjmp(x);" ((import extop)):(22) then len((import bkind)):(2)
+given low_fix {
+  given exprfix stdin "setjmp(x);" ((import extop)):(22) then (import sjf)[0]:(1)
+  given exprfix stdin "setjmp(x);" ((import extop)):(22) then len((import bkind)):(2)
+}
 
 jmp_split(int cn, int rb) {
   effect_stmt(cn);
@@ -43,5 +47,7 @@ jmp_split(int cn, int rb) {
   set_cur(rb);
   integer_list_set((import sjf), 0, 1);
 } return void;
-given low_fix given push_bterm (6, 1):() then (import sjf)[0]:(1)
-given low_fix given push_bterm (6, 1):() then (import bsa)[0]:(1)
+given low_fix {
+  given push_bterm (6, 1):() then (import sjf)[0]:(1)
+  given push_bterm (6, 1):() then (import bsa)[0]:(1)
+}

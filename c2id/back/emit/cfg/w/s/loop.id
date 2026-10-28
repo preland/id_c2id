@@ -15,8 +15,10 @@ walk_stmt4(int id) {
     walk_stmt5(id);
   }
 } return void;
-given walk_ast_fixture (9):() then calls do_for:(9)
-given walk_ast_fixture (5):() then calls walk_stmt5:(5)
+given walk_ast_fixture {
+  (9):() then calls do_for:(9)
+  (5):() then calls walk_stmt5:(5)
+}
 
 walk_stmt5(int id) {
   if((import nk)[id] == "dowhile") {

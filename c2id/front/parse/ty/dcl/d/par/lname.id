@@ -4,14 +4,18 @@
 lname_add(string ln_name) {
   push((import lnames), ln_name);
 } return void;
-given init_nodes4 ("a"):() then (import lnames):(["a"])
-given init_nodes4 given lname_add("a") ("b"):() then len((import lnames)):(2)
+given init_nodes4 {
+  ("a"):() then (import lnames):(["a"])
+  given lname_add("a") ("b"):() then len((import lnames)):(2)
+}
 
 lnames_reset() {
   while(len((import lnames)) > 0) {
     pop((import lnames));
   }
 } return void;
-given init_nodes4 given lname_add("a") ():() then len((import lnames)):(0)
-given init_nodes4 ():() then len((import lnames)):(0)
+given init_nodes4 {
+  given lname_add("a") ():() then len((import lnames)):(0)
+  ():() then len((import lnames)):(0)
+}
 

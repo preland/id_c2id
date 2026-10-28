@@ -8,8 +8,10 @@ fold_bin(int[] pos, int lvl, int left) {
   advance(pos);
   int id = bin_node(pos, lvl, left, op);
 } return int id;
-given boot_a given lexfix stdin "+ 2" ([0], 8, 0):(1)
-given boot_a given lexfix stdin "- 3" ([0], 8, 5):(1)
+given boot_a {
+  given lexfix stdin "+ 2" ([0], 8, 0):(1)
+  given lexfix stdin "- 3" ([0], 8, 5):(1)
+}
 
 // The precedence level of a binary operator token, or -1 for anything else --
 // so `)`, `;`, `?`, `:` and `,` all fall out of the ladder on their own.

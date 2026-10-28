@@ -9,10 +9,12 @@ rec_of(int id) {
     ty = elem_ty(ty);
   }
 } return int ty;
-given txt_fixture given ty_setup given string_list_set((import nk), 1, "str") given integer_list_set((import na), 0, 1) given string_list_set((import nt), 0, "->") (0):(4)
-given txt_fixture given ty_setup given string_list_set((import nk), 1, "str") given integer_list_set((import na), 0, 1) given string_list_set((import nt), 0, ".") (0):(5)
-given txt_fixture given ty_setup (0):(0)
-given txt_fixture given ty_setup (5):(0)
+given txt_fixture {
+  given ty_setup given string_list_set((import nk), 1, "str") given integer_list_set((import na), 0, 1) given string_list_set((import nt), 0, "->") (0):(4)
+  given ty_setup given string_list_set((import nk), 1, "str") given integer_list_set((import na), 0, 1) given string_list_set((import nt), 0, ".") (0):(5)
+  given ty_setup (0):(0)
+  given ty_setup (5):(0)
+}
 
 // member_type answers -1 for a member the layout pass never saw, which
 // happens when the base's type could not be worked out. `int` keeps the

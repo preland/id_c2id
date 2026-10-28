@@ -80,13 +80,17 @@ tok_last() {
     tk = 0;
   }
 } return int tk;
-given boot_a ():(0)
-given boot_a given integer_list_set((import curtk), 0, 5) ():(4)
+given boot_a {
+  ():(0)
+  given integer_list_set((import curtk), 0, 5) ():(4)
+}
 
 // Whether a `...` ended the parameter list being made; reading it clears it.
 dots_take() {
   int dv = (import dots)[0];
   integer_list_set((import dots), 0, 0);
 } return int dv;
-given init_nodes4 given integer_list_set((import dots), 0, 1) ():(1) then (import dots)[0]:(0)
-given init_nodes4 ():(0)
+given init_nodes4 {
+  given integer_list_set((import dots), 0, 1) ():(1) then (import dots)[0]:(0)
+  ():(0)
+}

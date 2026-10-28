@@ -12,9 +12,11 @@ chk_all() {
   chk_gasm();
   unres_flush();
 } return void;
-given boot_a given boot_b given lexfix given tu_load given reach_all stdin "int main(void) { return nosuch(1); }" ():() then (import dgmsg):(["error: 1 function(s) called here are neither defined in this program nor provided by the c2id runtime:\n  nosuch  first called at :1"])
-given boot_a given boot_b given lexfix given tu_load given reach_all stdin "int main(void) { return 0; }" ():() then len((import dgmsg)):(0)
-given boot_a given boot_b given lexfix given tu_load given reach_all stdin "int missing(int); int (*tbl[])(int) = { missing }; int main(void) { int missing = 0; return missing; }" ():() then (import unres):(["missing"])
+given boot_a {
+  given boot_b given lexfix given tu_load given reach_all stdin "int main(void) { return nosuch(1); }" ():() then (import dgmsg):(["error: 1 function(s) called here are neither defined in this program nor provided by the c2id runtime:\n  nosuch  first called at :1"])
+  given boot_b given lexfix given tu_load given reach_all stdin "int main(void) { return 0; }" ():() then len((import dgmsg)):(0)
+  given boot_b given lexfix given tu_load given reach_all stdin "int missing(int); int (*tbl[])(int) = { missing }; int main(void) { int missing = 0; return missing; }" ():() then (import unres):(["missing"])
+}
 
 chk_loop(int i, int n) {
   while(i < n) {
@@ -22,8 +24,10 @@ chk_loop(int i, int n) {
     i = i + 1;
   }
 } return void;
-given boot_a given boot_b given lexfix given tu_load given reach_all stdin "int main(void) { return nosuch(1); }" (0, 1):() then len((import unres)):(1)
-given boot_a given boot_b given lexfix given tu_load given reach_all stdin "int main(void) { return nosuch(1); }" (0, 0):() then len((import unres)):(0)
+given boot_a {
+  given boot_b given lexfix given tu_load given reach_all stdin "int main(void) { return nosuch(1); }" (0, 1):() then len((import unres)):(1)
+  given boot_b given lexfix given tu_load given reach_all stdin "int main(void) { return nosuch(1); }" (0, 0):() then len((import unres)):(0)
+}
 
 // Function i is checked only if the program can reach it, as it is emitted only then.
 chk_reached(int i) {
@@ -31,5 +35,7 @@ chk_reached(int i) {
     chk_one(i);
   }
 } return void;
-given boot_a given boot_b given lexfix given tu_load given reach_all stdin "int main(void) { return nosuch(1); }" (0):() then len((import unres)):(1)
-given boot_a given boot_b given lexfix given tu_load given reach_init(1) stdin "int main(void) { return nosuch(1); }" (0):() then len((import unres)):(0)
+given boot_a {
+  given boot_b given lexfix given tu_load given reach_all stdin "int main(void) { return nosuch(1); }" (0):() then len((import unres)):(1)
+  given boot_b given lexfix given tu_load given reach_init(1) stdin "int main(void) { return nosuch(1); }" (0):() then len((import unres)):(0)
+}

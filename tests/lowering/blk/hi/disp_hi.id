@@ -6,8 +6,10 @@ disp_hi(word fp, word pc) {
     nxt = blk4(fp);
   }
 } return word nxt;
-given lo_frame_fixture ((import lfp), 3):(1) then calls blk3:[1] then calls blk4:[0]
-given lo_frame_fixture ((import lfp), 4):(-1) then calls blk4:[1] then calls blk3:[0]
+given lo_frame_fixture {
+  ((import lfp), 3):(1) then calls blk3:[1] then calls blk4:[0]
+  ((import lfp), 4):(-1) then calls blk4:[1] then calls blk3:[0]
+}
 
 // the `for` step: i++
 blk3(word fp) {

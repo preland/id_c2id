@@ -7,8 +7,10 @@ fl_cast(int e, int to) {
   int[] none = [];
   int c = newnode("cast", e, to, "", "", none, none);
 } return int c;
-given txt_fixture (3, 6):(6) then (import nk)[6]:("cast")
-given txt_fixture (3, 6):(6) then (import na)[6]:(3)
+given txt_fixture {
+  (3, 6):(6) then (import nk)[6]:("cast")
+  (3, 6):(6) then (import na)[6]:(3)
+}
 
 fl_coerce(int to, int e) {
   int from = ex_ty(e);
@@ -20,10 +22,12 @@ fl_coerce(int to, int e) {
     r = fl_cast(e, to);
   }
 } return int r;
-given txt_fixture given fl_fixture (6, 8):(10)
-given txt_fixture given fl_fixture (6, 9):(9)
-given txt_fixture given fl_fixture (0, 9):(10)
-given txt_fixture given fl_fixture (0, 8):(8)
+given txt_fixture {
+  given fl_fixture (6, 8):(10)
+  given fl_fixture (6, 9):(9)
+  given fl_fixture (0, 9):(10)
+  given fl_fixture (0, 8):(8)
+}
 
 fl_skip(int to) {
   int v = 0;
@@ -31,7 +35,9 @@ fl_skip(int to) {
     v = 1;
   }
 } return int v;
-given txt_fixture given integer_list_set((import na), 2, 0) (2):(1)
-given txt_fixture (5):(0)
-given txt_fixture (0):(0)
-given txt_fixture given integer_list_set((import na), 1, 0) (1):(1)
+given txt_fixture {
+  given integer_list_set((import na), 2, 0) (2):(1)
+  (5):(0)
+  (0):(0)
+  given integer_list_set((import na), 1, 0) (1):(1)
+}

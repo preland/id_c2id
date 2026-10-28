@@ -10,16 +10,20 @@ ovf_call(int id) {
     ovf_arg(id, k);
   }
 } return void;
-given boot_a given boot_b given lexfix given tu_load stdin "int g(int a, int b) { int r; return __builtin_add_overflow(a, b, \&r); }" (18):() then (import ns)[13]:("__c2id_ovf")
-given boot_a given boot_b given lexfix given tu_load stdin "int g(int a, int b) { int r; return __builtin_add_overflow(a, b, \&r); }" (17):() then (import ns)[13]:("__builtin_add_overflow")
+given boot_a {
+  given boot_b given lexfix given tu_load stdin "int g(int a, int b) { int r; return __builtin_add_overflow(a, b, \&r); }" (18):() then (import ns)[13]:("__c2id_ovf")
+  given boot_b given lexfix given tu_load stdin "int g(int a, int b) { int r; return __builtin_add_overflow(a, b, \&r); }" (17):() then (import ns)[13]:("__builtin_add_overflow")
+}
 
 // Which builtin a callee names, or -1.
 ovf_index(int c) {
   string ovfnm = ovf_callee(c);
   int k = find_str((import ovf_names), ovfnm);
 } return int k;
-given boot_a given boot_b given lexfix given tu_load stdin "int g(int a, int b) { int r; return __builtin_add_overflow(a, b, \&r); }" (13):(0)
-given boot_a given boot_b given lexfix given tu_load stdin "int g(int a, int b) { int r; return __builtin_add_overflow(a, b, \&r); }" (14):(-1)
+given boot_a {
+  given boot_b given lexfix given tu_load stdin "int g(int a, int b) { int r; return __builtin_add_overflow(a, b, \&r); }" (13):(0)
+  given boot_b given lexfix given tu_load stdin "int g(int a, int b) { int r; return __builtin_add_overflow(a, b, \&r); }" (14):(-1)
+}
 
 // A call with other than three arguments is refused.
 ovf_arg(int id, int k) {
@@ -30,5 +34,7 @@ ovf_arg(int id, int k) {
     ovf_make(id, k, args);
   }
 } return void;
-given boot_a given boot_b given lexfix given tu_load stdin "int g(int a, int b) { int r; return __builtin_add_overflow(a, b, \&r); }" (18, 0):() then (import ns)[13]:("__c2id_ovf")
-given boot_a given boot_b given lexfix given tu_load stdin "int g(int a, int b) { int r; return __builtin_add_overflow(a, b); }" (16, 0):() then len((import dgmsg)):(1)
+given boot_a {
+  given boot_b given lexfix given tu_load stdin "int g(int a, int b) { int r; return __builtin_add_overflow(a, b, \&r); }" (18, 0):() then (import ns)[13]:("__c2id_ovf")
+  given boot_b given lexfix given tu_load stdin "int g(int a, int b) { int r; return __builtin_add_overflow(a, b); }" (16, 0):() then len((import dgmsg)):(1)
+}

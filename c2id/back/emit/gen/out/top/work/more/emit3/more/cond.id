@@ -8,21 +8,27 @@ emit_ret(int e) {
   flush_pend();
   emit_out("  poke64(fp, " + txt + ");");
 } return void;
-given txt_fixture given pend_setup (0):() then prints:("  word t0 = sx_bits(NEEDS_CFG_prim, 32);\n  poke64(fp, t0);\n")
-given txt_fixture given pend_setup (-1):() then prints:("  poke64(fp, 0);\n")
+given txt_fixture {
+  given pend_setup (0):() then prints:("  word t0 = sx_bits(NEEDS_CFG_prim, 32);\n  poke64(fp, t0);\n")
+  given pend_setup (-1):() then prints:("  poke64(fp, 0);\n")
+}
 
 emit_cond(int b) {
   int e = (import bex)[b];
   string txt = cond_val(e);
   emit_cond2(b, txt);
 } return void;
-given txt_fixture given pend_setup given cond_body_fixture (0):() then prints:("  word nxt = 3;\n  if(1) { nxt = 3; }\n} return word nxt;\n")
-given txt_fixture given pend_setup given cond_body_fixture (0):() then calls emit_cond2:(0, "1")
+given txt_fixture {
+  given pend_setup given cond_body_fixture (0):() then prints:("  word nxt = 3;\n  if(1) { nxt = 3; }\n} return word nxt;\n")
+  given pend_setup given cond_body_fixture (0):() then calls emit_cond2:(0, "1")
+}
 
 emit_cond2(int b, string txt) {
   flush_pend();
   int alt = (import bsb)[b];
   emit_cond_alt(b, txt, alt);
 } return void;
-given pend_setup given cond_body_fixture (0, "1"):() then calls emit_cond_alt:(0, "1", 2)
-given pend_setup given cond_body_fixture (0, "x"):() then prints:("  word nxt = 3;\n  if(x) { nxt = 3; }\n} return word nxt;\n")
+given pend_setup {
+  given cond_body_fixture (0, "1"):() then calls emit_cond_alt:(0, "1", 2)
+  given cond_body_fixture (0, "x"):() then prints:("  word nxt = 3;\n  if(x) { nxt = 3; }\n} return word nxt;\n")
+}

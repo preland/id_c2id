@@ -5,8 +5,10 @@ c_strlen(word s) {
     n = n + 1;
   }
 } return word n;
-given crt_str_fixture ((import cs)):(2)
-given crt_str_fixture ((import cs0)):(0)
+given crt_str_fixture {
+  ((import cs)):(2)
+  ((import cs0)):(0)
+}
 
 // strcpy: the NUL is part of the payload, hence the + 1.
 c_strcpy(word dst, word src) {
@@ -14,8 +16,10 @@ c_strcpy(word dst, word src) {
   word bound = n + 1;
   word x = c_memcpy(dst, src, bound);
 } return word x;
-given idstd_buffer_test_setup given crt_str_fixture ((import buffer_address), (import cs)):((import buffer_address)) then idstd_buffer_test_sum:(254)
-given idstd_buffer_test_setup given crt_str_fixture ((import buffer_address), (import cs0)):((import buffer_address)) then idstd_buffer_test_sum:(63)
+given idstd_buffer_test_setup {
+  given crt_str_fixture ((import buffer_address), (import cs)):((import buffer_address)) then idstd_buffer_test_sum:(254)
+  given crt_str_fixture ((import buffer_address), (import cs0)):((import buffer_address)) then idstd_buffer_test_sum:(63)
+}
 
 // "index i is still worth looking at", i.e. the byte before it was not the
 // terminator. Shared by strncmp and strchr so that both stop *after* having
@@ -26,5 +30,7 @@ s_more(word s, word i) {
     go = 0;
   }
 } return int go;
-given crt_str_fixture ((import cs), 0):(1)
-given crt_str_fixture ((import cs), 3):(0)
+given crt_str_fixture {
+  ((import cs), 0):(1)
+  ((import cs), 3):(0)
+}

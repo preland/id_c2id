@@ -6,8 +6,10 @@ is_signed_cmp(int id) {
   int uty = pair_uty(id);
   int ok = ty_signed(uty);
 } return int ok;
-given txt_fixture (0):(1) then calls pair_uty:(0)
-given txt_fixture (1):(1) then calls pair_uty:(1)
+given txt_fixture {
+  (0):(1) then calls pair_uty:(0)
+  (1):(1) then calls pair_uty:(1)
+}
 
 // Whether an operand pair is pointers, with b's type asked only once a has
 // answered `lead`. lead 1 is both -- bin_ty3 and ptr_bin test it to the right
@@ -21,7 +23,9 @@ is_ptr_kids(int id, int lead) {
     ok = kind_either(bty, "ptr", "arr");
   }
 } return int ok;
-given txt_fixture (0, 1):(0) then calls kid_ty:((import na), 0)
-given txt_fixture (1, 1):(0) then calls kid_ty:((import na), 1)
-given txt_fixture (0, 0):(0) then calls kid_ty:((import nb), 0)
-given txt_fixture (1, 0):(0) then calls kid_ty:((import nb), 1)
+given txt_fixture {
+  (0, 1):(0) then calls kid_ty:((import na), 0)
+  (1, 1):(0) then calls kid_ty:((import na), 1)
+  (0, 0):(0) then calls kid_ty:((import nb), 0)
+  (1, 0):(0) then calls kid_ty:((import nb), 1)
+}

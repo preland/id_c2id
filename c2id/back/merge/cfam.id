@@ -6,8 +6,10 @@ mg_set_family(string mgfam, string mgpfx) {
   string_list_set((import mgzp), 0, mgfam);
   string_list_set((import mgzp), 1, mgpfx);
 } return void;
-given mg_setup given mg_setup_c ("dsp", "lvw"):() then (import mgzp)[0]:("dsp")
-given mg_setup given mg_setup_c ("dsp", "lvw"):() then (import mgzp)[1]:("lvw")
+given mg_setup {
+  given mg_setup_c ("dsp", "lvw"):() then (import mgzp)[0]:("dsp")
+  given mg_setup_c ("dsp", "lvw"):() then (import mgzp)[1]:("lvw")
+}
 
 mg_name_tail(string mgrest) {
   int mgi = 0;

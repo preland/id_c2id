@@ -11,9 +11,11 @@ atom_call(int id) {
     atom_arg(id, k);
   }
 } return void;
-given boot_a given boot_b given lexfix given tu_load stdin "int x; int g(void) { return __atomic_load_n(&x, 0); }" (14):() then (import nk)[14]:("cast")
-given boot_a given boot_b given lexfix given tu_load stdin "int x; int g(void) { return __atomic_load_n(&x, 0); }" (14):() then (import ns)[10]:("__c2id_load")
-given boot_a given boot_b given lexfix given tu_load stdin "int x; int g(void) { return __atomic_load_n(&x, 0); }" (11):() then (import nk)[14]:("call")
+given boot_a {
+  given boot_b given lexfix given tu_load stdin "int x; int g(void) { return __atomic_load_n(&x, 0); }" (14):() then (import nk)[14]:("cast")
+  given boot_b given lexfix given tu_load stdin "int x; int g(void) { return __atomic_load_n(&x, 0); }" (14):() then (import ns)[10]:("__c2id_load")
+  given boot_b given lexfix given tu_load stdin "int x; int g(void) { return __atomic_load_n(&x, 0); }" (11):() then (import nk)[14]:("call")
+}
 
 // Which builtin a callee names, or -1.
 atom_index(int c) {
@@ -22,9 +24,11 @@ atom_index(int c) {
     k = find_str((import atom_names), (import ns)[c]);
   }
 } return int k;
-given boot_a given boot_b given lexfix given tu_load stdin "int x; int g(void) { return __atomic_load_n(&x, 0); }" (10):(0)
-given boot_a given boot_b given lexfix given tu_load stdin "int x; int g(void) { return __atomic_load_n(&x, 0); }" (11):(-1)
-given boot_a given boot_b given lexfix given tu_load stdin "unsigned char c; int g(void) { return __atomic_fetch_add(&c, 3, 0); }" (10):(4)
+given boot_a {
+  given boot_b given lexfix given tu_load stdin "int x; int g(void) { return __atomic_load_n(&x, 0); }" (10):(0)
+  given boot_b given lexfix given tu_load stdin "int x; int g(void) { return __atomic_load_n(&x, 0); }" (11):(-1)
+  given boot_b given lexfix given tu_load stdin "unsigned char c; int g(void) { return __atomic_fetch_add(&c, 3, 0); }" (10):(4)
+}
 
 // A call with fewer arguments than the builtin takes is refused.
 atom_arg(int id, int k) {
@@ -35,5 +39,7 @@ atom_arg(int id, int k) {
     atom_make(id, k, args);
   }
 } return void;
-given boot_a given boot_b given lexfix given tu_load stdin "int x; int g(void) { return __atomic_load_n(&x, 0); }" (14, 0):() then (import nk)[14]:("cast")
-given boot_a given boot_b given lexfix given tu_load stdin "int x; int g(void) { return __atomic_load_n(&x); }" (13, 0):() then len((import dgmsg)):(1)
+given boot_a {
+  given boot_b given lexfix given tu_load stdin "int x; int g(void) { return __atomic_load_n(&x, 0); }" (14, 0):() then (import nk)[14]:("cast")
+  given boot_b given lexfix given tu_load stdin "int x; int g(void) { return __atomic_load_n(&x); }" (13, 0):() then len((import dgmsg)):(1)
+}

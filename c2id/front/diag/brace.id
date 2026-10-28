@@ -10,8 +10,10 @@ brace_open(int close) {
     depth = depth + bracket_delta((import ttext)[bxi], "}", "{");
   }
 } return int bxi;
-given boot_a given boot_b given lexfix stdin "{ { } }" (3):(0)
-given boot_a given boot_b given lexfix stdin "{ { } }" (2):(1)
+given boot_a {
+  given boot_b given lexfix stdin "{ { } }" (3):(0)
+  given boot_b given lexfix stdin "{ { } }" (2):(1)
+}
 
 // The `}` that the `{` at token open matches.
 brace_close(int open) {
@@ -22,5 +24,7 @@ brace_close(int open) {
     depth = depth - bracket_delta((import ttext)[bxi], "}", "{");
   }
 } return int bxi;
-given boot_a given boot_b given lexfix stdin "{ { } }" (0):(3)
-given boot_a given boot_b given lexfix stdin "{ { } }" (1):(2)
+given boot_a {
+  given boot_b given lexfix stdin "{ { } }" (0):(3)
+  given boot_b given lexfix stdin "{ { } }" (1):(2)
+}

@@ -11,8 +11,10 @@ tof_bind(int id) {
     ibound = tof_resolve(id, ty);
   }
 } return int ibound;
-given boot_a given boot_b given lexfix given tu_load given bind_decls(12) stdin "int f(void) { int a = 1; __auto_type b = a; return b; }" (15):(1)
-given boot_a given boot_b given lexfix given tu_load stdin "int f(void) { int a = 1; int b = a; return b; }" (15):(0)
+given boot_a {
+  given boot_b given lexfix given tu_load given bind_decls(12) stdin "int f(void) { int a = 1; __auto_type b = a; return b; }" (15):(1)
+  given boot_b given lexfix given tu_load stdin "int f(void) { int a = 1; int b = a; return b; }" (15):(0)
+}
 
 tof_resolve(int id, int ty) {
   int leaf = ty_base(ty);
@@ -21,8 +23,10 @@ tof_resolve(int id, int ty) {
 } chain (int id, int ty) {
   int ibound = (import nk)[leaf] == "auto";
 } return int ibound;
-given boot_a given boot_b given lexfix given tu_load stdin "int f(void) { int a = 1; __auto_type b = a; return b; }" (15, 13):(1)
-given boot_a given boot_b given lexfix given tu_load stdin "int f(void) { int a = 1; typeof(a) b = 2; return b; }" (16, 14):(0)
+given boot_a {
+  given boot_b given lexfix given tu_load stdin "int f(void) { int a = 1; __auto_type b = a; return b; }" (15, 13):(1)
+  given boot_b given lexfix given tu_load stdin "int f(void) { int a = 1; typeof(a) b = 2; return b; }" (16, 14):(0)
+}
 
 tof_has(int ty) {
   int leaf = ty_base(ty);
@@ -31,6 +35,8 @@ tof_has(int ty) {
     ok = 1;
   }
 } return int ok;
-given boot_a given boot_b given lexfix given tu_load stdin "int f(void) { int a = 1; __auto_type b = a; return b; }" (13):(1)
-given boot_a given boot_b given lexfix given tu_load stdin "int f(void) { int a = 1; typeof(a) b = 2; return b; }" (14):(1)
-given boot_a given boot_b given lexfix given tu_load stdin "int f(void) { int a = 1; int b = a; return b; }" (0):(0)
+given boot_a {
+  given boot_b given lexfix given tu_load stdin "int f(void) { int a = 1; __auto_type b = a; return b; }" (13):(1)
+  given boot_b given lexfix given tu_load stdin "int f(void) { int a = 1; typeof(a) b = 2; return b; }" (14):(1)
+  given boot_b given lexfix given tu_load stdin "int f(void) { int a = 1; int b = a; return b; }" (0):(0)
+}

@@ -22,13 +22,17 @@ int_type() {
   integer_list_set(sp, 3, 1);
   int ty = mk_prim(sp);
 } return int ty;
-given boot_a ():(0) then calls mk_prim:([0, 0, 0, 1, 0, 0, 0, 0, 0, 0, -1])
-given boot_a ():(0) then calls newleaf:("prim", 4, 1, "int", "")
+given boot_a {
+  ():(0) then calls mk_prim:([0, 0, 0, 1, 0, 0, 0, 0, 0, 0, -1])
+  ():(0) then calls newleaf:("prim", 4, 1, "int", "")
+}
 
 parse_typedef(int[] pos) {
   advance(pos);
   int inner = parse_specs(pos);
   td_names(pos, inner);
 } return void;
-given boot_a given ty_setup given lexfix stdin "typedef int x ;" ([0]):([4]) then calls td_reg:(0)
-given boot_a given ty_setup given lexfix stdin "typedef int a , b ;" ([0]):([6]) then calls td_reg:[2]
+given boot_a {
+  given ty_setup given lexfix stdin "typedef int x ;" ([0]):([4]) then calls td_reg:(0)
+  given ty_setup given lexfix stdin "typedef int a , b ;" ([0]):([6]) then calls td_reg:[2]
+}

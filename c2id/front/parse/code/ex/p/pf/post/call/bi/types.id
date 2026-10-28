@@ -9,8 +9,10 @@ types_same(int a, int b) {
     ok = types_kind(a, b);
   }
 } return int ok;
-given tynode_fix (0, 0):(1)
-given tynode_fix (0, 2):(0)
+given tynode_fix {
+  (0, 0):(1)
+  (0, 2):(0)
+}
 
 types_kind(int a, int b) {
   string kn = (import nk)[a];
@@ -19,8 +21,10 @@ types_kind(int a, int b) {
     ok = (import ns)[a] == (import ns)[b];
   }
 } return int ok;
-given tynode_fix (0, 0):(1)
-given tynode_fix (2, 2):(1)
+given tynode_fix {
+  (0, 0):(1)
+  (2, 2):(1)
+}
 
 types_deep(int a, int b, string kn) {
   int ok = 0;
@@ -30,5 +34,7 @@ types_deep(int a, int b, string kn) {
     ok = types_fn(a, b);
   }
 } return int ok;
-given tynode_fix (2, 2, "ptr"):(1)
-given tynode_fix (4, 4, "fn"):(1)
+given tynode_fix {
+  (2, 2, "ptr"):(1)
+  (4, 4, "fn"):(1)
+}

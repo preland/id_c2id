@@ -21,8 +21,10 @@ mg_masks() {
     mgf = mgf + 1;
   }
 } return void;
-given mg_fixture_collect ():() then (import mgzfm)[0]:("011")
-given mg_fixture_collect ():() then (import mgzfm)[1]:("000")
+given mg_fixture_collect {
+  ():() then (import mgzfm)[0]:("011")
+  ():() then (import mgzfm)[1]:("000")
+}
 
 mg_fold(int mgf) {
   int mgh = (import mgzfg)[mgf];
@@ -31,5 +33,7 @@ mg_fold(int mgf) {
     string_list_set((import mgzfm), mgh, mg_or((import mgzfm)[mgh], mgd));
   }
 } return void;
-given mg_fixture_collect (1):() then (import mgzfm)[0]:("011")
-given mg_fixture_collect (0):() then (import mgzfm)[0]:("000")
+given mg_fixture_collect {
+  (1):() then (import mgzfm)[0]:("011")
+  (0):() then (import mgzfm)[0]:("000")
+}

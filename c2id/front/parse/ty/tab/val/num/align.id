@@ -12,8 +12,10 @@ type_align(int ty) {
     n = talign2(ty);
   }
 } return int n;
-given tynode_fix (3):(4)
-given tynode_fix (5):(24)
+given tynode_fix {
+  (3):(4)
+  (5):(24)
+}
 
 talign2(int ty) {
   int n = talign3(ty);
@@ -21,8 +23,10 @@ talign2(int ty) {
     n = (import nm)[ty][0];
   }
 } return int n;
-given tynode_fix (0):(4)
-given tynode_fix (5):(24)
+given tynode_fix {
+  (0):(4)
+  (5):(24)
+}
 
 talign3(int ty) {
   int n = 8;
@@ -31,5 +35,7 @@ talign3(int ty) {
     n = if_below(a, 1, 1);
   }
 } return int n;
-given tynode_fix (0):(4)
-given tynode_fix (2):(8)
+given tynode_fix {
+  (0):(4)
+  (2):(8)
+}

@@ -7,6 +7,8 @@ ext_fn(string name) {
     ok = 1;
   }
 } return int ok;
-given boot_a given boot_b given lexfix given tu_load stdin "int nosuch(int a);" ("nosuch"):(1)
-given boot_a given boot_b given lexfix given tu_load stdin "int nosuch(int a); int x;" ("x"):(0)
-given boot_a given boot_b given lexfix given tu_load stdin "int nosuch(int a); int printf(int a);" ("printf"):(0)
+given boot_a {
+  given boot_b given lexfix given tu_load stdin "int nosuch(int a);" ("nosuch"):(1)
+  given boot_b given lexfix given tu_load stdin "int nosuch(int a); int x;" ("x"):(0)
+  given boot_b given lexfix given tu_load stdin "int nosuch(int a); int printf(int a);" ("printf"):(0)
+}

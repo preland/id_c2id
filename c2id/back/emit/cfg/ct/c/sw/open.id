@@ -22,16 +22,20 @@ do_switch(int id) {
 } chain (int id) {
   sw_body(id, blk, alt);
 } return void;
-given walk_ast_fixture ((import wswid)):() then (import bkind)[0]:("jmp") then (import bsa)[0]:(1)
-given walk_ast_fixture ((import wswid)):() then len((import bkind)):(3)
+given walk_ast_fixture {
+  ((import wswid)):() then (import bkind)[0]:("jmp") then (import bsa)[0]:(1)
+  ((import wswid)):() then len((import bkind)):(3)
+}
 
 sw_body(int id, int blk, int alt) {
   int mark = len((import casv));
   push((import btgt), alt);
   sw_walk(id, blk, alt, mark);
 } return void;
-given walk_ast_fixture ((import wswid), 0, 1):() then (import bkind)[0]:("jmp") then (import bsa)[0]:(1)
-given walk_ast_fixture ((import wswid), 0, 1):() then len((import bkind)):(2)
+given walk_ast_fixture {
+  ((import wswid), 0, 1):() then (import bkind)[0]:("jmp") then (import bsa)[0]:(1)
+  ((import wswid), 0, 1):() then len((import bkind)):(2)
+}
 
 // The body starts in a fresh block: statements before the first `case` are
 // unreachable, and giving them their own block keeps them out of the entry
@@ -41,5 +45,7 @@ sw_walk(int id, int blk, int alt, int mark) {
   set_cur(nxt);
   sw_walk2(id, blk, alt, mark);
 } return void;
-given sw_ready_fixture ((import wswid), 0, 1, 0):() then (import bkind)[0]:("jmp") then (import bsa)[0]:(1)
-given sw_ready_fixture ((import wswid), 0, 1, 0):() then len((import bkind)):(2)
+given sw_ready_fixture {
+  ((import wswid), 0, 1, 0):() then (import bkind)[0]:("jmp") then (import bsa)[0]:(1)
+  ((import wswid), 0, 1, 0):() then len((import bkind)):(2)
+}

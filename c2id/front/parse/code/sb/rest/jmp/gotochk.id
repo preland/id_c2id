@@ -5,5 +5,7 @@ goto_chk(int[] pos, string name) {
     diag_halt(pos, "a computed goto ('goto *expression') is not translated: the place it jumps to is chosen when the program runs, which c2id's blocks cannot express");
   }
 } return void;
-given boot_a given boot_b given lexfix stdin "* p ;" ([0], "*"):() then len((import dgmsg)):(1)
-given boot_a given boot_b given lexfix stdin "l ;" ([0], "l"):() then len((import dgmsg)):(0)
+given boot_a {
+  given boot_b given lexfix stdin "* p ;" ([0], "*"):() then len((import dgmsg)):(1)
+  given boot_b given lexfix stdin "l ;" ([0], "l"):() then len((import dgmsg)):(0)
+}

@@ -19,8 +19,10 @@ st_txt(int id) {
     s = stt2(id);
   }
 } return string s;
-given txt_fixture (0):("// NEEDS_CFG prim") then calls stt2:(0)
-given txt_fixture (5):("// NEEDS_CFG ptr") then calls stt2:(5)
+given txt_fixture {
+  (0):("// NEEDS_CFG prim") then calls stt2:(0)
+  (5):("// NEEDS_CFG ptr") then calls stt2:(5)
+}
 
 stt2(int id) {
   string s = "";
@@ -30,8 +32,10 @@ stt2(int id) {
     s = stt3(id);
   }
 } return string s;
-given txt_fixture (0):("// NEEDS_CFG prim") then calls stt3:(0)
-given txt_fixture (5):("// NEEDS_CFG ptr") then calls stt3:(5)
+given txt_fixture {
+  (0):("// NEEDS_CFG prim") then calls stt3:(0)
+  (5):("// NEEDS_CFG ptr") then calls stt3:(5)
+}
 
 stt3(int id) {
   string s = "// NEEDS_CFG " + (import nk)[id];
@@ -39,5 +43,7 @@ stt3(int id) {
     s = ret_st(id);
   }
 } return string s;
-given txt_fixture (0):("// NEEDS_CFG prim")
-given txt_fixture (5):("// NEEDS_CFG ptr")
+given txt_fixture {
+  (0):("// NEEDS_CFG prim")
+  (5):("// NEEDS_CFG ptr")
+}

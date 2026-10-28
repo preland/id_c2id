@@ -6,5 +6,7 @@ ifs_else2(int blk, int alt, int[] m) {
   int nxt = (import curb)[0];
   ifs_join(blk, nxt);
 } return void;
-given walk_ast_fixture (0, 0, []):() then (import bkind)[0]:("jmp") then (import bsa)[0]:(1) then cur_blk:(1)
-given walk_ast_fixture (0, 0, []):() then len((import bkind)):(2)
+given walk_ast_fixture {
+  (0, 0, []):() then (import bkind)[0]:("jmp") then (import bsa)[0]:(1) then cur_blk:(1)
+  (0, 0, []):() then len((import bkind)):(2)
+}

@@ -12,8 +12,10 @@ bi_choose(int[] pos) {
 } chain (int[] pos) {
   int id = bi_select(c, a, b);
 } return int id;
-given boot_a given ty_setup given lexfix stdin "1 , 2 , 3 ) ;" ([0]):(1)
-given boot_a given ty_setup given lexfix stdin "0 , 2 , 3 ) ;" ([0]):(2)
+given boot_a {
+  given ty_setup given lexfix stdin "1 , 2 , 3 ) ;" ([0]):(1)
+  given ty_setup given lexfix stdin "0 , 2 , 3 ) ;" ([0]):(2)
+}
 
 bi_select(int c, int a, int b) {
   integer_list_set((import cunk), 0, 0);
@@ -22,8 +24,10 @@ bi_select(int c, int a, int b) {
 } chain (int c, int a, int b) {
   bi_chk(c);
 } return int id;
-given boot_a given boot_b given exprfix stdin "1;" ((import extop), 1, 2):(1)
-given boot_a given boot_b given exprfix stdin "0;" ((import extop), 1, 2):(2)
+given boot_a {
+  given boot_b given exprfix stdin "1;" ((import extop), 1, 2):(1)
+  given boot_b given exprfix stdin "0;" ((import extop), 1, 2):(2)
+}
 
 bi_arm(int v, int a, int b) {
   int id = b;

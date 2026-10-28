@@ -14,8 +14,10 @@ add_stmt(int id) {
   int[] l = cur_stmts();
   push(l, id);
 } return void;
-given cfg_body_fixture (77):() then cur_stmts:([77])
-given cfg_body_fixture (5):() then cur_stmts:([5])
+given cfg_body_fixture {
+  (77):() then cur_stmts:([77])
+  (5):() then cur_stmts:([5])
+}
 
 // Top of a target stack, or -1 when the stack is empty -- which means a
 // `break` or `continue` outside any loop or switch, i.e. C that a front end

@@ -12,8 +12,10 @@ es4(int id) {
     s = "(" + expr_str(ty) + (import nt)[id] + (import ns)[id] + ")";
   }
 } return string s;
-given boot_a given exprfix stdin "x[1];" ((import extop)):("(x[1])")
-given boot_a given exprfix stdin "x.y;" ((import extop)):("(x.y)")
+given boot_a {
+  given exprfix stdin "x[1];" ((import extop)):("(x[1])")
+  given exprfix stdin "x.y;" ((import extop)):("(x.y)")
+}
 
 // A cast prints its type as `t<node id>`: types belong to parse/ty/, and this
 // module deliberately does not reach into them.
@@ -28,8 +30,10 @@ es5(int id) {
     s = "(cast " + "t" + b + " " + expr_str(a) + ")";
   }
 } return string s;
-given boot_a given exprfix stdin "f(1);" ((import extop)):("f(1)")
-given boot_a given ty_setup given exprfix stdin "(int)1;" ((import extop)):("(cast t0 1)")
+given boot_a {
+  given exprfix stdin "f(1);" ((import extop)):("f(1)")
+  given ty_setup given exprfix stdin "(int)1;" ((import extop)):("(cast t0 1)")
+}
 
 es6(int id) {
   string s = es7(id);
@@ -40,5 +44,7 @@ es6(int id) {
     s = sizeof_str(id);
   }
 } return string s;
-given boot_a given exprfix stdin "1 ? 2 : 3;" ((import extop)):("(1 ? 2 : 3)")
-given boot_a given exprfix stdin "sizeof x;" ((import extop)):("sizeof(x)")
+given boot_a {
+  given exprfix stdin "1 ? 2 : 3;" ((import extop)):("(1 ? 2 : 3)")
+  given exprfix stdin "sizeof x;" ((import extop)):("sizeof(x)")
+}

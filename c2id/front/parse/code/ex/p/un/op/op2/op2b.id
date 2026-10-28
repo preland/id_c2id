@@ -8,5 +8,7 @@ at_incdec(int[] pos) {
   string s = cur_text(pos);
   int ok = str_either(s, "++", "--");
 } return int ok;
-given boot_a given lexfix stdin "++x;" ([0]):(1)
-given boot_a given lexfix stdin "x;" ([0]):(0)
+given boot_a {
+  given lexfix stdin "++x;" ([0]):(1)
+  given lexfix stdin "x;" ([0]):(0)
+}

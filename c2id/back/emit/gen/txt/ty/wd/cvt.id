@@ -8,8 +8,10 @@ wd_cvt(int to, int from, string s) {
   int wkf = wd_kind(from);
   string wout = wd_cvt2(to, from, s, wkt, wkf);
 } return string wout;
-given txt_fixture given pend_setup given init_frame given init_frame2 given txt_reset given wd_types (6, 0, "x"):("t0") then (import pend):(["word t0 = ci128_of_s((fp + 16), x);"])
-given txt_fixture given pend_setup given init_frame given init_frame2 given txt_reset given wd_types (0, 7, "x"):("t1") then (import pend):(["word t0 = peek64(x);", "word t1 = sx_bits(t0, 32);"])
+given txt_fixture {
+  given pend_setup given init_frame given init_frame2 given txt_reset given wd_types (6, 0, "x"):("t0") then (import pend):(["word t0 = ci128_of_s((fp + 16), x);"])
+  given pend_setup given init_frame given init_frame2 given txt_reset given wd_types (0, 7, "x"):("t1") then (import pend):(["word t0 = peek64(x);", "word t1 = sx_bits(t0, 32);"])
+}
 
 wd_cvt2(int to, int from, string s, int wkt, int wkf) {
   string wout = s;
@@ -20,8 +22,10 @@ wd_cvt2(int to, int from, string s, int wkt, int wkf) {
     wout = wd_to(to, s);
   }
 } return string wout;
-given txt_fixture given wd_types (6, 7, "x", 1, 2):("x")
-given txt_fixture given pend_setup given init_frame given init_frame2 given txt_reset given wd_types (6, 4, "x", 1, 0):("t0")
+given txt_fixture {
+  given wd_types (6, 7, "x", 1, 2):("x")
+  given pend_setup given init_frame given init_frame2 given txt_reset given wd_types (6, 4, "x", 1, 0):("t0")
+}
 
 wd_from(int from, string s, int wkt) {
   string wfn = "ci128_of_u(";
@@ -32,5 +36,7 @@ wd_from(int from, string s, int wkt) {
 } chain (int from, string s, int wkt) {
   string wout = name_val(wfn + wdst + ", " + s + ")");
 } return string wout;
-given txt_fixture given pend_setup given init_frame given init_frame2 given txt_reset (0, "x", 1):("t0") then (import pend):(["word t0 = ci128_of_s((fp + 16), x);"])
-given txt_fixture given pend_setup given init_frame given init_frame2 given txt_reset (3, "x", 2):("t0") then (import pend):(["word t0 = ci128_of_u((fp + 16), x);"])
+given txt_fixture {
+  given pend_setup given init_frame given init_frame2 given txt_reset (0, "x", 1):("t0") then (import pend):(["word t0 = ci128_of_s((fp + 16), x);"])
+  given pend_setup given init_frame given init_frame2 given txt_reset (3, "x", 2):("t0") then (import pend):(["word t0 = ci128_of_u((fp + 16), x);"])
+}

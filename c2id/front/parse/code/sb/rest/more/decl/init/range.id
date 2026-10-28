@@ -10,20 +10,26 @@ init_upto(int[] pos, int ix) {
     hi = ce_expr(pos);
   }
 } return int hi;
-given boot_a given ty_setup given lexfix stdin "3 ]" ([0], 1):(1)
-given boot_a given ty_setup given lexfix stdin "... 3 ]" ([0], 1):(3)
+given boot_a {
+  given ty_setup given lexfix stdin "3 ]" ([0], 1):(1)
+  given ty_setup given lexfix stdin "... 3 ]" ([0], 1):(3)
+}
 
 init_push(int[] l, int e) {
   push(l, e);
   init_rest(l, e);
 } return void;
-given dinit_fix ([], 0):([0])
-given dinit_fix ([], 1):([1, 2, 3])
+given dinit_fix {
+  ([], 0):([0])
+  ([], 1):([1, 2, 3])
+}
 
 init_rest(int[] l, int e) {
   if((import nk)[e] == "dinit" && len((import nl)[e]) == 1) {
     init_span(l, e, (import nl)[e][0]);
   }
 } return void;
-given dinit_fix ([], 0):([])
-given dinit_fix ([], 1):([2, 3])
+given dinit_fix {
+  ([], 0):([])
+  ([], 1):([2, 3])
+}

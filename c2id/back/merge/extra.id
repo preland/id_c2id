@@ -22,9 +22,11 @@ mg_names(string mgmask) {
     mgk = mgk + 1;
   }
 } return string mgr;
-given mg_setup given mg_setup_c ("00"):("word lv0,word lv1,")
-given mg_setup given mg_setup_c (""):("")
-given mg_setup given mg_setup_c ("12"):("word lv0,string lvs1,")
+given mg_setup {
+  given mg_setup_c ("00"):("word lv0,word lv1,")
+  given mg_setup_c (""):("")
+  given mg_setup_c ("12"):("word lv0,string lvs1,")
+}
 mg_pick(string mgflag, string mgtext) {
   string mgr = "";
   if(mgflag != "0") {

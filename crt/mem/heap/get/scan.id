@@ -25,8 +25,10 @@ fit_wrap(word r, word hrv, word need) {
     poke64((import crt_heap), r);
   }
 } return word r;
-given crt_heap_fixture4 ((import h1), (import h0), 32):((import h1)) then rover_off:(48)
-given crt_heap_fixture4 (0, (import h1), 32):((import h0)) then rover_off:(16)
+given crt_heap_fixture4 {
+  ((import h1), (import h0), 32):((import h1)) then rover_off:(48)
+  (0, (import h1), 32):((import h0)) then rover_off:(16)
+}
 
 // The block physically after `h`, or 0 if `h` ends its island. Coalescing must
 // not cross into the next island, which is not next to it in the store.

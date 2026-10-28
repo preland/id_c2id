@@ -16,5 +16,7 @@ grp_open_inside(int[] pos) {
   string s = nxt_text(pos);
   int ok = grp_inside(s);
 } return int ok;
-given ty_setup given lexfix stdin "( x" ([0]):(1)
-given ty_setup given lexfix stdin "( )" ([0]):(0)
+given ty_setup {
+  given lexfix stdin "( x" ([0]):(1)
+  given lexfix stdin "( )" ([0]):(0)
+}

@@ -12,5 +12,7 @@ push_node(string kind, int a, int b, string s, string tstr, int[] l, int[] m) {
   push_st(s, tstr);
   push_lm(l, m);
 } return void;
-given boot_a ("num", 5, 0, "x", "ty", [1], [2]):() then (import nk)[0]:("num") then (import na)[0]:(5) then (import ns)[0]:("x") then (import nm)[0]:([2])
-given boot_a ("var", 9, 1, "y", "tz", [3], [4]):() then (import nk)[0]:("var") then (import na)[0]:(9) then (import ns)[0]:("y") then (import nm)[0]:([4])
+given boot_a {
+  ("num", 5, 0, "x", "ty", [1], [2]):() then (import nk)[0]:("num") then (import na)[0]:(5) then (import ns)[0]:("x") then (import nm)[0]:([2])
+  ("var", 9, 1, "y", "tz", [3], [4]):() then (import nk)[0]:("var") then (import na)[0]:(9) then (import ns)[0]:("y") then (import nm)[0]:([4])
+}

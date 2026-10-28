@@ -16,5 +16,7 @@ cld_of_uint(word lxd, word lxu) {
   word[] lqr = ld_ofu(lxu, 0);
   ld_put(lxd, lqr);
 } return word lxd;
-given ld_cells ((import ldz), 5):((import ldz)) then ld_zm:(-6917529027641081856) then ld_zs:(16385)
-given ld_cells ((import ldz), -1):((import ldz)) then ld_zm:(-1) then ld_zs:(16446)
+given ld_cells {
+  ((import ldz), 5):((import ldz)) then ld_zm:(-6917529027641081856) then ld_zs:(16385)
+  ((import ldz), -1):((import ldz)) then ld_zm:(-1) then ld_zs:(16446)
+}

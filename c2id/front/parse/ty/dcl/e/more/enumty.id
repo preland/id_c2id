@@ -9,16 +9,20 @@ enum_ty(int n0, string tag) {
     r = enum_ref(tag);
   }
 } return int r;
-given boot_a (0, "e"):(0)
-given boot_a given en_add("a", 1) (0, "e"):(0)
+given boot_a {
+  (0, "e"):(0)
+  given en_add("a", 1) (0, "e"):(0)
+}
 
 enum_make(int n0, string tag) {
   int neg = enum_neg(n0);
   int r = enum_final(n0, neg);
   enum_reg(tag, r);
 } return int r;
-given boot_a given en_add("a", 1) (0, "e"):(0)
-given boot_a given en_add("a", -1) (0, "e"):(0)
+given boot_a {
+  given en_add("a", 1) (0, "e"):(0)
+  given en_add("a", -1) (0, "e"):(0)
+}
 
 // An enum with a tag already read is that type again; any other `enum tag` is an int.
 enum_ref(string tag) {
@@ -27,5 +31,7 @@ enum_ref(string tag) {
     r = int_type();
   }
 } return int r;
-given boot_a ("e"):(0)
-given boot_a given enum_reg("e", 7) ("e"):(7)
+given boot_a {
+  ("e"):(0)
+  given enum_reg("e", 7) ("e"):(7)
+}

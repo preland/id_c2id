@@ -10,8 +10,10 @@ ad4(int id) {
     s = ex_txt(a);
   }
 } return string s;
-given txt_fixture (0):("NOT_AN_LVALUE_prim")
-given txt_fixture (5):("NOT_AN_LVALUE_ptr")
+given txt_fixture {
+  (0):("NOT_AN_LVALUE_prim")
+  (5):("NOT_AN_LVALUE_ptr")
+}
 
 // A local is its frame offset. A name the frame pass never saw is a global,
 // which the flat-store model has no answer for yet -- there is no data
@@ -35,5 +37,7 @@ idx_addr(int id) {
   int sz = idx_sz(id);
   string out = idx_body(id, sz);
 } return string out;
-given txt_fixture (0):("(NEEDS_CFG_prim + (NEEDS_CFG_prim * 4))") then calls idx_sz:(0)
-given txt_fixture (1):("(NEEDS_CFG_prim + (NEEDS_CFG_prim * 4))") then calls idx_sz:(1)
+given txt_fixture {
+  (0):("(NEEDS_CFG_prim + (NEEDS_CFG_prim * 4))") then calls idx_sz:(0)
+  (1):("(NEEDS_CFG_prim + (NEEDS_CFG_prim * 4))") then calls idx_sz:(1)
+}

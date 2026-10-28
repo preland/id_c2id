@@ -10,5 +10,7 @@ fl_toi_by(int to, string s, string fnm, string fnu) {
 } chain (int to, string s, string fnm, string fnu) {
   string flv = conv_txt(to, raw);
 } return string flv;
-given txt_fixture given pend_setup given fl_types (3, "t5", "f(", "g("):("t0") then (import pend)[0]:("word t0 = g(t5);")
-given txt_fixture given pend_setup given fl_types (0, "t5", "f(", "g("):("t1") then (import pend)[0]:("word t0 = f(t5);")
+given txt_fixture {
+  given pend_setup given fl_types (3, "t5", "f(", "g("):("t0") then (import pend)[0]:("word t0 = g(t5);")
+  given pend_setup given fl_types (0, "t5", "f(", "g("):("t1") then (import pend)[0]:("word t0 = f(t5);")
+}

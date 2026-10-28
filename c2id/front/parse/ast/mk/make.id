@@ -9,15 +9,19 @@ push_kab(string kind, int a, int b) {
   push((import na), a);
   push((import nb), b);
 } return void;
-given boot_a ("num", 5, 7):() then (import nk)[0]:("num") then (import na)[0]:(5) then (import nb)[0]:(7)
-given boot_a ("var", 9, 2):() then (import nk)[0]:("var") then (import na)[0]:(9) then (import nb)[0]:(2)
+given boot_a {
+  ("num", 5, 7):() then (import nk)[0]:("num") then (import na)[0]:(5) then (import nb)[0]:(7)
+  ("var", 9, 2):() then (import nk)[0]:("var") then (import na)[0]:(9) then (import nb)[0]:(2)
+}
 
 push_st(string s, string tstr) {
   push((import ns), s);
   push((import nt), tstr);
 } return void;
-given boot_a ("x", "ty1"):() then (import ns)[0]:("x") then (import nt)[0]:("ty1")
-given boot_a ("y", "ty2"):() then (import ns)[0]:("y") then (import nt)[0]:("ty2")
+given boot_a {
+  ("x", "ty1"):() then (import ns)[0]:("x") then (import nt)[0]:("ty1")
+  ("y", "ty2"):() then (import ns)[0]:("y") then (import nt)[0]:("ty2")
+}
 
 push_lm(int[] l, int[] m) {
   push((import nl), l);
@@ -26,5 +30,7 @@ push_lm(int[] l, int[] m) {
 } chain (int[] l, int[] m) {
   push((import ntok), tk);
 } return void;
-given boot_a ([1, 2], [3]):() then (import nl)[0]:([1, 2]) then (import nm)[0]:([3]) then len((import ntok)):(1)
-given boot_a ([], []):() then (import nl)[0]:([]) then (import nm)[0]:([])
+given boot_a {
+  ([1, 2], [3]):() then (import nl)[0]:([1, 2]) then (import nm)[0]:([3]) then len((import ntok)):(1)
+  ([], []):() then (import nl)[0]:([]) then (import nm)[0]:([])
+}

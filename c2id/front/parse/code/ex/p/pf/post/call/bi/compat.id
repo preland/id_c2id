@@ -9,5 +9,7 @@ bi_compat(int[] pos) {
   int same = types_same(t1, t2);
   int id = newleaf("num", same, 0, "" + same, "");
 } return int id;
-given boot_a given ty_setup given lexfix stdin "int , int ) ;" ([0]):(2) then (import na)[2]:(1)
-given boot_a given ty_setup given lexfix stdin "int , long ) ;" ([0]):(2) then (import na)[2]:(0)
+given boot_a {
+  given ty_setup given lexfix stdin "int , int ) ;" ([0]):(2) then (import na)[2]:(1)
+  given ty_setup given lexfix stdin "int , long ) ;" ([0]):(2) then (import na)[2]:(0)
+}

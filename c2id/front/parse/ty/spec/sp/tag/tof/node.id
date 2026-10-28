@@ -8,8 +8,10 @@ tof_node(int e, string kind) {
   }
   int ty = newleaf(kind, e, 0, "", "");
 } return int ty;
-given boot_a given boot_b given lexfix given integer_list_set((import tofok), 0, 1) stdin "x" (3, "tof"):(6) then len((import dgmsg)):(0)
-given boot_a given boot_b given lexfix stdin "x" (3, "tof"):(6) then len((import pdtk)):(1)
+given boot_a {
+  given boot_b given lexfix given integer_list_set((import tofok), 0, 1) stdin "x" (3, "tof"):(6) then len((import dgmsg)):(0)
+  given boot_b given lexfix stdin "x" (3, "tof"):(6) then len((import pdtk)):(1)
+}
 
 tof_refuse() {
   int tr_t = tok_last();
@@ -18,6 +20,8 @@ tof_refuse() {
 } chain () {
   defer_tok(tr_t, tr_m, 0);
 } return void;
-given boot_a given boot_b given lexfix stdin "typeof ( g )" ():() then len((import pdtk)):(1)
-given boot_a given boot_b given lexfix stdin "typeof ( g )" ():() then (import pdmsg):(["typeof of an expression and __auto_type are translated in the declaration of a local variable only: this is another place a type is written, where c2id does not know the type of the expression (near: typeof )"])
+given boot_a {
+  given boot_b given lexfix stdin "typeof ( g )" ():() then len((import pdtk)):(1)
+  given boot_b given lexfix stdin "typeof ( g )" ():() then (import pdmsg):(["typeof of an expression and __auto_type are translated in the declaration of a local variable only: this is another place a type is written, where c2id does not know the type of the expression (near: typeof )"])
+}
 

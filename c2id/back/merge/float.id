@@ -21,5 +21,7 @@ mg_float(string mgbody, string mgmask, int[] mgctr) {
     mgr = (import mgzp)[1] + "s" + mgpos;
   }
 } return string mgr;
-given mg_setup given mg_setup_c ("\"0.5\"", "2", [0]):("lvs0")
-given mg_setup given mg_setup_c ("\"0.5\"", "0", [0]):("\"0.5\"")
+given mg_setup {
+  given mg_setup_c ("\"0.5\"", "2", [0]):("lvs0")
+  given mg_setup_c ("\"0.5\"", "0", [0]):("\"0.5\"")
+}

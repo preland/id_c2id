@@ -3,10 +3,12 @@
 ci128_compare(word wqsigned, word wqa, word wqb, int wqop) {
   word wqr = wq_rel(wq_order(wqa, wqb, wqsigned), wqop);
 } return word wqr;
-given wq_cells (1, (import wqx), (import wqy), 2):(1)
-given wq_cells given ld_cset((import wqy), 0, -1) (1, (import wqx), (import wqy), 0):(0)
-given wq_cells (0, (import wqx), (import wqy), 2):(1)
-given wq_cells given ld_cset((import wqy), 0, -1) (0, (import wqx), (import wqy), 0):(1)
+given wq_cells {
+  (1, (import wqx), (import wqy), 2):(1)
+  given ld_cset((import wqy), 0, -1) (1, (import wqx), (import wqy), 0):(0)
+  (0, (import wqx), (import wqy), 2):(1)
+  given ld_cset((import wqy), 0, -1) (0, (import wqx), (import wqy), 0):(1)
+}
 
 wq_rel(word wqd, int wqop) {
   int[] wqk = [wqd < 0, wqd <= 0, wqd > 0, wqd >= 0, wqd == 0, wqd != 0];

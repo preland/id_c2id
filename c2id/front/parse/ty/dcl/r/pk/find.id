@@ -10,8 +10,10 @@ attr_hit(int ah_k, string[] ah_names) {
     ah_hit = ah_k;
   }
 } return int ah_hit;
-given boot_a given boot_b given lexfix stdin "( packed )" (1, ["packed"]):(1)
-given boot_a given boot_b given lexfix stdin "struct packed {" (1, ["packed"]):(-1)
+given boot_a {
+  given boot_b given lexfix stdin "( packed )" (1, ["packed"]):(1)
+  given boot_b given lexfix stdin "struct packed {" (1, ["packed"]):(-1)
+}
 
 attr_find(int af_from, int af_to, string[] af_names) {
   int af_k = af_from;
@@ -21,8 +23,10 @@ attr_find(int af_from, int af_to, string[] af_names) {
     af_k = af_k + 1;
   }
 } return int af_hit;
-given boot_a given boot_b given lexfix stdin "( ( x , packed ) )" (1, 6, ["packed"]):(4)
-given boot_a given boot_b given lexfix stdin "( ( x , packed ) )" (1, 4, ["packed"]):(-1)
+given boot_a {
+  given boot_b given lexfix stdin "( ( x , packed ) )" (1, 6, ["packed"]):(4)
+  given boot_b given lexfix stdin "( ( x , packed ) )" (1, 4, ["packed"]):(-1)
+}
 
 attr_pre_start(int ap_open) {
   int ap_k = ap_open;
@@ -30,5 +34,7 @@ attr_pre_start(int ap_open) {
     ap_k = ap_k - 1;
   }
 } return int ap_k;
-given boot_a given boot_b given lexfix stdin "struct S {" (2):(1)
-given boot_a given boot_b given lexfix stdin "struct __attribute__ ( ( packed ) ) {" (7):(1)
+given boot_a {
+  given boot_b given lexfix stdin "struct S {" (2):(1)
+  given boot_b given lexfix stdin "struct __attribute__ ( ( packed ) ) {" (7):(1)
+}

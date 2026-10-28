@@ -19,5 +19,7 @@ num_dec(int id) {
     s = "(0 - " + (0 - nd_w) + ")";
   }
 } return string s;
-given boot_a given exprfix stdin "5;" ((import extop)):("5")
-given boot_a given exprfix stdin "0xdeadbeef;" ((import extop)):("(0 - 559038737)")
+given boot_a {
+  given exprfix stdin "5;" ((import extop)):("5")
+  given exprfix stdin "0xdeadbeef;" ((import extop)):("(0 - 559038737)")
+}

@@ -32,5 +32,7 @@ cld_lit(word lxd, string lbs) {
   word[] lqr = ld_lit(lbs);
   ld_put(lxd, lqr);
 } return word lxd;
-given ld_cells ((import ldz), "1.5"):((import ldz)) then ld_zm:(-4611686018427387904) then ld_zs:(16383)
-given ld_cells ((import ldz), "-100"):((import ldz)) then ld_zm:(-4035225266123964416) then ld_zs:(49157)
+given ld_cells {
+  ((import ldz), "1.5"):((import ldz)) then ld_zm:(-4611686018427387904) then ld_zs:(16383)
+  ((import ldz), "-100"):((import ldz)) then ld_zm:(-4035225266123964416) then ld_zs:(49157)
+}

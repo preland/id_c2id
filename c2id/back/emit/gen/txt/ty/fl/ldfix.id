@@ -13,5 +13,7 @@ ld_fixture() {
   export int ldn = newleaf("un", (import ldx), 0, "-", "");
   export int ldl = newleaf("num", 0, 0, "1.5L", "");
 } return void;
-given txt_fixture given fl_fixture ():() then (import nk)[11]:("cast")
-given txt_fixture given fl_fixture ():() then (import ns)[10]:("long double")
+given txt_fixture {
+  given fl_fixture ():() then (import nk)[11]:("cast")
+  given fl_fixture ():() then (import ns)[10]:("long double")
+}

@@ -25,5 +25,7 @@ given answer_enum_fix given lexfix stdin "answer" ([0]):(42)
 ce_skip(int[] pos) {
   advance(pos);
 } return int 0;
-given lexfix stdin ")" ([0]):(0) then calls advance:[1]
-given lexfix stdin "5" ([0]):(0) then calls advance:[1]
+given lexfix {
+  stdin ")" ([0]):(0) then calls advance:[1]
+  stdin "5" ([0]):(0) then calls advance:[1]
+}

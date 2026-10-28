@@ -19,6 +19,8 @@ val_txt(int ty, string s) {
     out = load_txt(ty, s);
   }
 } return string out;
-given txt_fixture given pend_setup (0, "X"):("t1")
-given txt_fixture given pend_setup (5, "Y"):("t0")
-given txt_fixture given pend_setup given ldt_types (6, "Y"):("(Y)")
+given txt_fixture {
+  given pend_setup (0, "X"):("t1")
+  given pend_setup (5, "Y"):("t0")
+  given pend_setup given ldt_types (6, "Y"):("(Y)")
+}

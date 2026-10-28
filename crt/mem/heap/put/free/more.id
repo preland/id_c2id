@@ -30,5 +30,7 @@ rover_fix(word h, word nx) {
     poke64((import crt_heap), h);
   }
 } return void;
-given crt_heap_fixture4 ((import h1), (import h0)):() then rover_off:(48)
-given crt_heap_fixture4 ((import h1), (import h1)):() then rover_off:(16)
+given crt_heap_fixture4 {
+  ((import h1), (import h0)):() then rover_off:(48)
+  ((import h1), (import h1)):() then rover_off:(16)
+}

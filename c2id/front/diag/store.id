@@ -25,8 +25,10 @@ tok_clamp(int tk) {
     ix = top;
   }
 } return int ix;
-given boot_a given boot_b given lexfix stdin "int x;" (99):(3)
-given boot_a given boot_b (3):(-1)
+given boot_a {
+  given boot_b given lexfix stdin "int x;" (99):(3)
+  given boot_b (3):(-1)
+}
 
 // `file:line` of token tk; "<input>" when there are no tokens.
 tok_where(int tk) {
@@ -36,5 +38,7 @@ tok_where(int tk) {
     where = (import tfile)[ix] + ":" + (import tline)[ix];
   }
 } return string where;
-given boot_a given boot_b given lexfix stdin "# 3 \"a.c\"\nint x;\nint y;" (1):("a.c:3")
-given boot_a given boot_b given lexfix stdin "# 3 \"a.c\"\nint x;\nint y;" (99):("a.c:4")
+given boot_a {
+  given boot_b given lexfix stdin "# 3 \"a.c\"\nint x;\nint y;" (1):("a.c:3")
+  given boot_b given lexfix stdin "# 3 \"a.c\"\nint x;\nint y;" (99):("a.c:4")
+}

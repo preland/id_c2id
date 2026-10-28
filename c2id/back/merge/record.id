@@ -21,8 +21,10 @@ mg_record(string[] mglines, int mgs, int mge) {
   mg_store(mgs, mge, mgname, mglit);
   mg_group(mgkey, mgname, mgf);
 } return void;
-given mg_setup given mg_setup_c (["blk1_0(word fp) {", "  poke64(fp, 7);", "} return word 3;"], 0, 2):() then (import mgzfn)[0]:("blk1_0")
-given mg_setup given mg_setup_c (["blk1_0(word fp) {", "  poke64(fp, 7);", "} return word 3;"], 0, 2):() then (import mgzfl)[0]:("7,3,")
+given mg_setup {
+  given mg_setup_c (["blk1_0(word fp) {", "  poke64(fp, 7);", "} return word 3;"], 0, 2):() then (import mgzfn)[0]:("blk1_0")
+  given mg_setup_c (["blk1_0(word fp) {", "  poke64(fp, 7);", "} return word 3;"], 0, 2):() then (import mgzfl)[0]:("7,3,")
+}
 
 mg_store(int mgs, int mge, string mgname, string mglit) {
   push((import mgzfs), mgs);
@@ -33,5 +35,7 @@ mg_store(int mgs, int mge, string mgname, string mglit) {
   int mgnum = len(string_split(mglit, ",")) - 1;
   push((import mgzfm), string_repeat("0", mgnum));
 } return void;
-given mg_setup given mg_setup_c (2, 5, "blk2_0", "4,5,"):() then (import mgzfe)[0]:(5)
-given mg_setup given mg_setup_c (2, 5, "blk2_0", "4,5,"):() then (import mgzfm)[0]:("00")
+given mg_setup {
+  given mg_setup_c (2, 5, "blk2_0", "4,5,"):() then (import mgzfe)[0]:(5)
+  given mg_setup_c (2, 5, "blk2_0", "4,5,"):() then (import mgzfm)[0]:("00")
+}

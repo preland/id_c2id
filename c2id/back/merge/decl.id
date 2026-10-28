@@ -9,5 +9,7 @@ mg_name_at(string mgflag, int mgk) {
     mgr = "string " + (import mgzp)[1] + "s" + mgk;
   }
 } return string mgr;
-given mg_setup given mg_setup_c ("1", 3):("word lv3")
-given mg_setup given mg_setup_c ("2", 3):("string lvs3")
+given mg_setup {
+  given mg_setup_c ("1", 3):("word lv3")
+  given mg_setup_c ("2", 3):("string lvs3")
+}

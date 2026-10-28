@@ -14,9 +14,11 @@ add_tok(string kind, string txt) {
 } chain (string kind, string txt) {
   push((import tfile), (import curfile)[0]);
 } return void;
-given init_tokens given init_lines given integer_list_set((import curline), 0, 7) given string_list_set((import curfile), 0, "a.c") ("id", "ab"):() then len((import tfile)):(1) then (import tfile)[0]:("a.c")
-given init_tokens given init_lines ("id", "ab"):() then last_tok_text:("ab")
-given init_tokens given init_lines ("op", "+"):() then last_tok_text:("+")
+given init_tokens {
+  given init_lines given integer_list_set((import curline), 0, 7) given string_list_set((import curfile), 0, "a.c") ("id", "ab"):() then len((import tfile)):(1) then (import tfile)[0]:("a.c")
+  given init_lines ("id", "ab"):() then last_tok_text:("ab")
+  given init_lines ("op", "+"):() then last_tok_text:("+")
+}
 
 // mark.id's at_bol needs two more functions than its own file has room for
 // (drv/st/ is already at 3 files of 3 functions each), so the backward
@@ -28,8 +30,10 @@ at_bol_next(word base, int j) {
     r = at_bol_scan(base, j);
   }
 } return int r;
-given lex_src_fixture ((import gb), -1):(1)
-given lex_src_fixture ((import gb), 9):(0)
+given lex_src_fixture {
+  ((import gb), -1):(1)
+  ((import gb), 9):(0)
+}
 
 at_bol_scan(word base, int j) {
   int c = peek8(base + j);
@@ -38,5 +42,7 @@ at_bol_scan(word base, int j) {
     r = at_bol_next(base, j - 1);
   }
 } return int r;
-given lex_src_fixture ((import gb), 22):(1)
-given lex_src_fixture ((import gb), 9):(0)
+given lex_src_fixture {
+  ((import gb), 22):(1)
+  ((import gb), 9):(0)
+}

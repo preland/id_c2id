@@ -24,5 +24,7 @@ spec_td_apply(int[] pos, int[] sp) {
 } chain (int[] pos, int[] sp) {
   advance(pos);
 } return int 1;
-given typedef_x_fix given lexfix stdin "foo x" ([0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1]):(1) then calls advance:[1]
-given typedef_x_fix given lexfix stdin "foo y" ([0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1]):(1) then calls spec_td_find:[1]
+given typedef_x_fix {
+  given lexfix stdin "foo x" ([0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1]):(1) then calls advance:[1]
+  given lexfix stdin "foo y" ([0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1]):(1) then calls spec_td_find:[1]
+}

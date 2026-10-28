@@ -8,5 +8,7 @@ wd_pick(int id) {
     wout = bin1(id);
   }
 } return string wout;
-given txt_fixture given fl_fixture given wd_fixture given pend_setup given init_frame given init_frame2 given txt_reset (21):("t0")
-given txt_fixture given fl_fixture given wd_fixture given pend_setup given init_frame given init_frame2 given txt_reset (14):("t2")
+given txt_fixture {
+  given fl_fixture given wd_fixture given pend_setup given init_frame given init_frame2 given txt_reset (21):("t0")
+  given fl_fixture given wd_fixture given pend_setup given init_frame given init_frame2 given txt_reset (14):("t2")
+}

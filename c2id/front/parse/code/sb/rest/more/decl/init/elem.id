@@ -7,8 +7,10 @@ init_field(int[] pos) {
   int a = init_item(pos);
   int id = newleaf("dinit", a, 0 - 1, name, "");
 } return int id;
-given boot_a given ty_setup given lexfix stdin ". x = 3" ([0]):(1)
-given boot_a given ty_setup given lexfix stdin ". y = 4" ([0]):(1)
+given boot_a {
+  given ty_setup given lexfix stdin ". x = 3" ([0]):(1)
+  given ty_setup given lexfix stdin ". y = 4" ([0]):(1)
+}
 
 init_elem2(int[] pos) {
   int id = 0;
@@ -18,8 +20,10 @@ init_elem2(int[] pos) {
     id = init_item(pos);
   }
 } return int id;
-given boot_a given ty_setup given lexfix stdin "[ 2 ] = 5" ([0]):(2)
-given boot_a given ty_setup given lexfix stdin "6" ([0]):(0)
+given boot_a {
+  given ty_setup given lexfix stdin "[ 2 ] = 5" ([0]):(2)
+  given ty_setup given lexfix stdin "6" ([0]):(0)
+}
 
 // `[const] = value`: a dinit node, na the value, nb the index, ns empty, nl the
 // last index of a range (equal to nb when it is not one).
@@ -34,5 +38,7 @@ init_index(int[] pos) {
 } chain (int[] pos) {
   int id = newlist("dinit", a, ix, "", [hi]);
 } return int id;
-given boot_a given ty_setup given lexfix stdin "[ 1 ] = 5" ([0]):(2)
-given boot_a given ty_setup given lexfix stdin "[ 3 ] = 6" ([0]):(2)
+given boot_a {
+  given ty_setup given lexfix stdin "[ 1 ] = 5" ([0]):(2)
+  given ty_setup given lexfix stdin "[ 3 ] = 6" ([0]):(2)
+}

@@ -6,5 +6,7 @@ lex_all_mem(string src) {
   int n = len(src);
   lex_mem(base, n);
 } return void;
-given init_tokens given init_lines ("a"):() then len((import tkind)):(2)
-given init_tokens given init_lines (""):() then len((import tkind)):(1)
+given init_tokens {
+  given init_lines ("a"):() then len((import tkind)):(2)
+  given init_lines (""):() then len((import tkind)):(1)
+}

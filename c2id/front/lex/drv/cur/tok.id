@@ -20,5 +20,7 @@ take_tok(int[] pos, string s) {
     ok = 1;
   }
 } return int ok;
-given lex_tok_fixture ([0], "x"):(1)
-given lex_tok_fixture ([0], "y"):(0)
+given lex_tok_fixture {
+  ([0], "x"):(1)
+  ([0], "y"):(0)
+}

@@ -6,16 +6,20 @@ mg_params(string mgmask) {
   string mgnames = mg_names(mgmask);
   string mgr = mg_extra(mgmask, mgnames);
 } return string mgr;
-given mg_setup given mg_setup_c ("011"):(", word lv1, word lv2")
-given mg_setup given mg_setup_c ("000"):("")
+given mg_setup {
+  given mg_setup_c ("011"):(", word lv1, word lv2")
+  given mg_setup_c ("000"):("")
+}
 
 mg_new_params(string mghead, string mgmask) {
   string mgold = string_before(string_after(mghead, "("), ")");
   string mgr = mg_args_join(mgold, mg_params(mgmask));
 } return string mgr;
-given mg_setup given mg_setup_c ("blk1_0(word fp) {", "011"):("word fp, word lv1, word lv2")
-given mg_setup given mg_setup_c ("blk1_0(word fp) {", "000"):("word fp")
-given mg_setup given mg_setup_c ("c_a() {", "01"):("word lv1")
+given mg_setup {
+  given mg_setup_c ("blk1_0(word fp) {", "011"):("word fp, word lv1, word lv2")
+  given mg_setup_c ("blk1_0(word fp) {", "000"):("word fp")
+  given mg_setup_c ("c_a() {", "01"):("word lv1")
+}
 
 mg_args_join(string mgbase, string mgmore) {
   string mgr = mgbase + mgmore;

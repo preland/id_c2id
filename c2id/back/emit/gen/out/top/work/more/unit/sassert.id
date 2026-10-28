@@ -7,5 +7,7 @@ tu_item2(int[] pos) {
     tu_item3(pos);
   }
 } return void;
-given boot_a given boot_b given lexfix stdin "_Static_assert ( 1 , \"m\" ) ;" ([0]):([7])
-given boot_a given boot_b given lexfix stdin "int x;" ([0]):([3]) then calls tu_item3:[1]
+given boot_a {
+  given boot_b given lexfix stdin "_Static_assert ( 1 , \"m\" ) ;" ([0]):([7])
+  given boot_b given lexfix stdin "int x;" ([0]):([3]) then calls tu_item3:[1]
+}

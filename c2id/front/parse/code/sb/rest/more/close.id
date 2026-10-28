@@ -8,6 +8,8 @@ block_close(int[] pos) {
     diag_halt(pos, "the file ends before the '}' that closes a block: the program is incomplete");
   }
 } return void;
-given boot_a given boot_b given lexfix stdin "}" ([0]):([1])
-given boot_a given boot_b given lexfix stdin "# 5 \"u.c\"\nx" ([1]):() then (import dgmsg):(["u.c:5: error: the file ends before the '}' that closes a block: the program is incomplete"])
-given boot_a given boot_b given lexfix stdin "x" ([2]):() then len((import dgmsg)):(0)
+given boot_a {
+  given boot_b given lexfix stdin "}" ([0]):([1])
+  given boot_b given lexfix stdin "# 5 \"u.c\"\nx" ([1]):() then (import dgmsg):(["u.c:5: error: the file ends before the '}' that closes a block: the program is incomplete"])
+  given boot_b given lexfix stdin "x" ([2]):() then len((import dgmsg)):(0)
+}

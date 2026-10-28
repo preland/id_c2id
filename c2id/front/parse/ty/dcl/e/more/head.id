@@ -4,8 +4,10 @@ enum_head(int[] pos) {
   skip_attrs(pos);
   string tag = take_ident(pos);
 } return string tag;
-given lexfix stdin "enum x" ([0]):("x")
-given lexfix stdin "enum { y }" ([0]):("")
+given lexfix {
+  stdin "enum x" ([0]):("x")
+  stdin "enum { y }" ([0]):("")
+}
 
 // One registered enumerator, "answer" -> 42, for en_add's own cases and for
 // has_enum/enum_val's found branch.

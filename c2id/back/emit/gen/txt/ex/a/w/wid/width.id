@@ -18,8 +18,10 @@ load_wid(int ty) {
     w = 8;
   }
 } return int w;
-given txt_fixture (4):(1)
-given txt_fixture (2):(8)
+given txt_fixture {
+  (4):(1)
+  (2):(8)
+}
 
 // sx_bits for a signed type, zx_bits for an unsigned one, called with the width.
 // This is the single most likely source of a silently wrong answer in the
@@ -31,5 +33,7 @@ cvt_name(int ty) {
     s = "sx_bits";
   }
 } return string s;
-given txt_fixture (0):("sx_bits")
-given txt_fixture (1):("zx_bits")
+given txt_fixture {
+  (0):("sx_bits")
+  (1):("zx_bits")
+}

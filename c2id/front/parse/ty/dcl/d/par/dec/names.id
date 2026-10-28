@@ -11,8 +11,10 @@ pn_take(int n) {
     pop((import pnq));
   }
 } return void;
-given ty_setup given pn_fixture (2):() then (import pnj)[0]:("a,b,")
-given ty_setup given pn_fixture (1):() then (import pnj)[0]:("b,")
+given ty_setup {
+  given pn_fixture (2):() then (import pnj)[0]:("a,b,")
+  given pn_fixture (1):() then (import pnj)[0]:("b,")
+}
 
 // The names from index pb on, each followed by a comma.
 pn_join(int pb) {
@@ -23,12 +25,16 @@ pn_join(int pb) {
     i = i + 1;
   }
 } return string out;
-given ty_setup given pn_fixture (0):("a,b,")
-given ty_setup given pn_fixture (1):("b,")
+given ty_setup {
+  given pn_fixture (0):("a,b,")
+  given pn_fixture (1):("b,")
+}
 
 pn_fixture() {
   push((import pnq), "a");
   push((import pnq), "b");
 } return void;
-given ty_setup ():() then len((import pnq)):(2)
-given ty_setup ():() then (import pnq)[1]:("b")
+given ty_setup {
+  ():() then len((import pnq)):(2)
+  ():() then (import pnq)[1]:("b")
+}

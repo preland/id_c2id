@@ -6,8 +6,10 @@ parse_init_list(int[] pos) {
   int[] l = fill_init(pos);
   int id = newlist("init", 0, 0, "", l);
 } return int id;
-given boot_a given ty_setup given lexfix stdin "{ 1 }" ([0]):(1)
-given boot_a given ty_setup given lexfix stdin "{ }" ([0]):(0)
+given boot_a {
+  given ty_setup given lexfix stdin "{ 1 }" ([0]):(1)
+  given ty_setup given lexfix stdin "{ }" ([0]):(0)
+}
 
 fill_init(int[] pos) {
   int[] l = [];
@@ -18,8 +20,10 @@ fill_init(int[] pos) {
   }
   skip_tok(pos, "}");
 } return int[] l;
-given boot_a given ty_setup given lexfix stdin "1 , 2 }" ([0]):([0, 1])
-given boot_a given ty_setup given lexfix stdin "}" ([0]):([])
+given boot_a {
+  given ty_setup given lexfix stdin "1 , 2 }" ([0]):([0, 1])
+  given ty_setup given lexfix stdin "}" ([0]):([])
+}
 
 init_elem(int[] pos) {
   int id = 0;
@@ -29,5 +33,7 @@ init_elem(int[] pos) {
     id = init_elem2(pos);
   }
 } return int id;
-given boot_a given ty_setup given lexfix stdin ". x = 3" ([0]):(1)
-given boot_a given ty_setup given lexfix stdin "7" ([0]):(0)
+given boot_a {
+  given ty_setup given lexfix stdin ". x = 3" ([0]):(1)
+  given ty_setup given lexfix stdin "7" ([0]):(0)
+}

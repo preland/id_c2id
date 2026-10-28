@@ -10,8 +10,10 @@ fl_is_bin(int id) {
   int tb = kid_ty((import nb), id);
   int ok = fl_pair(ta, tb) >= 0;
 } return int ok;
-given txt_fixture given fl_fixture given fl_bin_fixture ((import flb)):(1)
-given txt_fixture given fl_fixture given fl_bin_fixture ((import fli_b)):(0)
+given txt_fixture {
+  given fl_fixture given fl_bin_fixture ((import flb)):(1)
+  given fl_fixture given fl_bin_fixture ((import fli_b)):(0)
+}
 
 fl_bin_txt(int id) {
   int ta = kid_ty((import na), id);
@@ -20,6 +22,8 @@ fl_bin_txt(int id) {
 } chain (int id) {
   string out = fl_bin_pick(id, rt);
 } return string out;
-given txt_fixture given fl_fixture given fl_bin_fixture given pend_setup ((import flb)):("t2") then (import pend)[2]:("word t2 = cfl_add(t0, t1);")
-given txt_fixture given fl_fixture given fl_bin_fixture given pend_setup ((import flc)):("t2") then (import pend)[2]:("word t2 = cfl_lt(t0, t1);")
-given txt_fixture given fl_fixture given fl_bin_fixture given pend_setup ((import flg)):("t5") then (import pend)[5]:("word t5 = cfl_rnd32(t4);")
+given txt_fixture {
+  given fl_fixture given fl_bin_fixture given pend_setup ((import flb)):("t2") then (import pend)[2]:("word t2 = cfl_add(t0, t1);")
+  given fl_fixture given fl_bin_fixture given pend_setup ((import flc)):("t2") then (import pend)[2]:("word t2 = cfl_lt(t0, t1);")
+  given fl_fixture given fl_bin_fixture given pend_setup ((import flg)):("t5") then (import pend)[5]:("word t5 = cfl_rnd32(t4);")
+}

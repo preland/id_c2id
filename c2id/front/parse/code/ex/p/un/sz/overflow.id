@@ -5,8 +5,10 @@ sizeof_expr(int[] pos) {
   int a = parse_unary(pos);
   int id = newleaf("sizeof", a, 0, "", "");
 } return int id;
-given boot_a given lexfix stdin "x;" ([0]):(1)
-given boot_a given lexfix stdin "!y;" ([0]):(2)
+given boot_a {
+  given lexfix stdin "x;" ([0]):(1)
+  given lexfix stdin "!y;" ([0]):(2)
+}
 
 // A compound literal as a statement expression: `({ T __clN = { ... }; __clN; })`,
 // the object being a local of its own whose name no other can take. A frame is
@@ -23,5 +25,7 @@ lit_node(int[] pos, int ty, int init) {
 } chain (int[] pos, int ty, int init) {
   int node = postfix_tail(pos, sx);
 } return int node;
-given boot_a given ty_setup given lexfix stdin ";" ([0], 0, 0):(4)
-given boot_a given ty_setup given lexfix stdin ".x" ([0], 0, 0):(5)
+given boot_a {
+  given ty_setup given lexfix stdin ";" ([0], 0, 0):(4)
+  given ty_setup given lexfix stdin ".x" ([0], 0, 0):(5)
+}

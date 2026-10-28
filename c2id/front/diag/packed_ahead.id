@@ -8,9 +8,11 @@ packed_ahead(int ast) {
     ok = 1;
   }
 } return int ok;
-given boot_a given boot_b given lexfix stdin "__attribute__ ( ( packed ) ) S { int a ; } x ;" (0):(1)
-given boot_a given boot_b given lexfix stdin "struct __attribute__((packed)) S x ;" (1):(0)
-given boot_a given boot_b given lexfix stdin "struct __attribute__((packed)) S { int a ; } x ;" (1):(1)
+given boot_a {
+  given boot_b given lexfix stdin "__attribute__ ( ( packed ) ) S { int a ; } x ;" (0):(1)
+  given boot_b given lexfix stdin "struct __attribute__((packed)) S x ;" (1):(0)
+  given boot_b given lexfix stdin "struct __attribute__((packed)) S { int a ; } x ;" (1):(1)
+}
 
 // Whether the group closed at token close is the body of a struct, a union or an enum:
 // reading back from its `{` to a `;`, a `{` or a `}`, the keyword comes before
@@ -22,9 +24,11 @@ brace_tag(int open) {
     ok = 1;
   }
 } return int ok;
-given boot_a given boot_b given lexfix stdin "union U { int a ; }" (2):(1)
-given boot_a given boot_b given lexfix stdin "enum E { A } ;" (2):(1)
-given boot_a given boot_b given lexfix stdin "int f ( ) { }" (4):(0)
+given boot_a {
+  given boot_b given lexfix stdin "union U { int a ; }" (2):(1)
+  given boot_b given lexfix stdin "enum E { A } ;" (2):(1)
+  given boot_b given lexfix stdin "int f ( ) { }" (4):(0)
+}
 
 su_back(int sb_open) {
   int sb_k = sb_open;
@@ -32,5 +36,7 @@ su_back(int sb_open) {
     sb_k = sb_k - 1;
   }
 } return int sb_k;
-given boot_a given boot_b given lexfix stdin "x ; struct S { }" (4):(3)
-given boot_a given boot_b given lexfix stdin "int f ( ) { }" (4):(1)
+given boot_a {
+  given boot_b given lexfix stdin "x ; struct S { }" (4):(3)
+  given boot_b given lexfix stdin "int f ( ) { }" (4):(1)
+}

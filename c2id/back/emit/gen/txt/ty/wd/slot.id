@@ -8,8 +8,10 @@ wd_tmp(int wk) {
 } chain (int wk) {
   string wst = ex_txt(wa);
 } return string wst;
-given txt_fixture given pend_setup given init_frame given init_frame2 given txt_reset (1):("(fp + 16)")
-given txt_fixture given pend_setup given init_frame given init_frame2 given txt_reset (2):("(fp + 16)") then (import frsz)[0]:(32)
+given txt_fixture {
+  given pend_setup given init_frame given init_frame2 given txt_reset (1):("(fp + 16)")
+  given pend_setup given init_frame given init_frame2 given txt_reset (2):("(fp + 16)") then (import frsz)[0]:(32)
+}
 
 // The count of a shift: an integer of whatever type, or the low word of a 128-bit one.
 wd_count(int wc) {
@@ -19,5 +21,7 @@ wd_count(int wc) {
     wtx = name_val("peek64(" + wtx + ")");
   }
 } return string wtx;
-given txt_fixture given pend_setup given fl_fixture given wd_fixture given init_frame given init_frame2 given txt_reset ((import fli)):("5")
-given txt_fixture given pend_setup given fl_fixture given wd_fixture given init_frame given init_frame2 given txt_reset ((import wdx)):("t1") then (import pend)[1]:("word t1 = peek64(t0);")
+given txt_fixture {
+  given pend_setup given fl_fixture given wd_fixture given init_frame given init_frame2 given txt_reset ((import fli)):("5")
+  given pend_setup given fl_fixture given wd_fixture given init_frame given init_frame2 given txt_reset ((import wdx)):("t1") then (import pend)[1]:("word t1 = peek64(t0);")
+}

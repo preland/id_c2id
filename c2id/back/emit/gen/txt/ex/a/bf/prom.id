@@ -8,5 +8,7 @@ bfx_prom(int id, int ty) {
     bfo = (import stdty)[0];
   }
 } return int bfo;
-given txt_fixture given ty_setup (0, 5):(5)
-given txt_fixture given ty_setup (5, 7):(7)
+given txt_fixture {
+  given ty_setup (0, 5):(5)
+  given ty_setup (5, 7):(7)
+}

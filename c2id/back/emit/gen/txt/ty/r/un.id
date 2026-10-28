@@ -12,8 +12,10 @@ un_ty(int id) {
     ty = un_ty2(id);
   }
 } return int ty;
-given txt_fixture (0):(0) then calls un_ty2:(0)
-given txt_fixture (5):(0) then calls un_ty2:(5)
+given txt_fixture {
+  (0):(0) then calls un_ty2:(0)
+  (5):(0) then calls un_ty2:(5)
+}
 
 // The `&` case builds a fresh ptr node. Lazily -- an eager arm here would
 // allocate one on every unary operator in the program.
@@ -27,8 +29,10 @@ un_ty2(int id) {
     ty = un_ty3(id);
   }
 } return int ty;
-given txt_fixture (0):(0) then calls un_ty3:(0)
-given txt_fixture (5):(0) then calls un_ty3:(5)
+given txt_fixture {
+  (0):(0) then calls un_ty3:(0)
+  (5):(0) then calls un_ty3:(5)
+}
 
 un_ty3(int id) {
   int aty = kid_ty((import na), id);
@@ -37,6 +41,8 @@ un_ty3(int id) {
     ty = (import stdty)[0];
   }
 } return int ty;
-given txt_fixture given string_list_set((import nk), 1, "cast") given integer_list_set((import nb), 1, 4) given integer_list_set((import na), 2, 1) given string_list_set((import ns), 2, "-") (2):(0)
-given txt_fixture (5):(0)
-given txt_fixture (0):(0)
+given txt_fixture {
+  given string_list_set((import nk), 1, "cast") given integer_list_set((import nb), 1, 4) given integer_list_set((import na), 2, 1) given string_list_set((import ns), 2, "-") (2):(0)
+  (5):(0)
+  (0):(0)
+}

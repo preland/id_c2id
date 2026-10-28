@@ -9,5 +9,7 @@ bin_pick(int id) {
     s = wd_pick(id);
   }
 } return string s;
-given txt_fixture given pend_setup given fl_fixture given fl_bin_fixture ((import flb)):("t2")
-given txt_fixture given pend_setup given fl_fixture given fl_bin_fixture ((import fli_b)):("t0")
+given txt_fixture {
+  given pend_setup given fl_fixture given fl_bin_fixture ((import flb)):("t2")
+  given pend_setup given fl_fixture given fl_bin_fixture ((import fli_b)):("t0")
+}

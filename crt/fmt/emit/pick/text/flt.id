@@ -20,6 +20,8 @@ conv_f(word fmt, word c, word[] args, word[] st, word[] fs) {
     txt = spec_txt(fmt, st, fs);
   }
 } return string txt;
-given crt_fmt_fixture ((import fmtbuf), 102, [4609434218613702656], [0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]):("1.500000")
-given crt_fmt_fixture ((import fmtbuf), 122, [0], [3, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]):("-05")
+given crt_fmt_fixture {
+  ((import fmtbuf), 102, [4609434218613702656], [0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]):("1.500000")
+  ((import fmtbuf), 122, [0], [3, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]):("-05")
+}
 

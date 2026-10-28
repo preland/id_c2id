@@ -11,8 +11,10 @@ emit_mark() {
   emit_mark2(g);
   integer_list_set((import gfn), 0, g + 1);
 } return void;
-given init_gfn ():() then prints:("==== FILE b/ax/bx/cx/dx/ex/fx/gx/hx/fa.id\n")
-given init_gfn ():() then calls emit_mark2:(0)
+given init_gfn {
+  ():() then prints:("==== FILE b/ax/bx/cx/dx/ex/fx/gx/hx/fa.id\n")
+  ():() then calls emit_mark2:(0)
+}
 
 emit_mark2(int g) {
   int k = g % (import funcs_per_file);
@@ -30,5 +32,7 @@ emit_open(int fn, int b) {
   emit_head("word fp", "blk" + fn + "_" + b + "(word fp) {");
   emit_stmts(b);
 } return void;
-given init_gfn given cfg_body_fixture (0, 0):() then prints:("blk0_0(word fp) {\n")
-given init_gfn given cfg_body_fixture (1, 1):() then prints:("blk1_1(word fp) {\n")
+given init_gfn {
+  given cfg_body_fixture (0, 0):() then prints:("blk0_0(word fp) {\n")
+  given cfg_body_fixture (1, 1):() then prints:("blk1_1(word fp) {\n")
+}

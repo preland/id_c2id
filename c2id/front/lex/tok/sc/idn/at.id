@@ -5,5 +5,7 @@ is_pfx_at(word base, int i, int e) {
   string s = slice(base, i, e);
   int ok = list_string_index((import pfx_words), s) >= 0;
 } return int ok;
-given lex_src_fixture ((import gb), 39, 41):(1)
-given lex_src_fixture ((import gb), 2, 4):(0)
+given lex_src_fixture {
+  ((import gb), 39, 41):(1)
+  ((import gb), 2, 4):(0)
+}

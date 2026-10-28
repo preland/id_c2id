@@ -8,8 +8,10 @@ sx_ty(int id) {
     ty = sx_last(sl[len(sl) - 1]);
   }
 } return int ty;
-given txt_fixture given sx_tfix (8):(5)
-given txt_fixture given sx_tfix (9):(0)
+given txt_fixture {
+  given sx_tfix (8):(5)
+  given sx_tfix (9):(0)
+}
 
 sx_last(int stm) {
   int ty = 0;
@@ -17,8 +19,10 @@ sx_last(int stm) {
     ty = ex_ty((import na)[stm]);
   }
 } return int ty;
-given txt_fixture given sx_tfix (7):(5)
-given txt_fixture given sx_tfix (6):(0)
+given txt_fixture {
+  given sx_tfix (7):(5)
+  given sx_tfix (6):(0)
+}
 
 ety13(int id) {
   int ty = 0;
@@ -28,5 +32,7 @@ ety13(int id) {
     ty = call_ty(id);
   }
 } return int ty;
-given txt_fixture given sx_tfix (8):(5)
-given txt_fixture (0):(0) then calls call_ty:(0)
+given txt_fixture {
+  given sx_tfix (8):(5)
+  (0):(0) then calls call_ty:(0)
+}

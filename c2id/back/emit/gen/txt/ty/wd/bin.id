@@ -11,8 +11,10 @@ wd_is_bin(int id) {
   int wq = is_ptr_kids(id, 0);
   int wok = wd_only(wk, wf, wq);
 } return int wok;
-given txt_fixture given fl_fixture given wd_fixture (14):(1)
-given txt_fixture given fl_fixture given wd_fixture (21):(0)
+given txt_fixture {
+  given fl_fixture given wd_fixture (14):(1)
+  given fl_fixture given wd_fixture (21):(0)
+}
 
 // 1 when a 128-bit operand is there (wk > 0) and neither a floating-point (wf) nor
 // a pointer (wq) one is.
@@ -34,6 +36,8 @@ wd_opty(int id) {
     wt = promote_ty(kid_ty((import na), id));
   }
 } return int wt;
-given txt_fixture given fl_fixture given wd_fixture (14):(10)
-given txt_fixture given fl_fixture given wd_fixture (15):(11)
-given txt_fixture given fl_fixture given wd_fixture (17):(10)
+given txt_fixture {
+  given fl_fixture given wd_fixture (14):(10)
+  given fl_fixture given wd_fixture (15):(11)
+  given fl_fixture given wd_fixture (17):(10)
+}

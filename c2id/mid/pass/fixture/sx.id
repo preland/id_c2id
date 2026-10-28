@@ -11,5 +11,7 @@ sx_fix() {
   export int sx_two = newnode("stmtx", 0, 0, "", "", [(import sx_exy), (import sx_e4)], [0]);
   export int sx_blk = newnode("block", 0, 0, "", "", [(import sx_e4)], [0]);
 } return void;
-given low_fix ():() then calls newnode:("stmtx", 0, 0, "", "", [20], [0])
-given low_fix ():() then calls newnode:("stmtx", 0, 0, "", "", [21, 20], [0])
+given low_fix {
+  ():() then calls newnode:("stmtx", 0, 0, "", "", [20], [0])
+  ():() then calls newnode:("stmtx", 0, 0, "", "", [21, 20], [0])
+}

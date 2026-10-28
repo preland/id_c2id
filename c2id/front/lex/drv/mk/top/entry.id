@@ -32,5 +32,7 @@ lex_all(string src) {
   init_lines();
   lex_all_mem(src);
 } return void;
-given init_tokens ("a"):() then len((import tkind)):(2)
-given init_tokens (""):() then len((import tkind)):(1)
+given init_tokens {
+  ("a"):() then len((import tkind)):(2)
+  (""):() then len((import tkind)):(1)
+}

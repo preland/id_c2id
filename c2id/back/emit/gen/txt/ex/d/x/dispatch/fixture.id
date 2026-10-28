@@ -9,8 +9,10 @@ assign_fixture() {
   int t = newleaf("prim", 4, 1, "int", "");
   int aid = newleaf("assign", t, t, "=", "");
 } return void;
-given txt_fixture ():() then calls newleaf:("assign", 6, 6, "=", "")
-given txt_fixture ():() then calls newleaf:("prim", 4, 1, "int", "")
+given txt_fixture {
+  ():() then calls newleaf:("assign", 6, 6, "=", "")
+  ():() then calls newleaf:("prim", 4, 1, "int", "")
+}
 
 // A mutation swapping usual_ty(aty, bty) for usual_ty(bty, aty) in pair_uty
 // also went green: every prim/ptr node defaults ex_ty to the same ty_int,
@@ -21,5 +23,7 @@ pair_fixture() {
   int n = newleaf("num", 100, 0, "100L", "");
   int bid = newleaf("bin", n, 0, "+", "");
 } return void;
-given txt_fixture ():() then calls newleaf:("num", 100, 0, "100L", "")
-given txt_fixture ():() then calls newleaf:("bin", 6, 0, "+", "")
+given txt_fixture {
+  ():() then calls newleaf:("num", 100, 0, "100L", "")
+  ():() then calls newleaf:("bin", 6, 0, "+", "")
+}

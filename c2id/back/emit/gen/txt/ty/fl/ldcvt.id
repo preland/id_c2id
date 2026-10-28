@@ -12,8 +12,10 @@ fl_cvt1(int to, int from, string s, int kt, int kf) {
     out = fl_cvt2(to, from, s, kt, kf);
   }
 } return string out;
-given txt_fixture given pend_setup given fl_types (6, 0, "t5", 2, 0):("t0") then (import pend)[0]:("word t0 = cfl_of_int(t5);")
-given txt_fixture given pend_setup given init_frame given init_frame2 given txt_reset given ldt_types (6, 0, "t5", 3, 0):("t0") then (import pend)[0]:("word t0 = cld_of_int((fp + 16), t5);")
+given txt_fixture {
+  given pend_setup given fl_types (6, 0, "t5", 2, 0):("t0") then (import pend)[0]:("word t0 = cfl_of_int(t5);")
+  given pend_setup given init_frame given init_frame2 given txt_reset given ldt_types (6, 0, "t5", 3, 0):("t0") then (import pend)[0]:("word t0 = cld_of_int((fp + 16), t5);")
+}
 
 ld_cvt(int to, int from, string s, int kt, int kf) {
   string out = s;
@@ -24,9 +26,11 @@ ld_cvt(int to, int from, string s, int kt, int kf) {
     out = ld_to(to, kt, s);
   }
 } return string out;
-given txt_fixture given pend_setup given init_frame given init_frame2 given txt_reset given ldt_types (6, 0, "t5", 3, 0):("t0") then (import pend)[0]:("word t0 = cld_of_int((fp + 16), t5);")
-given txt_fixture given pend_setup given fl_types given ldt_types (6, 8, "t5", 2, 3):("t0") then (import pend)[0]:("word t0 = ld_nar(t5, 53, 0 - 1022);")
-given txt_fixture given pend_setup given ldt_types (6, 6, "t5", 3, 3):("t5")
+given txt_fixture {
+  given pend_setup given init_frame given init_frame2 given txt_reset given ldt_types (6, 0, "t5", 3, 0):("t0") then (import pend)[0]:("word t0 = cld_of_int((fp + 16), t5);")
+  given pend_setup given fl_types given ldt_types (6, 8, "t5", 2, 3):("t0") then (import pend)[0]:("word t0 = ld_nar(t5, 53, 0 - 1022);")
+  given pend_setup given ldt_types (6, 6, "t5", 3, 3):("t5")
+}
 
 ld_ofname(int from, int kf) {
   string fnm = "cld_of_int";
@@ -37,6 +41,8 @@ ld_ofname(int from, int kf) {
     fnm = "cld_of_uint";
   }
 } return string fnm;
-given txt_fixture (0, 0):("cld_of_int")
-given txt_fixture (3, 0):("cld_of_uint")
-given txt_fixture (0, 2):("cld_of_dbl")
+given txt_fixture {
+  (0, 0):("cld_of_int")
+  (3, 0):("cld_of_uint")
+  (0, 2):("cld_of_dbl")
+}

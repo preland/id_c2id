@@ -8,5 +8,7 @@ uop_fixture() {
   int u = newleaf("prim", 4, 1, "/", "");
   int md = newleaf("prim", 4, 1, "%", "");
 } return void;
-given txt_fixture ():() then calls newleaf:("prim", 4, 1, "/", "")
-given txt_fixture ():() then calls newleaf:("prim", 4, 1, "%", "")
+given txt_fixture {
+  ():() then calls newleaf:("prim", 4, 1, "/", "")
+  ():() then calls newleaf:("prim", 4, 1, "%", "")
+}

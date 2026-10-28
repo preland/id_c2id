@@ -6,8 +6,10 @@ chk_mode(int id, int md) {
     diag_node(id, "fopen with mode " + lit + ": only r, w and a, followed by b and + alone, are supported");
   }
 } return void;
-given boot_a given boot_b given lexfix given tu_load given reach_all stdin "int main(void) { fopen(\"a\", \"wx\"); return 0; }" (12, 11):() then (import dgmsg):([":1: error: fopen with mode \"wx\": only r, w and a, followed by b and + alone, are supported"])
-given boot_a given boot_b given lexfix given tu_load given reach_all stdin "int main(void) { fopen(\"a\", \"w\"); return 0; }" (12, 11):() then len((import dgmsg)):(0)
+given boot_a {
+  given boot_b given lexfix given tu_load given reach_all stdin "int main(void) { fopen(\"a\", \"wx\"); return 0; }" (12, 11):() then (import dgmsg):([":1: error: fopen with mode \"wx\": only r, w and a, followed by b and + alone, are supported"])
+  given boot_b given lexfix given tu_load given reach_all stdin "int main(void) { fopen(\"a\", \"w\"); return 0; }" (12, 11):() then len((import dgmsg)):(0)
+}
 
 // The raw text of a string literal node, quotes included, or "" for any other node.
 lit_of(int a) {
@@ -16,9 +18,11 @@ lit_of(int a) {
     lit = lit_join((import ns)[a]);
   }
 } return string lit;
-given boot_a given boot_b given lexfix given tu_load stdin "char *s = \"ab\"; int x = 1;" (8):("\"ab\"")
-given boot_a given boot_b given lexfix given tu_load stdin "char *s = \"a\" \"b\"; int x = 1;" (8):("\"ab\"")
-given boot_a given boot_b given lexfix given tu_load stdin "char *s = \"ab\"; int x = 1;" (10):("")
+given boot_a {
+  given boot_b given lexfix given tu_load stdin "char *s = \"ab\"; int x = 1;" (8):("\"ab\"")
+  given boot_b given lexfix given tu_load stdin "char *s = \"a\" \"b\"; int x = 1;" (8):("\"ab\"")
+  given boot_b given lexfix given tu_load stdin "char *s = \"ab\"; int x = 1;" (10):("")
+}
 
 // 1 when a mode literal (quotes included) is one the runtime does not provide: not
 // r, w or a first, or anything but b and + after it. A mode that is no literal is

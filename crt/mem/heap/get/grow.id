@@ -7,8 +7,10 @@ grow_heap(word need) {
     r = grow_isl(need);
   }
 } return word r;
-given crt_heap_fixture (32):((import hnext)) then isl0_off:(96)
-given crt_heap_fixture (2147483648):(0) then isl0_off:(0)
+given crt_heap_fixture {
+  (32):((import hnext)) then isl0_off:(96)
+  (2147483648):(0) then isl0_off:(0)
+}
 
 // The island's bytes: `need` rounded to 8, and never less than a mebibyte, so
 // a heap that grows does so in steps rather than one block at a time.
@@ -33,5 +35,7 @@ grow_isl(word need) {
   poke64((import crt_heap) + 8, ibase + sz);
   init_rest(ibase, sz, 0);
 } return word ibase;
-given crt_heap_fixture (32):((import hnext)) then sent_off:(1048672) then isl0_off:(96)
-given crt_heap_fixture (2097153):((import hnext)) then isl1_word:(2097160)
+given crt_heap_fixture {
+  (32):((import hnext)) then sent_off:(1048672) then isl0_off:(96)
+  (2097153):((import hnext)) then isl1_word:(2097160)
+}

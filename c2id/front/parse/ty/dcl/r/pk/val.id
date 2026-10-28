@@ -5,5 +5,7 @@ attr_value(int av_g) {
     av_n = attr_arg(av_g);
   }
 } return int av_n;
-given boot_a given boot_b given lexfix stdin "( aligned ( 4 ) )" (1):(4)
-given boot_a given boot_b given lexfix stdin "( aligned ( 4 ) )" (-1):(0)
+given boot_a {
+  given boot_b given lexfix stdin "( aligned ( 4 ) )" (1):(4)
+  given boot_b given lexfix stdin "( aligned ( 4 ) )" (-1):(0)
+}

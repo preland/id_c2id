@@ -10,8 +10,10 @@ emit_term(int b) {
     emit_term2(b);
   }
 } return void;
-given init_gfn given cfg_body_fixture (0):() then calls emit_term2:(0)
-given init_gfn given cfg_body_fixture (1):() then calls emit_term2:(1)
+given init_gfn {
+  given cfg_body_fixture (0):() then calls emit_term2:(0)
+  given cfg_body_fixture (1):() then calls emit_term2:(1)
+}
 
 emit_term2(int b) {
   if((import bkind)[b] == "end") {
@@ -20,8 +22,10 @@ emit_term2(int b) {
     emit_cond(b);
   }
 } return void;
-given init_gfn given cfg_body_fixture (0):() then calls emit_end:(0)
-given init_gfn given cfg_body_fixture (1):() then calls emit_end:(1)
+given init_gfn {
+  given cfg_body_fixture (0):() then calls emit_end:(0)
+  given cfg_body_fixture (1):() then calls emit_end:(1)
+}
 
 emit_end(int b) {
   int e = (import bex)[b];
@@ -30,5 +34,7 @@ emit_end(int b) {
 } chain (int b) {
   emit_cut("} return word nxt;");
 } return void;
-given init_gfn given cfg_body_fixture (0):() then prints:("  poke64(fp, 0);\n  word nxt = 0 - 1;\n} return word nxt;\n")
-given init_gfn given cfg_body_fixture (1):() then calls emit_ret:(-1)
+given init_gfn {
+  given cfg_body_fixture (0):() then prints:("  poke64(fp, 0);\n  word nxt = 0 - 1;\n} return word nxt;\n")
+  given cfg_body_fixture (1):() then calls emit_ret:(-1)
+}

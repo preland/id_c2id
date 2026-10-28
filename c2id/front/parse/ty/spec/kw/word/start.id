@@ -10,8 +10,10 @@ is_type_start(int[] pos) {
     ok = is_typedef(s2);
   }
 } return int ok;
-given ty_setup given lexfix stdin "int" ([0]):(1)
-given ty_setup given lexfix stdin "xyz" ([0]):(0)
+given ty_setup {
+  given lexfix stdin "int" ([0]):(1)
+  given lexfix stdin "xyz" ([0]):(0)
+}
 
 norm_kw(string s) {
   string out = s;

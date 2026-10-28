@@ -28,5 +28,7 @@ re_len(word p, word n) {
     cn = re_min(sz, n);
   }
 } return word cn;
-given crt_heap_fixture ((import p0), 16):(16)
-given crt_heap_fixture (0, 16):(0)
+given crt_heap_fixture {
+  ((import p0), 16):(16)
+  (0, 16):(0)
+}

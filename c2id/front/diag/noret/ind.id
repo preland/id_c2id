@@ -9,8 +9,10 @@ call_ind(int id) {
     ind = callee_ind((import na)[id]);
   }
 } return int ind;
-given noret_init given boot_a given boot_b given lexfix given tu_load given mx_fixture stdin "void g(void); void f(void) { g(); }" ((import mxc)):(0)
-given noret_init given boot_a given boot_b given lexfix given tu_load given mx_fixture stdin "void f(void) { p(); }" ((import mxc)):(1)
+given noret_init {
+  given boot_a given boot_b given lexfix given tu_load given mx_fixture stdin "void g(void); void f(void) { g(); }" ((import mxc)):(0)
+  given boot_a given boot_b given lexfix given tu_load given mx_fixture stdin "void f(void) { p(); }" ((import mxc)):(1)
+}
 
 callee_ind(int a) {
   int ind = 1;
@@ -19,9 +21,11 @@ callee_ind(int a) {
     ind = 1 - known;
   }
 } return int ind;
-given noret_init given boot_a given boot_b given lexfix given tu_load given mx_fixture stdin "void g(void); void f(void) { g(); }" ((import mxv)):(0)
-given noret_init given boot_a given boot_b given lexfix given tu_load given mx_fixture stdin "void f(void) { p(); }" ((import mxv)):(1)
-given noret_init given boot_a given boot_b given lexfix given tu_load stdin "int v;" (-1):(1)
+given noret_init {
+  given boot_a given boot_b given lexfix given tu_load given mx_fixture stdin "void g(void); void f(void) { g(); }" ((import mxv)):(0)
+  given boot_a given boot_b given lexfix given tu_load given mx_fixture stdin "void f(void) { p(); }" ((import mxv)):(1)
+  given boot_a given boot_b given lexfix given tu_load stdin "int v;" (-1):(1)
+}
 
 // Whether a name is a declared function. A name never declared at all takes
 // dflt: 0 for a callee that must be known, 1 for C's implicit declaration, which

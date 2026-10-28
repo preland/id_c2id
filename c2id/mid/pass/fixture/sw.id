@@ -4,5 +4,7 @@ sw_fix() {
   export int sw_s1 = newnode("switch", 9, 0, "", "", [0], [0]);
   export int sw_s2 = newnode("switch", 6, 0, "", "", [0], [0]);
 } return void;
-given low_fix ():() then calls newnode:("switch", 9, 0, "", "", [0], [0])
-given low_fix ():() then calls newnode:("switch", 6, 0, "", "", [0], [0])
+given low_fix {
+  ():() then calls newnode:("switch", 9, 0, "", "", [0], [0])
+  ():() then calls newnode:("switch", 6, 0, "", "", [0], [0])
+}

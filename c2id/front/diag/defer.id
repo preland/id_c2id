@@ -11,10 +11,12 @@ defer_tok(int dt_tk, string dt_msg, int dt_seg) {
   push((import pdmsg), dt_msg);
   push((import pdsg), dt_seg);
 } return void;
-given boot_a given boot_b given lexfix (5, "m", 0):() then (import pdtk):([5])
-given boot_a given boot_b given lexfix (7, "m", 0):() then (import pdmsg):(["m"])
-given boot_a (5, "m", 1):() then (import pdsg):([1])
-given boot_a given defer_tok(2, "n", 0) (6, "m", 1):() then (import pdsg):([0, 1])
+given boot_a {
+  given boot_b given lexfix (5, "m", 0):() then (import pdtk):([5])
+  given boot_b given lexfix (7, "m", 0):() then (import pdmsg):(["m"])
+  (5, "m", 1):() then (import pdsg):([1])
+  given defer_tok(2, "n", 0) (6, "m", 1):() then (import pdsg):([0, 1])
+}
 
 defer_settle(int ds_n0) {
   if(len((import fnames)) > ds_n0) {
@@ -24,8 +26,10 @@ defer_settle(int ds_n0) {
   }
   defer_clear();
 } return void;
-given boot_a given boot_b given lexfix given defer_tok(3, "m", 0) given tu_add("f", 0, 0) (0):() then (import qfn):([0]) then len((import dgmsg)):(0)
-given boot_a given boot_b given lexfix given defer_tok(3, "m", 0) (0):() then len((import qfn)):(0) then len((import dgmsg)):(1)
+given boot_a {
+  given boot_b given lexfix given defer_tok(3, "m", 0) given tu_add("f", 0, 0) (0):() then (import qfn):([0]) then len((import dgmsg)):(0)
+  given boot_b given lexfix given defer_tok(3, "m", 0) (0):() then len((import qfn)):(0) then len((import dgmsg)):(1)
+}
 
 defer_clear() {
   while(len((import pdtk)) > 0) {
@@ -34,5 +38,7 @@ defer_clear() {
     pop((import pdsg));
   }
 } return void;
-given boot_a given defer_tok(1, "m", 0) ():() then len((import pdtk)):(0) then len((import pdsg)):(0)
-given boot_a ():() then len((import pdmsg)):(0)
+given boot_a {
+  given defer_tok(1, "m", 0) ():() then len((import pdtk)):(0) then len((import pdsg)):(0)
+  ():() then len((import pdmsg)):(0)
+}

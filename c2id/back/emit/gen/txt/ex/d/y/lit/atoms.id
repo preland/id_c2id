@@ -11,8 +11,10 @@ str_txt(int id) {
   int j = str_slot((import ns)[id]);
   string out = name_val("peek64(" + gbase_at((import soff)[j]) + ")");
 } return string out;
-given txt_fixture given pend_setup (0):("t0") then calls name_val:("peek64((import gbase))")
-given txt_fixture given pend_setup (5):("t0") then calls name_val:("peek64((import gbase))")
+given txt_fixture {
+  given pend_setup (0):("t0") then calls name_val:("peek64((import gbase))")
+  given pend_setup (5):("t0") then calls name_val:("peek64((import gbase))")
+}
 
 // A cast is exactly the width conversion (a floating-point type on either side is
 // fl_cvt's), which is the same operation an
@@ -25,8 +27,10 @@ cast_txt(int id) {
 } chain (int id) {
   string s = cast_conv(b, fa, exa);
 } return string s;
-given txt_fixture given pend_setup (0):("t0") then calls conv_txt:(1, "NEEDS_CFG_prim")
-given txt_fixture given pend_setup (5):("t0") then calls conv_txt:(0, "NEEDS_CFG_prim")
+given txt_fixture {
+  given pend_setup (0):("t0") then calls conv_txt:(1, "NEEDS_CFG_prim")
+  given pend_setup (5):("t0") then calls conv_txt:(0, "NEEDS_CFG_prim")
+}
 
 // sizeof is answered at translation time -- it is the one C operator that
 // never survives into the output. nb holds the type node for `sizeof(T)`;
@@ -35,5 +39,7 @@ sizeof_txt(int id) {
   int sz = sizeof_sz(id);
   string s = "" + sz;
 } return string s;
-given txt_fixture (0):("4") then calls sizeof_sz:(0)
-given txt_fixture (1):("4") then calls sizeof_sz:(1)
+given txt_fixture {
+  (0):("4") then calls sizeof_sz:(0)
+  (1):("4") then calls sizeof_sz:(1)
+}

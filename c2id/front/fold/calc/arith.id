@@ -6,9 +6,11 @@ cw_arith(string ar_o, word ar_l, int ar_lt, word ar_r, int ar_rt) {
   word ar_v = cw_calc(ar_o, ar_a, ar_b, ar_t);
   integer_list_set((import cwty), 0, ar_t);
 } return word ar_v;
-given boot_a ("+", 2147483647, 9, 1, 9):(-2147483648) then (import cwty)[0]:(9)
-given boot_a ("-", 0, 8, 1, 9):(4294967295) then (import cwty)[0]:(8)
-given boot_a ("*", 4294967296, 16, 4294967296, 17):(0) then (import cwty)[0]:(16)
+given boot_a {
+  ("+", 2147483647, 9, 1, 9):(-2147483648) then (import cwty)[0]:(9)
+  ("-", 0, 8, 1, 9):(4294967295) then (import cwty)[0]:(8)
+  ("*", 4294967296, 16, 4294967296, 17):(0) then (import cwty)[0]:(16)
+}
 
 cw_calc(string ck_o, word ck_a, word ck_b, int ck_t) {
   word ck_v = cw_c2(ck_o, ck_a, ck_b, ck_t);

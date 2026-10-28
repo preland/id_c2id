@@ -8,5 +8,7 @@ sx_tfix() {
 } chain () {
   export int sx_sn = newnode("stmtx", 0, 0, "", "", [(import sx_str)], [0]);
 } return void;
-given txt_fixture ():() then calls newnode:("stmtx", 0, 0, "", "", [7], [0])
-given txt_fixture ():() then calls newnode:("stmtx", 0, 0, "", "", [6], [0])
+given txt_fixture {
+  ():() then calls newnode:("stmtx", 0, 0, "", "", [7], [0])
+  ():() then calls newnode:("stmtx", 0, 0, "", "", [6], [0])
+}

@@ -5,8 +5,10 @@ tof_infer(int id, int leaf) {
   }
   int rty = tof_type_of(id, e, leaf);
 } return int rty;
-given boot_a given boot_b given lexfix given tu_load given bind_decls(12) stdin "int f(void) { int a = 1; __auto_type b = a; return b; }" (15, 13):(9)
-given boot_a given boot_b given lexfix given tu_load given bind_decls(12) stdin "int f(void) { int a = 1; typeof(a) b = 2; return b; }" (16, 14):(9)
+given boot_a {
+  given boot_b given lexfix given tu_load given bind_decls(12) stdin "int f(void) { int a = 1; __auto_type b = a; return b; }" (15, 13):(9)
+  given boot_b given lexfix given tu_load given bind_decls(12) stdin "int f(void) { int a = 1; typeof(a) b = 2; return b; }" (16, 14):(9)
+}
 
 tof_type_of(int id, int e, int leaf) {
   bind_decls(e);
@@ -15,5 +17,7 @@ tof_type_of(int id, int e, int leaf) {
     rty = tof_decay(rty);
   }
 } return int rty;
-given boot_a given boot_b given lexfix given tu_load given bind_decls(12) stdin "int f(void) { int a = 1; __auto_type b = a; return b; }" (15, 14, 13):(9)
-given boot_a given boot_b given lexfix given tu_load given bind_decls(12) stdin "int f(void) { int a = 1; typeof(a) b = 2; return b; }" (16, 13, 14):(9)
+given boot_a {
+  given boot_b given lexfix given tu_load given bind_decls(12) stdin "int f(void) { int a = 1; __auto_type b = a; return b; }" (15, 14, 13):(9)
+  given boot_b given lexfix given tu_load given bind_decls(12) stdin "int f(void) { int a = 1; typeof(a) b = 2; return b; }" (16, 13, 14):(9)
+}

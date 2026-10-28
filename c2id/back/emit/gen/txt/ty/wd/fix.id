@@ -24,5 +24,7 @@ wd_fixture() {
   export int wdf = newleaf("cast", (import wdx), (import fltys)[1], "", "");
   export int wdg = newleaf("bin", (import wdx), (import flf), "+", "");
 } return void export wdx;
-given txt_fixture given fl_fixture ():() then (import nk)[12]:("cast")
-given txt_fixture given fl_fixture ():() then (import ns)[15]:("*")
+given txt_fixture {
+  given fl_fixture ():() then (import nk)[12]:("cast")
+  given fl_fixture ():() then (import ns)[15]:("*")
+}

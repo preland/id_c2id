@@ -6,8 +6,10 @@ chk_unres(string name, int id) {
     unres_add(name, (import ntok)[id]);
   }
 } return void;
-given boot_a given boot_b given lexfix given tu_load given reach_all stdin "int nosuch(int); int main(void) { return nosuch(1); }" ("nosuch", 12):() then (import unres):(["nosuch"])
-given boot_a given boot_b given lexfix given tu_load given reach_all stdin "int printf(int); int main(void) { return printf(1); }" ("printf", 12):() then len((import unres)):(0)
+given boot_a {
+  given boot_b given lexfix given tu_load given reach_all stdin "int nosuch(int); int main(void) { return nosuch(1); }" ("nosuch", 12):() then (import unres):(["nosuch"])
+  given boot_b given lexfix given tu_load given reach_all stdin "int printf(int); int main(void) { return printf(1); }" ("printf", 12):() then len((import unres)):(0)
+}
 
 // 1 when name is a function the runtime provides (malloc, free, strlen, ...) that
 // the program does not define, and not a local of that name.
@@ -18,8 +20,10 @@ rt_fn(string name) {
     ok = 1;
   }
 } return int ok;
-given boot_a given boot_b given lexfix given tu_load stdin "void *malloc(unsigned long n); int g(void) { return 0; }" ("malloc"):(1)
-given boot_a given boot_b given lexfix given tu_load stdin "void *malloc(unsigned long n); int g(void) { return 0; }" ("g"):(0)
+given boot_a {
+  given boot_b given lexfix given tu_load stdin "void *malloc(unsigned long n); int g(void) { return 0; }" ("malloc"):(1)
+  given boot_b given lexfix given tu_load stdin "void *malloc(unsigned long n); int g(void) { return 0; }" ("g"):(0)
+}
 
 // The address of a runtime function cannot be taken as it is: a pointer is a place in the
 // program's own function table, which holds only the functions it defines, so
@@ -31,6 +35,8 @@ chk_rtval(string name, int id) {
     chk_wrap(name, id);
   }
 } return void;
-given boot_a given boot_b given lexfix given tu_load stdin "void *malloc(unsigned long n); int g(void) { return 0; }" ("malloc", 0):() then len((import dgmsg)):(1)
-given boot_a given boot_b given lexfix given tu_load stdin "void *malloc(unsigned long n); int g(void) { return 0; }" ("g", 0):() then len((import dgmsg)):(0)
-given boot_a given boot_b given lexfix given tu_load given integer_list_set((import chk_cal), 0, 0) stdin "void *malloc(unsigned long n); int g(void) { return 0; }" ("malloc", 0):() then len((import dgmsg)):(0)
+given boot_a {
+  given boot_b given lexfix given tu_load stdin "void *malloc(unsigned long n); int g(void) { return 0; }" ("malloc", 0):() then len((import dgmsg)):(1)
+  given boot_b given lexfix given tu_load stdin "void *malloc(unsigned long n); int g(void) { return 0; }" ("g", 0):() then len((import dgmsg)):(0)
+  given boot_b given lexfix given tu_load given integer_list_set((import chk_cal), 0, 0) stdin "void *malloc(unsigned long n); int g(void) { return 0; }" ("malloc", 0):() then len((import dgmsg)):(0)
+}

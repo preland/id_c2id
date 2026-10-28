@@ -19,20 +19,26 @@ do_for(int id) {
   walk_list(l);
   do_for2(id);
 } return void;
-given walk_ast_fixture ((import wforid)):() then (import bkind)[0]:("jmp") then (import bsa)[0]:(1) then calls add_stmt:[2]
-given walk_ast_fixture ((import wforid)):() then len((import bkind)):(5)
+given walk_ast_fixture {
+  ((import wforid)):() then (import bkind)[0]:("jmp") then (import bsa)[0]:(1) then calls add_stmt:[2]
+  ((import wforid)):() then len((import bkind)):(5)
+}
 
 fo_cond(int id, int nxt) {
   int c = (import curb)[0];
   fo_cond2(id, nxt, c);
 } return void;
-given walk_ast_fixture ((import wforid), 0):() then (import bkind)[0]:("jmp") then (import bsa)[0]:(1)
-given walk_ast_fixture ((import wforid), 0):() then len((import bkind)):(4)
+given walk_ast_fixture {
+  ((import wforid), 0):() then (import bkind)[0]:("jmp") then (import bsa)[0]:(1)
+  ((import wforid), 0):() then len((import bkind)):(4)
+}
 
 fo_body(int id, int nxt, int blk) {
   int stp = new_block();
   int alt = new_block();
   fo_run(id, nxt, stp, blk, alt);
 } return void;
-given walk_ast_fixture ((import wforid), 0, 0):() then (import bkind)[0]:("jmp") then calls fo_run:[1]
-given walk_ast_fixture ((import wforid), 0, 0):() then len((import bkind)):(3)
+given walk_ast_fixture {
+  ((import wforid), 0, 0):() then (import bkind)[0]:("jmp") then calls fo_run:[1]
+  ((import wforid), 0, 0):() then len((import bkind)):(3)
+}

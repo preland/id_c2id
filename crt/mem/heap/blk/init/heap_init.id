@@ -33,5 +33,7 @@ heap_init2(word a) {
   poke64((import crt_heap), (import crt_heap) + 16);
   init_rest((import crt_heap) + 16, a, 0);
 } return void;
-given crt_heap_fixture (32):() then h0_word:(32) then h0_prev:(0)
-given crt_heap_fixture (64):() then h0_word:(64) then h0_prev:(0) then rover_off:(16) then sent_off:(80)
+given crt_heap_fixture {
+  (32):() then h0_word:(32) then h0_prev:(0)
+  (64):() then h0_word:(64) then h0_prev:(0) then rover_off:(16) then sent_off:(80)
+}

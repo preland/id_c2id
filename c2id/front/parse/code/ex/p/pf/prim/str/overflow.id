@@ -11,12 +11,16 @@ const_tail(int[] pos, string kind, string s) {
 } chain (int[] pos, string kind, string s) {
   int id = newleaf("num", val, 0, spell, "");
 } return int id;
-given boot_a given lexfix stdin "42;" ([0], "num", "42"):(0) then (import na)[0]:(42)
-given boot_a given lexfix stdin "a;" ([0], "chr", "a"):(0) then (import na)[0]:(97)
+given boot_a {
+  given lexfix stdin "42;" ([0], "num", "42"):(0) then (import na)[0]:(42)
+  given lexfix stdin "a;" ([0], "chr", "a"):(0) then (import na)[0]:(97)
+}
 
 idx_close(int[] pos, int a, int b) {
   advance(pos);
   int id = newleaf("idx", a, b, "", "");
 } return int id;
-given boot_a given lexfix stdin "];" ([0], 0, 1):(0)
-given boot_a given lexfix stdin "];" ([0], 2, 3):(0)
+given boot_a {
+  given lexfix stdin "];" ([0], 0, 1):(0)
+  given lexfix stdin "];" ([0], 2, 3):(0)
+}

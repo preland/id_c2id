@@ -11,8 +11,10 @@ reg_scan(int[] pos, int ast) {
     reg_walk(ast);
   }
 } return void;
-given boot_a given boot_b given lexfix stdin "register long v asm(\"rdx\");" ([5], 3):() then (import regnames):(["v"])
-given boot_a given boot_b given lexfix stdin "long v asm(\"rdx\");" ([5], 2):() then len((import regnames)):(0)
+given boot_a {
+  given boot_b given lexfix stdin "register long v asm(\"rdx\");" ([5], 3):() then (import regnames):(["v"])
+  given boot_b given lexfix stdin "long v asm(\"rdx\");" ([5], 2):() then len((import regnames)):(0)
+}
 
 reg_walk(int ast) {
   int j = ast - 1;
@@ -26,6 +28,8 @@ reg_walk(int ast) {
     push((import regnames), (import ttext)[ast - 1]);
   }
 } return void;
-given boot_a given boot_b given lexfix stdin "register long v asm(\"rdx\");" (3):() then (import regnames):(["v"])
-given boot_a given boot_b given lexfix stdin "long v asm(\"rdx\");" (2):() then len((import regnames)):(0)
-given boot_a given boot_b given lexfix stdin "register long f(int a) asm(\"rdx\");" (7):() then len((import regnames)):(0)
+given boot_a {
+  given boot_b given lexfix stdin "register long v asm(\"rdx\");" (3):() then (import regnames):(["v"])
+  given boot_b given lexfix stdin "long v asm(\"rdx\");" (2):() then len((import regnames)):(0)
+  given boot_b given lexfix stdin "register long f(int a) asm(\"rdx\");" (7):() then len((import regnames)):(0)
+}

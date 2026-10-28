@@ -11,8 +11,10 @@ tu_item3(int[] pos) {
     tu_decl(pos);
   }
 } return void;
-given boot_a given boot_b given lexfix stdin "asm(\"nop\");" ([0]):([5]) then calls parse_gasm:[1]
-given boot_a given boot_b given lexfix stdin "int x;" ([0]):([3]) then calls tu_decl:[1]
+given boot_a {
+  given boot_b given lexfix stdin "asm(\"nop\");" ([0]):([5]) then calls parse_gasm:[1]
+  given boot_b given lexfix stdin "int x;" ([0]):([3]) then calls tu_decl:[1]
+}
 
 parse_gasm(int[] pos) {
   int ga_tk = pos[0];
@@ -22,8 +24,10 @@ parse_gasm(int[] pos) {
   skip_tok(pos, ";");
   gasm_note(ga_tk, ga_why);
 } return void;
-given boot_a given boot_b given lexfix stdin "asm(\"nop\");" ([0]):([5]) then len((import qfn)):(1)
-given boot_a given boot_b given lexfix stdin "asm(\"\");" ([0]):([5]) then len((import qfn)):(0)
+given boot_a {
+  given boot_b given lexfix stdin "asm(\"nop\");" ([0]):([5]) then len((import qfn)):(1)
+  given boot_b given lexfix stdin "asm(\"\");" ([0]):([5]) then len((import qfn)):(0)
+}
 
 gasm_note(int gn_tk, string gn_why) {
   if(gn_why != "") {
@@ -32,6 +36,8 @@ gasm_note(int gn_tk, string gn_why) {
     push((import qmsg), gn_why);
   }
 } return void;
-given boot_a (3, "m"):() then (import qfn):([-1])
-given boot_a (3, "m"):() then (import qmsg):(["m"])
-given boot_a (3, ""):() then len((import qtk)):(0)
+given boot_a {
+  (3, "m"):() then (import qfn):([-1])
+  (3, "m"):() then (import qmsg):(["m"])
+  (3, ""):() then len((import qtk)):(0)
+}

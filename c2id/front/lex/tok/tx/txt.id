@@ -14,5 +14,7 @@ slice(word base, int a, int b) {
   int zl = buffer_length_before_zero(base + a, b - a);
   string s = str_of_mem(base + a, zl);
 } return string s;
-given lex_src_fixture ((import gb), 0, 4):("12ab")
-given lex_src_fixture ((import gb), 44, 50):(".7")
+given lex_src_fixture {
+  ((import gb), 0, 4):("12ab")
+  ((import gb), 44, 50):(".7")
+}

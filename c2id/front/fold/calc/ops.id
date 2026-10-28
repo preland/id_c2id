@@ -11,8 +11,10 @@ cw_bin(int e) {
   string bn_o = (import ns)[e];
   word bn_v = cw_binop(bn_o, bn_l, bn_lt, bn_r, bn_rt);
 } return word bn_v;
-given boot_a given exprfix stdin "6 / 3;" ((import extop)):(2)
-given boot_a given exprfix stdin "2 < 3;" ((import extop)):(1)
+given boot_a {
+  given exprfix stdin "6 / 3;" ((import extop)):(2)
+  given exprfix stdin "2 < 3;" ((import extop)):(1)
+}
 
 cw_binop(string bo_o, word bo_l, int bo_lt, word bo_r, int bo_rt) {
   word bo_v = 0;
@@ -22,9 +24,11 @@ cw_binop(string bo_o, word bo_l, int bo_lt, word bo_r, int bo_rt) {
     bo_v = cw_bin2(bo_o, bo_l, bo_lt, bo_r, bo_rt);
   }
 } return word bo_v;
-given boot_a ("+", 2, 9, 3, 9):(5)
-given boot_a ("==", 4, 9, 4, 9):(1)
-given boot_a ("&&", 2, 9, 0, 9):(0)
+given boot_a {
+  ("+", 2, 9, 3, 9):(5)
+  ("==", 4, 9, 4, 9):(1)
+  ("&&", 2, 9, 0, 9):(0)
+}
 
 cw_bin2(string b2_o, word b2_l, int b2_lt, word b2_r, int b2_rt) {
   word b2_v = 0;
@@ -34,5 +38,7 @@ cw_bin2(string b2_o, word b2_l, int b2_lt, word b2_r, int b2_rt) {
     b2_v = cw_arith(b2_o, b2_l, b2_lt, b2_r, b2_rt);
   }
 } return word b2_v;
-given boot_a ("<<", 1, 9, 3, 9):(8)
-given boot_a ("-", 2, 9, 3, 9):(-1)
+given boot_a {
+  ("<<", 1, 9, 3, 9):(8)
+  ("-", 2, 9, 3, 9):(-1)
+}

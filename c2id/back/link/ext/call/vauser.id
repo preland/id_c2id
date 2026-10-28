@@ -9,8 +9,10 @@ va_user(string op) {
     fixed = len((import nl)[(import ftys)[i]]);
   }
 } return int fixed;
-given boot_a given boot_b given lexfix given tu_load stdin "int f(int a, ...) { return a; }" ("f"):(1)
-given boot_a given boot_b given lexfix given tu_load stdin "int f(int a) { return a; } int g(char c, int d, ...) { return c; }" ("g"):(2)
+given boot_a {
+  given boot_b given lexfix given tu_load stdin "int f(int a, ...) { return a; }" ("f"):(1)
+  given boot_b given lexfix given tu_load stdin "int f(int a) { return a; } int g(char c, int d, ...) { return c; }" ("g"):(2)
+}
 
 // The fixed parameters of a variadic function, runtime or defined here, or -1.
 va_any(string op) {
@@ -19,6 +21,8 @@ va_any(string op) {
     k = va_user(op);
   }
 } return int k;
-given boot_a given boot_b given lexfix given tu_load stdin "int f(int a, ...) { return a; }" ("f"):(1)
-given boot_a given boot_b given lexfix given tu_load stdin "int f(int a, ...) { return a; }" ("printf"):(1)
-given boot_a given boot_b given lexfix given tu_load stdin "int f(int a) { return a; }" ("f"):(-1)
+given boot_a {
+  given boot_b given lexfix given tu_load stdin "int f(int a, ...) { return a; }" ("f"):(1)
+  given boot_b given lexfix given tu_load stdin "int f(int a, ...) { return a; }" ("printf"):(1)
+  given boot_b given lexfix given tu_load stdin "int f(int a) { return a; }" ("f"):(-1)
+}

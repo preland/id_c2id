@@ -11,9 +11,11 @@ wd_kind(int ty) {
     wk = wd_named((import ns)[ty]);
   }
 } return int wk;
-given txt_fixture given wd_types (6):(1)
-given txt_fixture given wd_types (7):(2)
-given txt_fixture given wd_types (0):(0)
+given txt_fixture {
+  given wd_types (6):(1)
+  given wd_types (7):(2)
+  given wd_types (0):(0)
+}
 
 wd_named(string wn) {
   int wk = 0;

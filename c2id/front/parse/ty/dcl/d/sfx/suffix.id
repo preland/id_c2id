@@ -17,8 +17,10 @@ arr_suffix(int[] pos, int inner) {
   int n = arr_count(pos);
   int r = arr_make(pos, inner, n);
 } return int r;
-given boot_a given lexfix stdin "[ 3 ]" ([0], 0):(1) then calls newleaf:("arr", 0, 3, "", "")
-given boot_a given lexfix stdin "[ ]" ([0], 0):(0) then calls newleaf:("arr", 0, -1, "", "")
+given boot_a {
+  given lexfix stdin "[ 3 ]" ([0], 0):(1) then calls newleaf:("arr", 0, 3, "", "")
+  given lexfix stdin "[ ]" ([0], 0):(0) then calls newleaf:("arr", 0, -1, "", "")
+}
 
 // an unspecified bound, `[]`, is recorded as -1
 arr_count(int[] pos) {
@@ -30,5 +32,7 @@ arr_count(int[] pos) {
   }
   skip_tok(pos, "]");
 } return int n;
-given boot_a given lexfix stdin "3 ]" ([0]):(3)
-given boot_a given lexfix stdin "]" ([0]):(-1)
+given boot_a {
+  given lexfix stdin "3 ]" ([0]):(3)
+  given lexfix stdin "]" ([0]):(-1)
+}

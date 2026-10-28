@@ -25,5 +25,7 @@ c_printk(word fmt, word[] args) {
   put(txt);
   flush();
 } return void;
-given crt_fmt_fixture ((import pctbuf), [7]):() then prints:("7")
-given crt_fmt_fixture ((import fmtbuf), []):() then prints:("-05ld")
+given crt_fmt_fixture {
+  ((import pctbuf), [7]):() then prints:("7")
+  ((import fmtbuf), []):() then prints:("-05ld")
+}

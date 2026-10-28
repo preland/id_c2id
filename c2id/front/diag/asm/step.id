@@ -7,8 +7,10 @@ asm_step(int[] asmst, int i) {
   string txt = (import ttext)[i];
   asm_note(asmst, kind, txt);
 } return void;
-given boot_a given boot_b given lexfix stdin "asm goto(" ([0, 0, 0], 1):([0, 0, 1])
-given boot_a given boot_b given lexfix stdin "asm goto(" ([0, 0, 0], 2):([1, 0, 0])
+given boot_a {
+  given boot_b given lexfix stdin "asm goto(" ([0, 0, 0], 1):([0, 0, 1])
+  given boot_b given lexfix stdin "asm goto(" ([0, 0, 0], 2):([1, 0, 0])
+}
 
 asm_note(int[] asmst, string kind, string txt) {
   if(asmst[0] == 0) {

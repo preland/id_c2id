@@ -21,8 +21,10 @@ skip_attr(int[] pos) {
   reg_scan(pos, ast);
   used_scan(pos, ast);
 } return void;
-given boot_a given boot_b given lexfix stdin "y z" ([0]):([1])
-given boot_a given boot_b given lexfix stdin "y(x)" ([0]):([4])
+given boot_a {
+  given boot_b given lexfix stdin "y z" ([0]):([1])
+  given boot_b given lexfix stdin "y(x)" ([0]):([4])
+}
 
 skip_paren(int[] pos) {
   if(at_text(pos, "(")) {
@@ -30,6 +32,8 @@ skip_paren(int[] pos) {
     skip_bal(pos);
   }
 } return void;
-given lexfix stdin "(x)" ([0]):([3])
-given lexfix stdin "(a (b))" ([0]):([6])
-given lexfix stdin "x" ([0]):([0])
+given lexfix {
+  stdin "(x)" ([0]):([3])
+  stdin "(a (b))" ([0]):([6])
+  stdin "x" ([0]):([0])
+}

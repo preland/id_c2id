@@ -5,8 +5,10 @@ call_listed(int e, string[] nrs) {
     hit = name_listed(f, nrs);
   }
 } return int hit;
-given boot_a given noret_init given noret_fixture ((import nrc), (import nrnames)):(1)
-given boot_a given noret_init given noret_fixture ((import nrd), (import nrnames)):(0)
+given boot_a {
+  given noret_init given noret_fixture ((import nrc), (import nrnames)):(1)
+  given noret_init given noret_fixture ((import nrd), (import nrnames)):(0)
+}
 
 name_listed(int f, string[] nrs) {
   int hit = 0;
@@ -15,9 +17,11 @@ name_listed(int f, string[] nrs) {
     hit = find_str(nrs, name) >= 0;
   }
 } return int hit;
-given boot_a given noret_init given noret_fixture ((import nrv), (import nrnames)):(1)
-given boot_a given noret_init given noret_fixture ((import nrw), (import nrnames)):(0)
-given boot_a given noret_init given noret_fixture (-1, (import nrnames)):(0)
+given boot_a {
+  given noret_init given noret_fixture ((import nrv), (import nrnames)):(1)
+  given noret_init given noret_fixture ((import nrw), (import nrnames)):(0)
+  given noret_init given noret_fixture (-1, (import nrnames)):(0)
+}
 
 noret_fixture() {
   int[] empty = [];
@@ -30,5 +34,7 @@ noret_fixture() {
 } chain () {
   export int nrf = newnode("expr", nrd, 0, "", "", empty, empty);
 } return void;
-given boot_a given noret_init given noret_fixture ():() then len((import nk)):(12)
-given boot_a given noret_init given noret_fixture ():() then (import nk)[11]:("expr")
+given boot_a {
+  given noret_init given noret_fixture ():() then len((import nk)):(12)
+  given noret_init given noret_fixture ():() then (import nk)[11]:("expr")
+}

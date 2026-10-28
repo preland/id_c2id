@@ -33,5 +33,7 @@ emit_brk(int n) {
   print("} chain (" + (import chp)[0] + ") {");
   integer_list_set((import obn), 0, 0);
 } return void;
-given init_gfn (2):() then prints:("  blank;\n} chain (word fp) {\n") then (import obn)[0]:(0)
-given init_gfn (3):() then prints:("} chain (word fp) {\n") then (import obn)[0]:(0)
+given init_gfn {
+  (2):() then prints:("  blank;\n} chain (word fp) {\n") then (import obn)[0]:(0)
+  (3):() then prints:("} chain (word fp) {\n") then (import obn)[0]:(0)
+}

@@ -7,5 +7,7 @@ cond_mid(int[] pos, int left) {
     a = parse_expr(pos);
   }
 } return int a;
-given boot_a given lexfix stdin ": y" ([0], 5):(5)
-given boot_a given lexfix stdin "2 : y" ([0], 5):(0)
+given boot_a {
+  given lexfix stdin ": y" ([0], 5):(5)
+  given lexfix stdin "2 : y" ([0], 5):(0)
+}

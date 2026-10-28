@@ -19,5 +19,7 @@ given crt_heap_fixture2 ((import h0)):(1)
 bset(word h, word sz, word used) {
   poke64(h, sz | used);
 } return void;
-given crt_heap_fixture ((import h0), 128, 0):() then h0_word:(128)
-given crt_heap_fixture ((import h0), 64, 1):() then h0_word:(65)
+given crt_heap_fixture {
+  ((import h0), 128, 0):() then h0_word:(128)
+  ((import h0), 64, 1):() then h0_word:(65)
+}

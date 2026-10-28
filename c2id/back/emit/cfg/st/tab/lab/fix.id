@@ -4,10 +4,12 @@ need_fix(int blk, string name, int nxt) {
     fix_add(blk, name);
   }
 } return void;
-given cfg_init (0, "L3", -1):() then (import fixs)[0]:("L3")
-given cfg_init (2, "L9", -1):() then (import fixb)[0]:(2)
-given cfg_init (0, "L3", -1):() then calls fix_add:[1]
-given cfg_init (0, "L3", 5):() then calls fix_add:[0]
+given cfg_init {
+  (0, "L3", -1):() then (import fixs)[0]:("L3")
+  (2, "L9", -1):() then (import fixb)[0]:(2)
+  (0, "L3", -1):() then calls fix_add:[1]
+  (0, "L3", 5):() then calls fix_add:[0]
+}
 
 // Run after the body is walked, when every label is in the table.
 run_fixes() {
@@ -30,5 +32,7 @@ fix_one(int i) {
   int blk = label_blk(s);
   integer_list_set((import bsa), ((import fixb)[i]), blk);
 } return void;
-given fix_ready_fixture (0):() then (import bsa)[0]:(2)
-given fix_ready_fixture (1):() then (import bsa)[0]:(-1)
+given fix_ready_fixture {
+  (0):() then (import bsa)[0]:(2)
+  (1):() then (import bsa)[0]:(-1)
+}

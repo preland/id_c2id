@@ -8,8 +8,10 @@ load_txt(int ty, string s) {
     out = load_plain(ty, s);
   }
 } return string out;
-given txt_fixture given pend_setup (0, "ADDR"):("t1")
-given txt_fixture given pend_setup (5, "BF|(p + 0)|4|3|5|u"):("t2")
+given txt_fixture {
+  given pend_setup (0, "ADDR"):("t1")
+  given pend_setup (5, "BF|(p + 0)|4|3|5|u"):("t2")
+}
 
 store_raw(int ty, string s, string out) {
   string txt = "";
@@ -19,5 +21,7 @@ store_raw(int ty, string s, string out) {
     txt = store_plain(ty, s, out);
   }
 } return string txt;
-given txt_fixture (0, "A", "B"):("poke32(A, B)")
-given txt_fixture given pend_setup (0, "BF|(q + 2)|1|0|1|b", "t7"):("poke8((q + 2), t3)")
+given txt_fixture {
+  (0, "A", "B"):("poke32(A, B)")
+  given pend_setup (0, "BF|(q + 2)|1|0|1|b", "t7"):("poke8((q + 2), t3)")
+}

@@ -7,5 +7,7 @@ str_nlen(word s, word n) {
     snk = snk + 1;
   }
 } return word snk;
-given crt_str_fixture ((import cs), 10):(2)
-given crt_str_fixture ((import cs), 1):(1)
+given crt_str_fixture {
+  ((import cs), 10):(2)
+  ((import cs), 1):(1)
+}

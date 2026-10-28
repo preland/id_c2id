@@ -5,17 +5,21 @@ noret_name_at(int tk) {
     i = i + 1;
   }
 } return int i;
-given lexfix stdin "void static die(void);" (0):(2)
-given lexfix stdin "void f ( x" (0):(1)
-given lexfix stdin "void f ( x" (1):(1)
+given lexfix {
+  stdin "void static die(void);" (0):(2)
+  stdin "void f ( x" (0):(1)
+  stdin "void f ( x" (1):(1)
+}
 
 noret_after(int tk) {
   int i = noret_name_at(tk);
   string name = (import ttext)[i];
   noret_add(name);
 } return void;
-given noret_init given lexfix stdin "_Noreturn static void die(void);" (0):() then (import nrnames)[5]:("die")
-given noret_init given lexfix stdin "_Noreturn void quit(int c);" (0):() then (import nrnames)[5]:("quit")
+given noret_init {
+  given lexfix stdin "_Noreturn static void die(void);" (0):() then (import nrnames)[5]:("die")
+  given lexfix stdin "_Noreturn void quit(int c);" (0):() then (import nrnames)[5]:("quit")
+}
 
 noret_open_of(int tk) {
   int i = tk;
@@ -26,5 +30,7 @@ noret_open_of(int tk) {
     depth = depth - bracket_delta(nrt, "(", ")");
   }
 } return int i;
-given lexfix stdin "f(a(b), c) x" (8):(1)
-given lexfix stdin "f(a(b), c) x" (5):(3)
+given lexfix {
+  stdin "f(a(b), c) x" (8):(1)
+  stdin "f(a(b), c) x" (5):(3)
+}

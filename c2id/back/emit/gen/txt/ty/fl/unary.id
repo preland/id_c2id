@@ -14,16 +14,20 @@ not_txt(int a) {
     s = wd_nz_txt(flex, 1);
   }
 } return string s;
-given txt_fixture given pend_setup given fl_fixture (9):("t1") then (import pend)[1]:("word t1 = cfl_eq(t0, 0);")
-given txt_fixture given pend_setup given fl_fixture (8):("(5 == 0)")
+given txt_fixture {
+  given pend_setup given fl_fixture (9):("t1") then (import pend)[1]:("word t1 = cfl_eq(t0, 0);")
+  given pend_setup given fl_fixture (8):("(5 == 0)")
+}
 
 neg_pick(int id, string pre) {
   int ty = ex_ty(id);
   int fk = ty_fkind(ty);
   string s = neg_sel(id, pre, fk);
 } return string s;
-given txt_fixture given pend_setup given fl_fixture given fl_un_fixture ((import flm), "0 - "):("t1") then (import pend)[1]:("word t1 = cfl_neg(t0);")
-given txt_fixture given pend_setup given fl_fixture given fl_un_fixture ((import fln2), "0 - "):("t0") then (import pend)[0]:("word t0 = sx_bits((0 - 5), 32);")
+given txt_fixture {
+  given pend_setup given fl_fixture given fl_un_fixture ((import flm), "0 - "):("t1") then (import pend)[1]:("word t1 = cfl_neg(t0);")
+  given pend_setup given fl_fixture given fl_un_fixture ((import fln2), "0 - "):("t0") then (import pend)[0]:("word t0 = sx_bits((0 - 5), 32);")
+}
 
 neg_sel(int id, string pre, int fk) {
   string s = "";
@@ -33,5 +37,7 @@ neg_sel(int id, string pre, int fk) {
     s = wd_pre_txt(id, pre);
   }
 } return string s;
-given txt_fixture given pend_setup given fl_fixture given fl_un_fixture ((import flm), "0 - ", 2):("t1")
-given txt_fixture given pend_setup given fl_fixture given fl_un_fixture ((import fln2), "0 - ", 0):("t0")
+given txt_fixture {
+  given pend_setup given fl_fixture given fl_un_fixture ((import flm), "0 - ", 2):("t1")
+  given pend_setup given fl_fixture given fl_un_fixture ((import fln2), "0 - ", 0):("t0")
+}

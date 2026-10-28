@@ -16,5 +16,7 @@ fl_round(int id, string s) {
     out = name_val("cfl_rnd32(" + s + ")");
   }
 } return string out;
-given txt_fixture given fl_fixture given fl_bin_fixture given pend_setup ((import flg), "t3"):("t0") then (import pend)[0]:("word t0 = cfl_rnd32(t3);")
-given txt_fixture given fl_fixture given fl_bin_fixture given pend_setup ((import flb), "t3"):("t3")
+given txt_fixture {
+  given fl_fixture given fl_bin_fixture given pend_setup ((import flg), "t3"):("t0") then (import pend)[0]:("word t0 = cfl_rnd32(t3);")
+  given fl_fixture given fl_bin_fixture given pend_setup ((import flb), "t3"):("t3")
+}

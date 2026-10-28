@@ -10,8 +10,10 @@ ret_text(int e) {
     txt = ret_none();
   }
 } return string txt;
-given txt_fixture given pend_setup (0):("t0")
-given txt_fixture given pend_setup (-1):("0")
+given txt_fixture {
+  given pend_setup (0):("t0")
+  given pend_setup (-1):("0")
+}
 
 ret_none() {
   int rt = (import retty)[0];
@@ -20,6 +22,8 @@ ret_none() {
     txt = name_val("peek64(fp + 8)");
   }
 } return string txt;
-given txt_fixture given pend_setup ():("0")
-given txt_fixture given pend_setup given integer_list_set((import retty), 0, 5) given string_list_set((import nk), 5, "rec") ():("t0") then (import pend):(["word t0 = peek64(fp + 8);"])
-given txt_fixture given pend_setup given ldt_types given integer_list_set((import retty), 0, 6) ():("t0") then (import pend):(["word t0 = peek64(fp + 8);"])
+given txt_fixture {
+  given pend_setup ():("0")
+  given pend_setup given integer_list_set((import retty), 0, 5) given string_list_set((import nk), 5, "rec") ():("t0") then (import pend):(["word t0 = peek64(fp + 8);"])
+  given pend_setup given ldt_types given integer_list_set((import retty), 0, 6) ():("t0") then (import pend):(["word t0 = peek64(fp + 8);"])
+}

@@ -12,8 +12,10 @@ c_memmove(word dst, word src, word n) {
     r = c_memcpy(dst, src, n);
   }
 } return word r;
-given idstd_buffer_test_setup ((import buffer_address_second), (import buffer_address), 4):((import buffer_address_second)) then calls mv_back:[1]
-given idstd_buffer_test_setup ((import buffer_address), (import buffer_address_second), 4):((import buffer_address)) then calls c_memcpy:[1]
+given idstd_buffer_test_setup {
+  ((import buffer_address_second), (import buffer_address), 4):((import buffer_address_second)) then calls mv_back:[1]
+  ((import buffer_address), (import buffer_address_second), 4):((import buffer_address)) then calls c_memcpy:[1]
+}
 
 mv_back(word dst, word src, word n) {
   word i = n;
@@ -21,8 +23,10 @@ mv_back(word dst, word src, word n) {
     i = cpy_prev(dst, src, i);
   }
 } return word dst;
-given idstd_buffer_test_setup ((import buffer_address), (import buffer_address_second), 4):((import buffer_address)) then idstd_buffer_test_sum:(48)
-given idstd_buffer_test_setup ((import buffer_address), (import buffer_address_second), 0):((import buffer_address)) then idstd_buffer_test_sum:(72)
+given idstd_buffer_test_setup {
+  ((import buffer_address), (import buffer_address_second), 4):((import buffer_address)) then idstd_buffer_test_sum:(48)
+  ((import buffer_address), (import buffer_address_second), 0):((import buffer_address)) then idstd_buffer_test_sum:(72)
+}
 
 // memcmp over *unsigned* bytes -- peek8 zero-extends, so the comparison is
 // unsigned without any extra work. `r` doubles as the early-exit flag,
@@ -39,5 +43,7 @@ c_memcmp(word a, word b, word n) {
     i = i + 1;
   }
 } return word r;
-given idstd_buffer_test_setup ((import buffer_address), (import buffer_address_second), 4):(6)
-given idstd_buffer_test_setup ((import buffer_address), (import buffer_address), 4):(0)
+given idstd_buffer_test_setup {
+  ((import buffer_address), (import buffer_address_second), 4):(6)
+  ((import buffer_address), (import buffer_address), 4):(0)
+}

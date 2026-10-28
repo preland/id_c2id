@@ -6,7 +6,9 @@ wd_nz_txt(string wsv, int neg) {
   }
   string wout = name_val(wex);
 } return string wout;
-given txt_fixture given pend_setup ("a", 0):("t0") then (import pend):(["word t0 = ci128_nz(a);"])
-given txt_fixture given pend_setup ("fp", 0):("t0") then (import pend):(["word t0 = ci128_nz(fp);"])
-given txt_fixture given pend_setup ("a", 1):("t0") then (import pend):(["word t0 = (ci128_nz(a) == 0);"])
-given txt_fixture given pend_setup ("fp", 1):("t0") then (import pend):(["word t0 = (ci128_nz(fp) == 0);"])
+given txt_fixture {
+  given pend_setup ("a", 0):("t0") then (import pend):(["word t0 = ci128_nz(a);"])
+  given pend_setup ("fp", 0):("t0") then (import pend):(["word t0 = ci128_nz(fp);"])
+  given pend_setup ("a", 1):("t0") then (import pend):(["word t0 = (ci128_nz(a) == 0);"])
+  given pend_setup ("fp", 1):("t0") then (import pend):(["word t0 = (ci128_nz(fp) == 0);"])
+}

@@ -10,14 +10,18 @@ pop_case() {
   pop((import casv));
   pop((import casb));
 } return void;
-given case_ready_fixture ():() then len((import casv)):(1)
-given case_ready_fixture ():() then len((import casb)):(1)
-given case_ready_fixture ():() then eprints:("")
+given case_ready_fixture {
+  ():() then len((import casv)):(1)
+  ():() then len((import casb)):(1)
+  ():() then eprints:("")
+}
 
 drop_cases(int mark) {
   while(len((import casv)) > mark) {
     pop_case();
   }
 } return void;
-given case_ready_fixture (0):() then len((import casb)):(0)
-given case_ready_fixture (1):() then len((import casb)):(1)
+given case_ready_fixture {
+  (0):() then len((import casb)):(0)
+  (1):() then len((import casb)):(1)
+}

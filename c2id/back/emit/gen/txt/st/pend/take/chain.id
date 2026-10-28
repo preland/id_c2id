@@ -15,8 +15,10 @@ emit_out(string line) {
   int w = out_weight(line);
   emit_out2(line, n, w);
 } return void;
-given init_gfn ("  word t0 = 1;"):() then prints:("  word t0 = 1;\n")
-given init_gfn ("  // x: fp + 8, 4 bytes"):() then prints:("  // x: fp + 8, 4 bytes\n")
+given init_gfn {
+  ("  word t0 = 1;"):() then prints:("  word t0 = 1;\n")
+  ("  // x: fp + 8, 4 bytes"):() then prints:("  // x: fp + 8, 4 bytes\n")
+}
 
 emit_out2(string line, int n, int w) {
   if(n + w > 3 && w > 0) {
@@ -26,12 +28,16 @@ emit_out2(string line, int n, int w) {
   print(line);
   integer_list_set((import obn), 0, n + w);
 } return void;
-given init_gfn ("  word t0 = 1;", 3, 1):() then prints:("} chain (word fp) {\n  word t0 = 1;\n")
-given init_gfn ("  // c", 3, 0):() then prints:("  // c\n")
+given init_gfn {
+  ("  word t0 = 1;", 3, 1):() then prints:("} chain (word fp) {\n  word t0 = 1;\n")
+  ("  // c", 3, 0):() then prints:("  // c\n")
+}
 
 emit_cut(string line) {
   print(line);
   integer_list_set((import obn), 0, 0);
 } return void;
-given init_gfn ("} return word 3;"):() then prints:("} return word 3;\n")
-given init_gfn ("} return void;"):() then prints:("} return void;\n")
+given init_gfn {
+  ("} return word 3;"):() then prints:("} return word 3;\n")
+  ("} return void;"):() then prints:("} return void;\n")
+}

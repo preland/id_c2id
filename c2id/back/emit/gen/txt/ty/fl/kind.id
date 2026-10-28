@@ -34,5 +34,7 @@ ty_fkind(int ty) {
     k = fk_of(fkn);
   }
 } return int k;
-given txt_fixture given fl_types (6):(2)
-given txt_fixture given fl_types (7):(1)
+given txt_fixture {
+  given fl_types (6):(2)
+  given fl_types (7):(1)
+}

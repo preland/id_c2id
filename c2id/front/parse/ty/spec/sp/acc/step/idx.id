@@ -5,13 +5,17 @@ spec_basic_idx(int[] pos) {
     i = wide_idx(kw);
   }
 } return int i;
-given lexfix stdin "int" ([0]):(3)
-given lexfix stdin "__signed__" ([0]):(7)
-given lexfix stdin "__int128" ([0]):(4)
+given lexfix {
+  stdin "int" ([0]):(3)
+  stdin "__signed__" ([0]):(7)
+  stdin "__int128" ([0]):(4)
+}
 
 spec_norm(int[] pos) {
   string txt = cur_text(pos);
   string kw = norm_kw(txt);
 } return string kw;
-given lexfix stdin "__signed__" ([0]):("signed")
-given lexfix stdin "int" ([0]):("int")
+given lexfix {
+  stdin "__signed__" ([0]):("signed")
+  stdin "int" ([0]):("int")
+}

@@ -15,16 +15,20 @@ ce_expr(int[] pos) {
 } chain (int[] pos) {
   ce_chk(pos);
 } return int r;
-given boot_a given lexfix stdin "2 + 3" ([0]):(5)
-given boot_a given lexfix stdin "2 * 3 + 1" ([0]):(7)
-given boot_a given boot_b given lexfix stdin "n + 1" ([0]):(1) then len((import dgmsg)):(1)
-given boot_a given boot_b given lexfix stdin "2 + 3" ([0]):(5) then len((import dgmsg)):(0)
+given boot_a {
+  given lexfix stdin "2 + 3" ([0]):(5)
+  given lexfix stdin "2 * 3 + 1" ([0]):(7)
+  given boot_b given lexfix stdin "n + 1" ([0]):(1) then len((import dgmsg)):(1)
+  given boot_b given lexfix stdin "2 + 3" ([0]):(5) then len((import dgmsg)):(0)
+}
 
 ce_eloop(int[] pos, int v) {
   while(at_in(pos, (import ce_add_ops))) {
     v = ce_estep(pos, v);
   }
 } return int v;
-given boot_a given lexfix stdin "+ 3" ([0], 2):(5)
-given boot_a given lexfix stdin ")" ([0], 7):(7)
+given boot_a {
+  given lexfix stdin "+ 3" ([0], 2):(5)
+  given lexfix stdin ")" ([0], 7):(7)
+}
 

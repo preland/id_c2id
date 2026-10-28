@@ -11,8 +11,10 @@ brace_semis(int open, int close) {
     bxi = bxi + 1;
   }
 } return int n;
-given boot_a given boot_b given lexfix stdin "{ int a ; char b ; }" (0, 7):(2)
-given boot_a given boot_b given lexfix stdin "{ struct { int a ; int c ; } s ; }" (0, 12):(1)
+given boot_a {
+  given boot_b given lexfix stdin "{ int a ; char b ; }" (0, 7):(2)
+  given boot_b given lexfix stdin "{ struct { int a ; int c ; } s ; }" (0, 12):(1)
+}
 
 // 1 for a semicolon outside every group opened since the scan began.
 brace_semi(string btx, int depth) {
@@ -35,5 +37,7 @@ brace_next(int bat) {
     bxi = 0 - 1;
   }
 } return int bxi;
-given boot_a given boot_b given lexfix stdin "x ; struct S { int a ; }" (0):(-1)
-given boot_a given boot_b given lexfix stdin "struct S { int a ; }" (0):(2)
+given boot_a {
+  given boot_b given lexfix stdin "x ; struct S { int a ; }" (0):(-1)
+  given boot_b given lexfix stdin "struct S { int a ; }" (0):(2)
+}

@@ -8,8 +8,10 @@ paren_expr(int[] pos) {
   advance(pos);
   int node = postfix_tail(pos, a);
 } return int node;
-given boot_a given lexfix stdin "1);" ([0]):(0)
-given boot_a given lexfix stdin "x);" ([0]):(0)
+given boot_a {
+  given lexfix stdin "1);" ([0]):(0)
+  given lexfix stdin "x);" ([0]):(0)
+}
 
 // `(T){ a, b }`, a compound literal: an object of type T that holds the braced
 // initializer, which is what lit_node (sz/overflow.id) builds. The initializer
@@ -19,5 +21,7 @@ compound_lit(int[] pos, int ty) {
   int ty2 = complete_arr(ty, init);
   int id = lit_node(pos, ty2, init);
 } return int id;
-given boot_a given ty_setup given lexfix stdin "{1, 2};" ([0], 0):(7)
-given boot_a given ty_setup given lexfix stdin "{};" ([0], 0):(5)
+given boot_a {
+  given ty_setup given lexfix stdin "{1, 2};" ([0], 0):(7)
+  given ty_setup given lexfix stdin "{};" ([0], 0):(5)
+}

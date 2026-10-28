@@ -8,9 +8,11 @@ find_fit(word need) {
   word r = fit_from(hrv, need, 0);
   word w = fit_wrap(r, hrv, need);
 } return word w;
-given crt_heap_fixture (32):((import h0))
-given crt_heap_fixture (999):((import hnext))
-given crt_heap_fixture (2147483648):(0)
+given crt_heap_fixture {
+  (32):((import h0))
+  (999):((import hnext))
+  (2147483648):(0)
+}
 
 fit_at(word h, word need) {
   word r = 0;
@@ -18,8 +20,10 @@ fit_at(word h, word need) {
     r = h;
   }
 } return word r;
-given crt_heap_fixture ((import h0), 32):((import h0))
-given crt_heap_fixture ((import h0), 999):(0)
+given crt_heap_fixture {
+  ((import h0), 32):((import h0))
+  ((import h0), 999):(0)
+}
 
 // The block after `h` in address order, going on into the next island when `h`
 // ends one, or 0 if `h` is the last block there is.

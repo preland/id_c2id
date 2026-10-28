@@ -31,5 +31,7 @@ cld_of_dbl(word lxd, word lxb) {
   word[] lqr = ld_ofd(lxb);
   ld_put(lxd, lqr);
 } return word lxd;
-given ld_cells ((import ldz), 4609434218613702656):((import ldz)) then ld_zm:(-4611686018427387904) then ld_zs:(16383)
-given ld_cells ((import ldz), -4611686018427387904):((import ldz)) then ld_zm:(-9223372036854775808) then ld_zs:(49152)
+given ld_cells {
+  ((import ldz), 4609434218613702656):((import ldz)) then ld_zm:(-4611686018427387904) then ld_zs:(16383)
+  ((import ldz), -4611686018427387904):((import ldz)) then ld_zm:(-9223372036854775808) then ld_zs:(49152)
+}

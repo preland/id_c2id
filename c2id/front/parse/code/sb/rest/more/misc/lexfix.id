@@ -29,5 +29,7 @@ exprfix() {
 } chain () {
   export int extop = parse_expr(pos);
 } return void;
-given boot_a stdin "1;" ():() then calls lex_all:("1;") then calls parse_expr:[1]
-given boot_a stdin "a;" ():() then calls lex_all:("a;") then calls parse_expr:[1]
+given boot_a {
+  stdin "1;" ():() then calls lex_all:("1;") then calls parse_expr:[1]
+  stdin "a;" ():() then calls lex_all:("a;") then calls parse_expr:[1]
+}

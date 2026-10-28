@@ -14,8 +14,10 @@ wq_load(word wqa, word wqb, word wqs) {
 } chain (word wqa, word wqb, word wqs) {
   wq_mag(wqu);
 } return word[] wqu;
-given wq_cells ((import wqx), (import wqy), 0):([-1, 1, 2, 0, 0, 0, 0, 0, 0, 0])
-given wq_cells given ld_cset((import wqx), 3, -1) ((import wqx), (import wqy), 1):([-3, 0, 2, 0, 0, 0, 0, 0, 1, 0])
+given wq_cells {
+  ((import wqx), (import wqy), 0):([-1, 1, 2, 0, 0, 0, 0, 0, 0, 0])
+  given ld_cset((import wqx), 3, -1) ((import wqx), (import wqy), 1):([-3, 0, 2, 0, 0, 0, 0, 0, 1, 0])
+}
 
 // The magnitudes of the operands marked negative.
 wq_mag(word[] wqu) {

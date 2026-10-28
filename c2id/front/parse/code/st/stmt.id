@@ -15,8 +15,10 @@ parse_stmt(int[] pos) {
     id = parse_stmt2(pos);
   }
 } return int id;
-given boot_a given lexfix stdin "{}" ([0]):(0) then calls parse_block:[1]
-given boot_a given lexfix stdin ";" ([0]):(0) then calls leaf_after:([1], "block", "")
+given boot_a {
+  given lexfix stdin "{}" ([0]):(0) then calls parse_block:[1]
+  given lexfix stdin ";" ([0]):(0) then calls leaf_after:([1], "block", "")
+}
 
 parse_stmt2(int[] pos) {
   int id = 0;
@@ -26,8 +28,10 @@ parse_stmt2(int[] pos) {
     id = parse_stmt3(pos);
   }
 } return int id;
-given boot_a given lexfix stdin "if (1) ;" ([0]):(2) then calls parse_if:[1]
-given boot_a given lexfix stdin ";" ([0]):(0) then calls leaf_after:([1], "block", "")
+given boot_a {
+  given lexfix stdin "if (1) ;" ([0]):(2) then calls parse_if:[1]
+  given lexfix stdin ";" ([0]):(0) then calls leaf_after:([1], "block", "")
+}
 
 parse_stmt3(int[] pos) {
   int id = 0;
@@ -37,5 +41,7 @@ parse_stmt3(int[] pos) {
     id = parse_stmt4(pos);
   }
 } return int id;
-given boot_a given lexfix stdin "while (1) ;" ([0]):(2) then calls parse_paren_kw:([5], "while")
-given boot_a given lexfix stdin ";" ([0]):(0) then calls leaf_after:([1], "block", "")
+given boot_a {
+  given lexfix stdin "while (1) ;" ([0]):(2) then calls parse_paren_kw:([5], "while")
+  given lexfix stdin ";" ([0]):(0) then calls leaf_after:([1], "block", "")
+}

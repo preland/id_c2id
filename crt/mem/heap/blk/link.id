@@ -2,8 +2,10 @@
 bsetprev(word h, word p) {
   poke64(h + 8, p);
 } return void;
-given crt_heap_fixture ((import h0), 999):() then h0_prev:(999)
-given crt_heap_fixture ((import h0), 0):() then h0_prev:(0)
+given crt_heap_fixture {
+  ((import h0), 999):() then h0_prev:(999)
+  ((import h0), 0):() then h0_prev:(0)
+}
 
 // Turn the bytes at `h` into a free block of `rest` bytes whose predecessor
 // is `p`, and repair the back link of whatever follows it. Used both to lay
@@ -23,5 +25,7 @@ fix_prev(word h, word p) {
     bsetprev(h, p);
   }
 } return void;
-given crt_heap_fixture ((import h0), 999):() then h0_prev:(999) then calls bsetprev:[1]
-given crt_heap_fixture ((import hend), 999):() then calls bsetprev:[0]
+given crt_heap_fixture {
+  ((import h0), 999):() then h0_prev:(999) then calls bsetprev:[1]
+  ((import hend), 999):() then calls bsetprev:[0]
+}

@@ -6,8 +6,10 @@ ts_arr(int ty) {
   string s = ts_a(ty);
   string out = "[" + txt + "]" + s;
 } return string out;
-given tynode_fix (3):("[3]int")
-given tynode_fix (2):("[0]int")
+given tynode_fix {
+  (3):("[3]int")
+  (2):("[0]int")
+}
 
 ts_cnt(int n) {
   string s = "";
@@ -26,5 +28,7 @@ ts4(int ty) {
     s = ts_rec(ty);
   }
 } return string s;
-given tynode_fix (4):("(int)->int")
-given tynode_fix (5):("struct point{99}")
+given tynode_fix {
+  (4):("(int)->int")
+  (5):("struct point{99}")
+}

@@ -11,7 +11,9 @@ ty_agg(int ty) {
     a = 1;
   }
 } return int a;
-given txt_fixture given wd_types (6):(1)
-given txt_fixture given string_list_set((import nk), 2, "rec") (2):(1)
-given txt_fixture given ldt_types (6):(1)
-given txt_fixture (4):(0)
+given txt_fixture {
+  given wd_types (6):(1)
+  given string_list_set((import nk), 2, "rec") (2):(1)
+  given ldt_types (6):(1)
+  (4):(0)
+}

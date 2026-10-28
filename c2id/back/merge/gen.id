@@ -9,10 +9,12 @@ mg_is_family(string mgnm) {
     mgres = mg_gen_tail(string_strip_prefix(mgnm, (import mgzp)[0]));
   }
 } return int mgres;
-given mg_setup given mg_setup_c ("blk4_1"):(1)
-given mg_setup given mg_setup_c ("blkx"):(0)
-given mg_setup given mg_setup_c ("dsp4_1"):(0)
-given mg_setup given mg_setup_c ("blk"):(0)
+given mg_setup {
+  given mg_setup_c ("blk4_1"):(1)
+  given mg_setup_c ("blkx"):(0)
+  given mg_setup_c ("dsp4_1"):(0)
+  given mg_setup_c ("blk"):(0)
+}
 
 mg_gen_tail(string mgrest) {
   int mgi = 0;

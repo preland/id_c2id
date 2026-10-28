@@ -10,8 +10,10 @@ enum_prim(int ep_w, int ep_lo) {
   }
   int ep_ty = mk_prim(ep_sp);
 } return int ep_ty;
-given boot_a given ty_setup (1, 0):(0) then calls mk_prim:([0, 1, 0, 0, 0, 0, 0, 0, 1, 0, -1])
-given boot_a given ty_setup (2, -1):(0) then calls mk_prim:([0, 0, 1, 0, 0, 0, 0, 0, 0, 0, -1])
+given boot_a {
+  given ty_setup (1, 0):(0) then calls mk_prim:([0, 1, 0, 0, 0, 0, 0, 0, 1, 0, -1])
+  given ty_setup (2, -1):(0) then calls mk_prim:([0, 0, 1, 0, 0, 0, 0, 0, 0, 0, -1])
+}
 
 // The slot of char, short, int or long in the specifier accumulator.
 enum_idx(int ei_w) {

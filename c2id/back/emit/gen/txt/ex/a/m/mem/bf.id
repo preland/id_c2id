@@ -6,8 +6,10 @@ mem_addr(int id) {
     s = mem_plain(id);
   }
 } return string s;
-given txt_fixture given ty_setup (0):("UNKNOWN_MEMBER_int")
-given txt_fixture given ty_setup (5):("UNKNOWN_MEMBER_")
+given txt_fixture {
+  given ty_setup (0):("UNKNOWN_MEMBER_int")
+  given ty_setup (5):("UNKNOWN_MEMBER_")
+}
 
 mem_bf(int id) {
   int row = mem_row_at(id);
@@ -16,8 +18,10 @@ mem_bf(int id) {
     s = bfx_marker(row, base_txt(id));
   }
 } return string s;
-given txt_fixture given ty_setup (0):("")
-given txt_fixture given ty_setup (5):("")
+given txt_fixture {
+  given ty_setup (0):("")
+  given ty_setup (5):("")
+}
 
 // The member-table row of the member a `mem` node names, or -1.
 mem_row_at(int id) {
@@ -25,5 +29,7 @@ mem_row_at(int id) {
   string name = (import ns)[id];
   int row = mem_find(r, name);
 } return int row;
-given txt_fixture given ty_setup (0):(-1)
-given txt_fixture given ty_setup (5):(-1)
+given txt_fixture {
+  given ty_setup (0):(-1)
+  given ty_setup (5):(-1)
+}

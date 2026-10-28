@@ -8,8 +8,10 @@ fl_types() {
     fl_make();
   }
 } return void;
-given txt_fixture ():() then len((import nk)):(8)
-given txt_fixture given fl_types ():() then len((import nk)):(8)
+given txt_fixture {
+  ():() then len((import nk)):(8)
+  given fl_types ():() then len((import nk)):(8)
+}
 
 fl_make() {
   int d = newleaf("prim", 8, 1, "double", "");
@@ -19,5 +21,7 @@ fl_make() {
   integer_list_set((import fltys), 2, f);
   integer_list_set((import fltys), 0, 1);
 } return void;
-given txt_fixture ():() then (import fltys):([1, 6, 7, 0, 0, 0])
-given txt_fixture ():() then (import ns)[7]:("float")
+given txt_fixture {
+  ():() then (import fltys):([1, 6, 7, 0, 0, 0])
+  ():() then (import ns)[7]:("float")
+}

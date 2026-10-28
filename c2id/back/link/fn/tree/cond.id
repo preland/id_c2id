@@ -9,8 +9,10 @@ run_chk(string name) {
     chk = 0;
   }
 } return int chk;
-given noret_init ("f"):(0)
-given noret_init given noret_add("f") ("f"):(1)
+given noret_init {
+  ("f"):(0)
+  given noret_add("f") ("f"):(1)
+}
 
 // The one-of-two choice behind the runner's loop condition (chk 1 takes yes,
 // otherwise no) and a long double's conversion name (kt 2 takes yes).

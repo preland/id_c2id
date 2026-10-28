@@ -4,8 +4,10 @@ name_at(int i, string name, int found) {
     r = i;
   }
 } return int r;
-given onefr_fixture (0, "x", -9):(0)
-given onefr_fixture (0, "nope", -9):(-9)
+given onefr_fixture {
+  (0, "x", -9):(0)
+  (0, "nope", -9):(-9)
+}
 
 // -1 for a name that is not a local -- the caller then treats it as a global.
 frame_off(string name) {
@@ -15,8 +17,10 @@ frame_off(string name) {
     off = (import lvoff)[found];
   }
 } return int off;
-given onefr_fixture ("x"):(8)
-given onefr_fixture ("nope"):(-1)
+given onefr_fixture {
+  ("x"):(8)
+  ("nope"):(-1)
+}
 
 frame_wid(string name) {
   int found = find_local(name);
@@ -25,5 +29,7 @@ frame_wid(string name) {
     w = (import lvwid)[found];
   }
 } return int w;
-given onefr_fixture ("x"):(4)
-given onefr_fixture ("nope"):(0)
+given onefr_fixture {
+  ("x"):(4)
+  ("nope"):(0)
+}

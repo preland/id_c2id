@@ -37,5 +37,7 @@ ld_nar(word lxa, word lxp, word lxn) {
   word lxk = ld_kind(lqa[1], lqa[2]);
   word lxr = ld_nar2(lqa, lxk, lxp, lxn);
 } return word lxr;
-given ld_cells ((import ldx), 53, -1022):(4609434218613702656)
-given ld_cells ((import ldy), 24, -126):(-4611686018427387904)
+given ld_cells {
+  ((import ldx), 53, -1022):(4609434218613702656)
+  ((import ldy), 24, -126):(-4611686018427387904)
+}

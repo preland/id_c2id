@@ -39,13 +39,17 @@ low_nodes() {
   low_ops();
   low_fx();
 } return void;
-given boot_a ():() then calls low_ops:()
-given boot_a ():() then calls low_fx:()
+given boot_a {
+  ():() then calls low_ops:()
+  ():() then calls low_fx:()
+}
 
 low_ops() {
   export int lw_and = newleaf("bin", (import lw_x), (import lw_y), "&&", "");
   export int lw_or = newleaf("bin", (import lw_x), (import lw_y), "||", "");
   export int lw_cond = newnode("cond", (import lw_x), (import lw_y), "", "", [(import lw_z)], [0]);
 } return void;
-given low_fix ():() then calls newleaf:("bin", 6, 7, "||", "")
-given low_fix ():() then calls newnode:("cond", 6, 7, "", "", [8], [0])
+given low_fix {
+  ():() then calls newleaf:("bin", 6, 7, "||", "")
+  ():() then calls newnode:("cond", 6, 7, "", "", [8], [0])
+}

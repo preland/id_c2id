@@ -17,5 +17,7 @@ cond_if_build() {
   int[] empty = [];
   int ifid = newnode("if", c, 0, "", "", empty, empty);
 } return int ifid;
-given boot_a ():(1)
-given boot_a ():(1) then calls newleaf:("num", 1, 0, "1", "")
+given boot_a {
+  ():(1)
+  ():(1) then calls newleaf:("num", 1, 0, "1", "")
+}

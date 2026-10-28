@@ -6,8 +6,10 @@ cl_ptr1(int[] cq_l, string cq_name, string[] cq_out) {
 } chain (int[] cq_l, string cq_name, string[] cq_out) {
   push(cq_out, cq_p);
 } return void;
-given cl_fix ([], "v", []):([17], "v", ["__cl_p0"])
-given cl_fix ([], "v", []):([17], "v", ["__cl_p0"]) then (import nk)[16]:("decl")
+given cl_fix {
+  ([], "v", []):([17], "v", ["__cl_p0"])
+  ([], "v", []):([17], "v", ["__cl_p0"]) then (import nk)[16]:("decl")
+}
 
 // The statements wrapped for each cleanup, the last declared inside the earlier ones
 // (the cleanups run in the reverse order of the declarations). The block that comes
@@ -23,5 +25,7 @@ cl_wrap_all(int[] cw_rest, string[] cw_fs, string[] cw_ps) {
     cw_k = cw_k - 1;
   }
 } return int cw_b;
-given boot_a ([], ["f"], ["p"]):(4)
-given boot_a ([], ["f", "g"], ["p", "q"]):(9)
+given boot_a {
+  ([], ["f"], ["p"]):(4)
+  ([], ["f", "g"], ["p", "q"]):(9)
+}

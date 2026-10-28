@@ -10,9 +10,11 @@ scan_digits(word fmt, word[] st, word[] fs, int slot) {
     c = peek8(fmt + st[0]);
   }
 } return void;
-given crt_fmt_fixture ((import fmtbuf), [2], [0, 0, 0, 0, 0], 3):((import fmtbuf), [3], [0, 0, 0, 5, 0], 3)
-given crt_fmt_fixture ((import fmtbuf), [3], [0, 0, 0, 0, 0], 3):((import fmtbuf), [3], [0, 0, 0, 0, 0], 3)
-given crt_fmt_fixture given crt_fmt_modes ((import modbuf), [5], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 9):((import modbuf), [6], [0, 0, 0, 0, 0, 0, 0, 0, 0, 3], 9)
+given crt_fmt_fixture {
+  ((import fmtbuf), [2], [0, 0, 0, 0, 0], 3):((import fmtbuf), [3], [0, 0, 0, 5, 0], 3)
+  ((import fmtbuf), [3], [0, 0, 0, 0, 0], 3):((import fmtbuf), [3], [0, 0, 0, 0, 0], 3)
+  given crt_fmt_modes ((import modbuf), [5], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 9):((import modbuf), [6], [0, 0, 0, 0, 0, 0, 0, 0, 0, 3], 9)
+}
 
 // The next argument as the int it is: its low 32 bits, sign-extended.
 star_arg(word[] args, word[] st) {

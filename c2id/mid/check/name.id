@@ -6,8 +6,10 @@ call_name(int id) {
     name = (import ns)[a];
   }
 } return string name;
-given boot_a given boot_b given lexfix given tu_load given reach_all stdin "int main(void) { return nosuch(1); }" (11):("nosuch")
-given boot_a given boot_b given lexfix given tu_load given reach_all stdin "int (*fp)(int); int main(void) { return fp(1); }" (15):("")
+given boot_a {
+  given boot_b given lexfix given tu_load given reach_all stdin "int main(void) { return nosuch(1); }" (11):("nosuch")
+  given boot_b given lexfix given tu_load given reach_all stdin "int (*fp)(int); int main(void) { return fp(1); }" (15):("")
+}
 
 // Whether something provides the function: the program defines it, or the
 // runtime does (conf.id's rt_names), or it is an allocator call mapped onto crt.
@@ -17,10 +19,12 @@ fn_known(string name) {
     ok = 1;
   }
 } return int ok;
-given boot_a given boot_b given lexfix given tu_load given reach_all stdin "int main(void) { return nosuch(1); }" ("malloc"):(1)
-given boot_a given boot_b given lexfix given tu_load given reach_all stdin "int main(void) { return nosuch(1); }" ("main"):(1)
-given boot_a given boot_b given lexfix given tu_load given reach_all stdin "int main(void) { return nosuch(1); }" ("printf"):(1)
-given boot_a given boot_b given lexfix given tu_load given reach_all stdin "int main(void) { return nosuch(1); }" ("nosuch"):(0)
+given boot_a {
+  given boot_b given lexfix given tu_load given reach_all stdin "int main(void) { return nosuch(1); }" ("malloc"):(1)
+  given boot_b given lexfix given tu_load given reach_all stdin "int main(void) { return nosuch(1); }" ("main"):(1)
+  given boot_b given lexfix given tu_load given reach_all stdin "int main(void) { return nosuch(1); }" ("printf"):(1)
+  given boot_b given lexfix given tu_load given reach_all stdin "int main(void) { return nosuch(1); }" ("nosuch"):(0)
+}
 
 // A call to a function nothing provides is collected, with where it was named.
 chk_ext(string name, int id) {
@@ -28,6 +32,8 @@ chk_ext(string name, int id) {
     unres_add(name, (import ntok)[id]);
   }
 } return void;
-given boot_a given boot_b given lexfix given tu_load given reach_all stdin "int main(void) { return nosuch(1); }" ("nosuch", 11):() then (import unres):(["nosuch"])
-given boot_a given boot_b given lexfix given tu_load given reach_all stdin "int main(void) { return nosuch(1); }" ("printf", 11):() then len((import unres)):(0)
-given boot_a given boot_b given lexfix given tu_load given reach_all stdin "int main(void) { return nosuch(1); }" ("", 11):() then len((import unres)):(0)
+given boot_a {
+  given boot_b given lexfix given tu_load given reach_all stdin "int main(void) { return nosuch(1); }" ("nosuch", 11):() then (import unres):(["nosuch"])
+  given boot_b given lexfix given tu_load given reach_all stdin "int main(void) { return nosuch(1); }" ("printf", 11):() then len((import unres)):(0)
+  given boot_b given lexfix given tu_load given reach_all stdin "int main(void) { return nosuch(1); }" ("", 11):() then len((import unres)):(0)
+}

@@ -23,7 +23,9 @@ elem_ty(int ty) {
     r = (import na)[ty];
   }
 } return int r;
-given txt_fixture (5):(4)
-given txt_fixture given string_list_set((import nk), 1, "arr") (1):(4)
-given txt_fixture (0):(0)
+given txt_fixture {
+  (5):(4)
+  given string_list_set((import nk), 1, "arr") (1):(4)
+  (0):(0)
+}
 

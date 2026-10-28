@@ -16,11 +16,13 @@ chk_kids(int id, string kn) {
     chk_list((import nm)[id]);
   }
 } return void;
-given boot_a given boot_b given lexfix given tu_load given reach_all stdin "int main(void) { return nosuch(1); }" (12, "return"):() then (import unres):(["nosuch"])
-given boot_a given boot_b given lexfix given tu_load given reach_all stdin "int main(void) { return nosuch(1); }" (12, "num"):() then len((import unres)):(0)
-given boot_a given boot_b given lexfix given tu_load given reach_all stdin "int main(void) { return nosuch(1); }" (13, "block"):() then (import unres):(["nosuch"])
-given boot_a given boot_b given lexfix given tu_load given reach_all stdin "int main(void) { return 1 + nosuch(); }" (12, "bin"):() then (import unres):(["nosuch"])
-given boot_a given boot_b given lexfix given tu_load given reach_all stdin "int main(void) { if (1) { } else { nosuch(); } return 0; }" (15, "if"):() then (import unres):(["nosuch"])
+given boot_a {
+  given boot_b given lexfix given tu_load given reach_all stdin "int main(void) { return nosuch(1); }" (12, "return"):() then (import unres):(["nosuch"])
+  given boot_b given lexfix given tu_load given reach_all stdin "int main(void) { return nosuch(1); }" (12, "num"):() then len((import unres)):(0)
+  given boot_b given lexfix given tu_load given reach_all stdin "int main(void) { return nosuch(1); }" (13, "block"):() then (import unres):(["nosuch"])
+  given boot_b given lexfix given tu_load given reach_all stdin "int main(void) { return 1 + nosuch(); }" (12, "bin"):() then (import unres):(["nosuch"])
+  given boot_b given lexfix given tu_load given reach_all stdin "int main(void) { if (1) { } else { nosuch(); } return 0; }" (15, "if"):() then (import unres):(["nosuch"])
+}
 
 chk_list(int[] l) {
   int i = 0;
@@ -29,5 +31,7 @@ chk_list(int[] l) {
     i = i + 1;
   }
 } return void;
-given boot_a given boot_b given lexfix given tu_load given reach_all stdin "int main(void) { return nosuch(1); }" ([12]):() then (import unres):(["nosuch"])
-given boot_a given boot_b given lexfix given tu_load given reach_all stdin "int main(void) { return nosuch(1); }" ([]):() then len((import unres)):(0)
+given boot_a {
+  given boot_b given lexfix given tu_load given reach_all stdin "int main(void) { return nosuch(1); }" ([12]):() then (import unres):(["nosuch"])
+  given boot_b given lexfix given tu_load given reach_all stdin "int main(void) { return nosuch(1); }" ([]):() then len((import unres)):(0)
+}

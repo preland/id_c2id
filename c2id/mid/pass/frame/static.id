@@ -11,8 +11,10 @@ bind_decl(int id) {
     bind_auto(id);
   }
 } return void;
-given boot_a given boot_b given lexfix given tu_load stdin "int f(void) { static int n = 5; return n; }" (11):() then (import nk)[11]:("block")
-given boot_a given boot_b given lexfix given tu_load stdin "int f(void) { int n = 5; return n; }" (11):() then (import nk)[11]:("decl")
+given boot_a {
+  given boot_b given lexfix given tu_load stdin "int f(void) { static int n = 5; return n; }" (11):() then (import nk)[11]:("block")
+  given boot_b given lexfix given tu_load stdin "int f(void) { int n = 5; return n; }" (11):() then (import nk)[11]:("decl")
+}
 
 bind_static(int id) {
   string dn = (import ns)[id];
@@ -26,12 +28,16 @@ bind_static(int id) {
   push((import envn), sn);
   string_list_set((import nk), id, "block");
 } return void;
-given boot_a given boot_b given lexfix given tu_load stdin "int f(void) { static int n = 5; return n; }" (11):() then (import dnames):(["f", "n__s1"]) then (import envn):(["n__s1"])
-given boot_a given boot_b given lexfix given tu_load stdin "int f(void) { static int n = 5; return n; }" (11):() then (import envo):(["n"]) then len((import dinit)):(2)
+given boot_a {
+  given boot_b given lexfix given tu_load stdin "int f(void) { static int n = 5; return n; }" (11):() then (import dnames):(["f", "n__s1"]) then (import envn):(["n__s1"])
+  given boot_b given lexfix given tu_load stdin "int f(void) { static int n = 5; return n; }" (11):() then (import envo):(["n"]) then len((import dinit)):(2)
+}
 
 // A global's name that cannot collide with a C name, a local's or another static's.
 static_name(string dn) {
   string sn = dn + "__s" + len((import dnames));
 } return string sn;
-given boot_a given boot_b given lexfix given tu_load stdin "int x; int y;" ("a"):("a__s2")
-given boot_a given boot_b given lexfix given tu_load stdin "int x;" ("a"):("a__s1")
+given boot_a {
+  given boot_b given lexfix given tu_load stdin "int x; int y;" ("a"):("a__s2")
+  given boot_b given lexfix given tu_load stdin "int x;" ("a"):("a__s1")
+}

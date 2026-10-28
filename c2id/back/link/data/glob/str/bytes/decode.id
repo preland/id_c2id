@@ -22,5 +22,7 @@ lit_bstep(string raw, int[] bs, int i) {
   int c = character_code_at(raw, i);
   int j = lit_bnext(raw, bs, i, c);
 } return int j;
-given init_cfg2 ("\"ab\"", (import bsb), 1):(2) then (import bsb):([97])
-given init_cfg2 ("\"\\n\"", (import bsb), 1):(3) then (import bsb):([10])
+given init_cfg2 {
+  ("\"ab\"", (import bsb), 1):(2) then (import bsb):([97])
+  ("\"\\n\"", (import bsb), 1):(3) then (import bsb):([10])
+}

@@ -5,5 +5,7 @@ is_space_at(word base, int i) {
   int c = peek8(base + i);
   int ok = list_find((import space_codes), c);
 } return int ok;
-given lex_src_fixture ((import gb), 4):(1)
-given lex_src_fixture ((import gb), 0):(0)
+given lex_src_fixture {
+  ((import gb), 4):(1)
+  ((import gb), 0):(0)
+}

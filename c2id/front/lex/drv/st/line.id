@@ -22,8 +22,10 @@ set_line(word base, int a, int b) {
     bump_line();
   }
 } return void;
-given init_lines given lex_src_fixture ((import gb), 24, 25):() then (import curline)[0]:(5)
-given init_lines given lex_src_fixture ((import gb), 4, 4):() then (import curline)[0]:(2)
+given init_lines {
+  given lex_src_fixture ((import gb), 24, 25):() then (import curline)[0]:(5)
+  given lex_src_fixture ((import gb), 4, 4):() then (import curline)[0]:(2)
+}
 
 // `a` is where the filename should start and `b` is just past its closing
 // quote. Markers without a filename leave curfile alone.
@@ -33,5 +35,7 @@ set_file(word base, int a, int b) {
     string_list_set((import curfile), 0, s);
   }
 } return void;
-given init_lines given lex_src_fixture ((import gb), 26, 31):() then (import curfile)[0]:("f.c")
-given init_lines given lex_src_fixture ((import gb), 24, 25):() then (import curfile)[0]:("")
+given init_lines {
+  given lex_src_fixture ((import gb), 26, 31):() then (import curfile)[0]:("f.c")
+  given lex_src_fixture ((import gb), 24, 25):() then (import curfile)[0]:("")
+}

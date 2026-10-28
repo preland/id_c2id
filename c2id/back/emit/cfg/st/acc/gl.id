@@ -9,9 +9,11 @@ gl_alloc(int r) {
     off = gl_take(r);
   }
 } return int off;
-given init_tu given tynode_fix (4):(-1)
-given init_tu given tynode_fix (3):(0) then (import gsz)[0]:(12)
-given init_tu given tynode_fix (0):(0)
+given init_tu {
+  given tynode_fix (4):(-1)
+  given tynode_fix (3):(0) then (import gsz)[0]:(12)
+  given tynode_fix (0):(0)
+}
 
 gl_take(int r) {
   int al = type_align(r);
@@ -20,5 +22,7 @@ gl_take(int r) {
 } chain (int r) {
   integer_list_set((import gsz), 0, off + sz);
 } return int off;
-given init_tu given tynode_fix (0):(0) then (import gsz)[0]:(4)
-given init_tu given tynode_fix (3):(0) then (import gsz)[0]:(12)
+given init_tu {
+  given tynode_fix (0):(0) then (import gsz)[0]:(4)
+  given tynode_fix (3):(0) then (import gsz)[0]:(12)
+}

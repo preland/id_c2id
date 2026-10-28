@@ -13,6 +13,8 @@ wq_cells() {
 } chain () {
   export word wqzh = wqb + 40;
 } return void export wqx;
-given wq_cells ():() then peek64((import wqz)):(0)
-given wq_cells ():() then peek64((import wqzh)):(0)
+given wq_cells {
+  ():() then peek64((import wqz)):(0)
+  ():() then peek64((import wqzh)):(0)
+}
 

@@ -5,5 +5,7 @@ ovf_callee(int c) {
     ovfnm = (import ns)[c];
   }
 } return string ovfnm;
-given boot_a given boot_b given lexfix given tu_load stdin "int g(int a, int b) { int r; return __builtin_add_overflow(a, b, \&r); }" (13):("__builtin_add_overflow")
-given boot_a given boot_b given lexfix given tu_load stdin "int g(int a, int b) { int r; return __builtin_add_overflow(a, b, \&r); }" (17):("")
+given boot_a {
+  given boot_b given lexfix given tu_load stdin "int g(int a, int b) { int r; return __builtin_add_overflow(a, b, \&r); }" (13):("__builtin_add_overflow")
+  given boot_b given lexfix given tu_load stdin "int g(int a, int b) { int r; return __builtin_add_overflow(a, b, \&r); }" (17):("")
+}

@@ -12,8 +12,10 @@ mg_refs(string[] mglines) {
     mgi = mgi + 1;
   }
 } return void;
-given mg_setup given mg_setup_c (["blk1_0(word fp) {", "} return word 3;", "  f = blk1_0;"]):() then len((import mgzx)):(1)
-given mg_setup given mg_setup_c (["blk1_0(word fp) {", "} return word 3;", "  x = blk1_0(fp);"]):() then len((import mgzx)):(0)
+given mg_setup {
+  given mg_setup_c (["blk1_0(word fp) {", "} return word 3;", "  f = blk1_0;"]):() then len((import mgzx)):(1)
+  given mg_setup_c (["blk1_0(word fp) {", "} return word 3;", "  x = blk1_0(fp);"]):() then len((import mgzx)):(0)
+}
 
 mg_refs_line(string mgline) {
   string[] mgpcs = mg_pieces(mgline);
@@ -23,8 +25,10 @@ mg_refs_line(string mgline) {
     mgi = mgi + 1;
   }
 } return void;
-given mg_setup given mg_setup_c ("  f = blk1_0;"):() then (import mgzx)[0]:("blk1_0")
-given mg_setup given mg_setup_c ("  f = blk1_0(fp);"):() then len((import mgzx)):(0)
+given mg_setup {
+  given mg_setup_c ("  f = blk1_0;"):() then (import mgzx)[0]:("blk1_0")
+  given mg_setup_c ("  f = blk1_0(fp);"):() then len((import mgzx)):(0)
+}
 
 mg_ref_at(string[] mgpcs, int mgi) {
   string mgnm = mg_raw(mgpcs, mgi, mgi + 1);
@@ -32,5 +36,7 @@ mg_ref_at(string[] mgpcs, int mgi) {
     push((import mgzx), mgnm);
   }
 } return void;
-given mg_setup given mg_setup_c (["tf", "t=", "tblk1_0", "t;"], 2):() then len((import mgzx)):(1)
-given mg_setup given mg_setup_c (["tf", "t=", "tblk1_0", "t(", "t)"], 2):() then len((import mgzx)):(0)
+given mg_setup {
+  given mg_setup_c (["tf", "t=", "tblk1_0", "t;"], 2):() then len((import mgzx)):(1)
+  given mg_setup_c (["tf", "t=", "tblk1_0", "t(", "t)"], 2):() then len((import mgzx)):(0)
+}

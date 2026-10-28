@@ -6,8 +6,10 @@ wd_types() {
     wd_make();
   }
 } return void;
-given txt_fixture ():() then calls wd_make:()
-given txt_fixture given wd_make ():() then len((import nk)):(8)
+given txt_fixture {
+  ():() then calls wd_make:()
+  given wd_make ():() then len((import nk)):(8)
+}
 
 wd_make() {
   int ws = newleaf("prim", 16, 1, "__int128", "");
@@ -16,13 +18,17 @@ wd_make() {
 } chain () {
   integer_list_set((import fltys), 5, wu);
 } return void;
-given txt_fixture ():() then (import fltys)[4]:(6)
-given txt_fixture ():() then (import fltys)[5]:(7)
+given txt_fixture {
+  ():() then (import fltys)[4]:(6)
+  ():() then (import fltys)[5]:(7)
+}
 
 // The type node of kind wk (1 signed, 2 unsigned).
 wd_ty(int wk) {
   wd_types();
   int wt = (import fltys)[3 + wk];
 } return int wt;
-given txt_fixture (1):(6)
-given txt_fixture (2):(7)
+given txt_fixture {
+  (1):(6)
+  (2):(7)
+}

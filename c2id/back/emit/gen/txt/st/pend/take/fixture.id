@@ -6,6 +6,8 @@
 pend_grow_fixture() {
   string name = name_val("x");
 } return void;
-given pend_setup ():() then calls name_val:("x")
-given pend_setup ():() then calls name_push:("x", 0)
+given pend_setup {
+  ():() then calls name_val:("x")
+  ():() then calls name_push:("x", 0)
+}
 

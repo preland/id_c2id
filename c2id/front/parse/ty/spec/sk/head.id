@@ -7,15 +7,19 @@ skip_head(int[] pos) {
     skip_asm_quals(pos);
   }
 } return void;
-given lexfix stdin "asm volatile (x)" ([0]):([2])
-given lexfix stdin "__attribute__ (x)" ([0]):([1])
+given lexfix {
+  stdin "asm volatile (x)" ([0]):([2])
+  stdin "__attribute__ (x)" ([0]):([1])
+}
 
 skip_asm_quals(int[] pos) {
   while(at_in(pos, (import asm_quals)) == 1) {
     advance(pos);
   }
 } return void;
-given lexfix stdin "volatile goto (x)" ([0]):([2])
-given lexfix stdin "volatile (x)" ([0]):([1])
-given lexfix stdin "(x)" ([0]):([0])
+given lexfix {
+  stdin "volatile goto (x)" ([0]):([2])
+  stdin "volatile (x)" ([0]):([1])
+  stdin "(x)" ([0]):([0])
+}
 

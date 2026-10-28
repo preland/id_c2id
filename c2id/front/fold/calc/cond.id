@@ -13,9 +13,11 @@ cw_cond(int e) {
   word cq_v = cw_arm(cq_c, cq_a, cq_b, cq_t);
   integer_list_set((import cwty), 0, cq_t);
 } return word cq_v;
-given boot_a given exprfix stdin "1 ? 2 : 3;" ((import extop)):(2)
-given boot_a given exprfix stdin "0 ? 2 : 3;" ((import extop)):(3)
-given boot_a given exprfix stdin "1 ? -1 : 0u;" ((import extop)):(4294967295) then (import cwty)[0]:(8)
+given boot_a {
+  given exprfix stdin "1 ? 2 : 3;" ((import extop)):(2)
+  given exprfix stdin "0 ? 2 : 3;" ((import extop)):(3)
+  given exprfix stdin "1 ? -1 : 0u;" ((import extop)):(4294967295) then (import cwty)[0]:(8)
+}
 
 cw_arm(word am_c, word am_a, word am_b, int am_t) {
   word am_v = cw_norm(am_b, am_t);

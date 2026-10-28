@@ -48,7 +48,9 @@ ld_cmp(word lxa, word lxb) {
     lxr = ld_scmp(lqa, lqb, lxka, lxkb);
   }
 } return word lxr;
-given ld_cells ((import ldx), (import ldy)):(2)
-given ld_cells ((import ldy), (import ldx)):(0)
-given ld_cells ((import ldx), (import ldx)):(1)
-given ld_cells given ld_cset((import ldz), -4611686018427387904, 32767) ((import ldx), (import ldz)):(3)
+given ld_cells {
+  ((import ldx), (import ldy)):(2)
+  ((import ldy), (import ldx)):(0)
+  ((import ldx), (import ldx)):(1)
+  given ld_cset((import ldz), -4611686018427387904, 32767) ((import ldx), (import ldz)):(3)
+}

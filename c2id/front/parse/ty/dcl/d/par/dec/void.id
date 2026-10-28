@@ -10,8 +10,10 @@ param_push(int[] ps, int inner) {
     push((import pnq), (import dname)[0]);
   }
 } return void;
-given ty_setup given tynode_fix ([], 0):([0])
-given ty_setup given tynode_fix ([], 1):([])
+given ty_setup {
+  given tynode_fix ([], 0):([0])
+  given tynode_fix ([], 1):([])
+}
 
 is_void(int inner) {
   int ok = 0;
@@ -19,10 +21,12 @@ is_void(int inner) {
     ok = 1;
   }
 } return int ok;
-given tynode_fix (2):(0)
-given tynode_fix (4):(0)
-given tynode_fix (1):(1)
-given tynode_fix (0):(0)
+given tynode_fix {
+  (2):(0)
+  (4):(0)
+  (1):(1)
+  (0):(0)
+}
 
 decay(int inner) {
   int r = inner;
@@ -33,6 +37,8 @@ decay(int inner) {
     r = decay2(inner);
   }
 } return int r;
-given tynode_fix (3):(6) then calls newleaf:("ptr", 0, 0, "", "")
-given tynode_fix (4):(6) then calls newleaf:("ptr", 4, 0, "", "")
-given tynode_fix (0):(0)
+given tynode_fix {
+  (3):(6) then calls newleaf:("ptr", 0, 0, "", "")
+  (4):(6) then calls newleaf:("ptr", 4, 0, "", "")
+  (0):(0)
+}

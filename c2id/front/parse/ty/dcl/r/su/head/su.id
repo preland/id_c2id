@@ -17,8 +17,10 @@ su_kw(int[] pos) {
     n = 1;
   }
 } return int n;
-given lexfix stdin "union" ([0]):(1)
-given lexfix stdin "struct" ([0]):(0)
+given lexfix {
+  stdin "union" ([0]):(1)
+  stdin "struct" ([0]):(0)
+}
 
 su_tag(int[] pos, int un) {
   string name = take_ident(pos);

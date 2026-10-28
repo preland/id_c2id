@@ -22,5 +22,7 @@ tu_body_fixture() {
 } chain () {
   tu_add("f", r, ft);
 } return void;
-given txt_fixture ():() then calls tu_add:("f", 6, 7)
-given txt_fixture ():() then calls init_tu:()
+given txt_fixture {
+  ():() then calls tu_add:("f", 6, 7)
+  ():() then calls init_tu:()
+}

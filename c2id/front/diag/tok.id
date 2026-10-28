@@ -5,8 +5,10 @@ tok_at(int ta_i) {
     ta_s = (import ttext)[ta_i];
   }
 } return string ta_s;
-given boot_a given boot_b given lexfix stdin "a b" (1):("b")
-given boot_a given boot_b given lexfix stdin "a b" (2):("")
+given boot_a {
+  given boot_b given lexfix stdin "a b" (1):("b")
+  given boot_b given lexfix stdin "a b" (2):("")
+}
 
 // The text of the token before tk, "" before the first.
 tok_before(int tk) {
@@ -15,8 +17,10 @@ tok_before(int tk) {
     btx = (import ttext)[tk - 1];
   }
 } return string btx;
-given boot_a given boot_b given lexfix stdin "a b" (1):("a")
-given boot_a given boot_b given lexfix stdin "a b" (0):("")
+given boot_a {
+  given boot_b given lexfix stdin "a b" (1):("a")
+  given boot_b given lexfix stdin "a b" (0):("")
+}
 
 // The source tokens that end at token tk, up to ten, as one string: what a
 // refusal in a long line shows to say which construct it means.
@@ -32,5 +36,7 @@ tok_ctx(int tc_tk) {
     tc_i = tc_i + 1;
   }
 } return string tc_s;
-given boot_a given boot_b given lexfix stdin "a b c" (2):("a b c ")
-given boot_a given boot_b given lexfix stdin "a b c d e f g h i j k l" (11):("c d e f g h i j k l ")
+given boot_a {
+  given boot_b given lexfix stdin "a b c" (2):("a b c ")
+  given boot_b given lexfix stdin "a b c d e f g h i j k l" (11):("c d e f g h i j k l ")
+}

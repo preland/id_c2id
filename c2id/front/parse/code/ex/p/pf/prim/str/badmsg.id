@@ -6,5 +6,7 @@ bad_msg(int[] pos) {
     msg = "the address of a label ('&&label') is not translated: a computed goto jumps to a place chosen when the program runs, which c2id's blocks cannot express";
   }
 } return string msg;
-given boot_a given lexfix stdin "&& l" ([0]):("the address of a label ('&&label') is not translated: a computed goto jumps to a place chosen when the program runs, which c2id's blocks cannot express")
-given boot_a given lexfix stdin ") l" ([0]):("expression expected, found ')'")
+given boot_a {
+  given lexfix stdin "&& l" ([0]):("the address of a label ('&&label') is not translated: a computed goto jumps to a place chosen when the program runs, which c2id's blocks cannot express")
+  given lexfix stdin ") l" ([0]):("expression expected, found ')'")
+}

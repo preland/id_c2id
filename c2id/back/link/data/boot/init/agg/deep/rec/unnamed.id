@@ -6,10 +6,12 @@ skip_unnamed(int ty, int k) {
     kk = kk + 1;
   }
 } return int kk;
-given boot_a given boot_b given lexfix given tu_load stdin "struct P { int a; int : 3; int b; }; struct P p = { 3, 4 };" (6, 1):(2)
-given boot_a given boot_b given lexfix given tu_load stdin "struct P { int a; int b; }; struct P p = { 3, 4 };" (6, 1):(1)
-given boot_a given boot_b given lexfix given tu_load stdin "struct P { int a; int : 3; int : 0; int b; }; struct P p = { 3, 4 };" (6, 1):(3)
-given boot_a given boot_b given lexfix given tu_load stdin "struct P { int a; int : 3; }; struct P p = { 3 };" (6, 1):(2)
+given boot_a {
+  given boot_b given lexfix given tu_load stdin "struct P { int a; int : 3; int b; }; struct P p = { 3, 4 };" (6, 1):(2)
+  given boot_b given lexfix given tu_load stdin "struct P { int a; int b; }; struct P p = { 3, 4 };" (6, 1):(1)
+  given boot_b given lexfix given tu_load stdin "struct P { int a; int : 3; int : 0; int b; }; struct P p = { 3, 4 };" (6, 1):(3)
+  given boot_b given lexfix given tu_load stdin "struct P { int a; int : 3; }; struct P p = { 3 };" (6, 1):(2)
+}
 
 unnamed_row(int row) {
   int ok = 0;
@@ -17,10 +19,12 @@ unnamed_row(int row) {
     ok = 1;
   }
 } return int ok;
-given boot_a given boot_b given lexfix given tu_load stdin "struct P { int a; int : 3; int b; }; struct P p = { 3, 4 };" (2):(0)
-given boot_a given boot_b given lexfix given tu_load stdin "struct P { int a; int : 3; int : 0; int b; }; struct P p = { 3, 4 };" (2):(1)
-given boot_a given boot_b given lexfix given tu_load stdin "struct P { int a; int : 3; int b; }; struct P p = { 3, 4 };" (1):(1)
-given boot_a given boot_b given lexfix given tu_load stdin "struct P { int a; int : 3; int b; }; struct P p = { 3, 4 };" (0):(0)
+given boot_a {
+  given boot_b given lexfix given tu_load stdin "struct P { int a; int : 3; int b; }; struct P p = { 3, 4 };" (2):(0)
+  given boot_b given lexfix given tu_load stdin "struct P { int a; int : 3; int : 0; int b; }; struct P p = { 3, 4 };" (2):(1)
+  given boot_b given lexfix given tu_load stdin "struct P { int a; int : 3; int b; }; struct P p = { 3, 4 };" (1):(1)
+  given boot_b given lexfix given tu_load stdin "struct P { int a; int : 3; int b; }; struct P p = { 3, 4 };" (0):(0)
+}
 
 // Where a member is: the record's address plus its offset, or a bit-field's marker.
 member_at(int row, string addr) {
@@ -29,5 +33,7 @@ member_at(int row, string addr) {
     s = text_sum(addr, (import syoff)[row]);
   }
 } return string s;
-given boot_a given boot_b given lexfix given tu_load stdin "struct P { int a; int b : 4; }; struct P p;" (0, "A"):("A")
-given boot_a given boot_b given lexfix given tu_load stdin "struct P { int a; int b : 4; }; struct P p;" (1, "A"):("BF|(A + 4)|4|0|4|s")
+given boot_a {
+  given boot_b given lexfix given tu_load stdin "struct P { int a; int b : 4; }; struct P p;" (0, "A"):("A")
+  given boot_b given lexfix given tu_load stdin "struct P { int a; int b : 4; }; struct P p;" (1, "A"):("BF|(A + 4)|4|0|4|s")
+}

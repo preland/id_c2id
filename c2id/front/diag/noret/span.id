@@ -24,8 +24,10 @@ noret_attr_end(int tk) {
     i = i + 1;
   }
 } return int i;
-given lexfix stdin "__attribute__((noreturn)) void f(void);" (0):(6)
-given lexfix stdin "__attribute__((a(1), b)) x" (0):(11)
+given lexfix {
+  stdin "__attribute__((noreturn)) void f(void);" (0):(6)
+  stdin "__attribute__((a(1), b)) x" (0):(11)
+}
 
 noret_has(int tk, int e) {
   int hit = 0;
@@ -38,5 +40,7 @@ noret_has(int tk, int e) {
     i = i + 1;
   }
 } return int hit;
-given lexfix stdin "__attribute__((noreturn)) void f(void);" (0, 6):(1)
-given lexfix stdin "__attribute__((packed)) void f(void);" (0, 6):(0)
+given lexfix {
+  stdin "__attribute__((noreturn)) void f(void);" (0, 6):(1)
+  stdin "__attribute__((packed)) void f(void);" (0, 6):(0)
+}

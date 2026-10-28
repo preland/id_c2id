@@ -16,7 +16,9 @@ fl_zero_txt(int fk, string flex, int neg) {
 } chain (int fk, string flex, int neg) {
   string zres = name_val(zex);
 } return string zres;
-given txt_fixture given pend_setup (2, "x", 0):("t0") then (import pend)[0]:("word t0 = cfl_ne(x, 0);")
-given txt_fixture given pend_setup (3, "x", 0):("t0") then (import pend)[0]:("word t0 = cld_nz(x);")
-given txt_fixture given pend_setup (1, "x", 1):("t0") then (import pend)[0]:("word t0 = cfl_eq(x, 0);")
-given txt_fixture given pend_setup (3, "x", 1):("t0") then (import pend)[0]:("word t0 = (cld_nz(x) == 0);")
+given txt_fixture {
+  given pend_setup (2, "x", 0):("t0") then (import pend)[0]:("word t0 = cfl_ne(x, 0);")
+  given pend_setup (3, "x", 0):("t0") then (import pend)[0]:("word t0 = cld_nz(x);")
+  given pend_setup (1, "x", 1):("t0") then (import pend)[0]:("word t0 = cfl_eq(x, 0);")
+  given pend_setup (3, "x", 1):("t0") then (import pend)[0]:("word t0 = (cld_nz(x) == 0);")
+}

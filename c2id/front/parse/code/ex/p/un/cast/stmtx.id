@@ -10,8 +10,10 @@ stmtx_parse(int[] pos) {
 } chain (int[] pos) {
   int node = postfix_tail(pos, a);
 } return int node;
-given boot_a given ty_setup given lexfix stdin "{ 1; })" ([0]):(3)
-given boot_a given ty_setup given lexfix stdin "{ int t = 3; t; })" ([0]):(7)
+given boot_a {
+  given ty_setup given lexfix stdin "{ 1; })" ([0]):(3)
+  given ty_setup given lexfix stdin "{ int t = 3; t; })" ([0]):(7)
+}
 
 // What follows a '(' that is not a type name: a statement expression or an
 // ordinary parenthesised expression.
@@ -23,5 +25,7 @@ paren_more(int[] pos) {
     node = paren_expr(pos);
   }
 } return int node;
-given boot_a given ty_setup given lexfix stdin "{ 1; })" ([0]):(3)
-given boot_a given ty_setup given lexfix stdin "1);" ([0]):(0)
+given boot_a {
+  given ty_setup given lexfix stdin "{ 1; })" ([0]):(3)
+  given ty_setup given lexfix stdin "1);" ([0]):(0)
+}

@@ -18,8 +18,10 @@ skip_noise(int[] pos) {
     ok = skip_attr_ok(pos);
   }
 } return int ok;
-given lexfix stdin "const" ([0]):(1)
-given lexfix stdin "x" ([0]):(0)
+given lexfix {
+  stdin "const" ([0]):(1)
+  stdin "x" ([0]):(0)
+}
 
 skip_attr_ok(int[] pos) {
   int ok = 0;
@@ -29,5 +31,7 @@ skip_attr_ok(int[] pos) {
     ok = 1;
   }
 } return int ok;
-given lexfix stdin "__attribute__(x)" ([0]):(1)
-given lexfix stdin "x" ([0]):(0)
+given lexfix {
+  stdin "__attribute__(x)" ([0]):(1)
+  stdin "x" ([0]):(0)
+}

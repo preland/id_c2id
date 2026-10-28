@@ -5,8 +5,10 @@ enum_reg(string tag, int ty) {
     ty_add("enum " + tag, ty);
   }
 } return void;
-given ty_setup ("e", 7):() then check_foo_ty:(-1)
-given ty_setup ("", 7):() then len((import tynames)):(0)
+given ty_setup {
+  ("e", 7):() then check_foo_ty:(-1)
+  ("", 7):() then len((import tynames)):(0)
+}
 
 uint_type() {
   int[] sp = spec_init();
@@ -15,5 +17,7 @@ uint_type() {
 } chain () {
   int ty = mk_prim(sp);
 } return int ty;
-given boot_a ():(0) then calls mk_prim:([0, 0, 0, 1, 0, 0, 0, 0, 1, 0, -1])
-given boot_a ():(0) then calls newleaf:("prim", 4, 0, "unsigned int", "")
+given boot_a {
+  ():(0) then calls mk_prim:([0, 0, 0, 1, 0, 0, 0, 0, 1, 0, -1])
+  ():(0) then calls newleaf:("prim", 4, 0, "unsigned int", "")
+}

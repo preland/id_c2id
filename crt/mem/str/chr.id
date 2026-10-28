@@ -9,8 +9,10 @@ c_strchr(word s, word cw) {
     i = i + 1;
   }
 } return word x;
-given crt_str_fixture ((import cs), 104):((import cs))
-given crt_str_fixture ((import cs), 120):(0)
+given crt_str_fixture {
+  ((import cs), 104):((import cs))
+  ((import cs), 120):(0)
+}
 
 // A store address is never 0, so the address of a hit doubles as the
 // "found" flag.
@@ -20,5 +22,7 @@ chr_hit(word s, word i, word cw) {
     x = s + i;
   }
 } return word x;
-given crt_str_fixture ((import cs), 0, 104):((import cs))
-given crt_str_fixture ((import cs), 0, 120):(0)
+given crt_str_fixture {
+  ((import cs), 0, 104):((import cs))
+  ((import cs), 0, 120):(0)
+}

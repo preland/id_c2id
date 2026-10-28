@@ -6,9 +6,11 @@ diag_report() {
   diag_lines(n);
   diag_tally(n);
 } return void;
-given boot_a given boot_b given diag_tok(0, "x") ():() then eprints:("<input>: error: x\nc2id: 1 refusal(s); nothing was written\n")
-given boot_a given boot_b given diag_tok(0, "x") given diag_tok(0, "y") ():() then eprints:("<input>: error: x\n<input>: error: y\nc2id: 2 refusal(s); nothing was written\n")
-given boot_a given boot_b ():() then eprints:("")
+given boot_a {
+  given boot_b given diag_tok(0, "x") ():() then eprints:("<input>: error: x\nc2id: 1 refusal(s); nothing was written\n")
+  given boot_b given diag_tok(0, "x") given diag_tok(0, "y") ():() then eprints:("<input>: error: x\n<input>: error: y\nc2id: 2 refusal(s); nothing was written\n")
+  given boot_b ():() then eprints:("")
+}
 
 diag_lines(int n) {
   int i = 0;
@@ -17,9 +19,11 @@ diag_lines(int n) {
     i = i + 1;
   }
 } return void;
-given boot_a given boot_b given diag_tok(0, "x") given diag_tok(0, "y") (2):() then eprints:("<input>: error: x\n<input>: error: y\n")
-given boot_a given boot_b given diag_tok(0, "x") (1):() then eprints:("<input>: error: x\n")
-given boot_a given boot_b given diag_tok(0, "x") (0):() then eprints:("")
+given boot_a {
+  given boot_b given diag_tok(0, "x") given diag_tok(0, "y") (2):() then eprints:("<input>: error: x\n<input>: error: y\n")
+  given boot_b given diag_tok(0, "x") (1):() then eprints:("<input>: error: x\n")
+  given boot_b given diag_tok(0, "x") (0):() then eprints:("")
+}
 
 diag_tally(int n) {
   if(n > 0) {

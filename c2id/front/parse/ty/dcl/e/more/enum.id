@@ -12,16 +12,20 @@ parse_enum(int[] pos) {
 } chain (int[] pos) {
   int r = enum_body(pos, tag);
 } return int r;
-given boot_a given boot_a given ty_setup given lexfix stdin "enum { x }" ([0]):(0) then calls uint_type:()
-given boot_a given boot_a given ty_setup given lexfix stdin "enum foo" ([0]):(0) then calls int_type:()
+given boot_a {
+  given boot_a given ty_setup given lexfix stdin "enum { x }" ([0]):(0) then calls uint_type:()
+  given boot_a given ty_setup given lexfix stdin "enum foo" ([0]):(0) then calls int_type:()
+}
 
 enum_body(int[] pos, string tag) {
   int n0 = len((import ecvals));
   enum_items(pos);
   int r = enum_ty(n0, tag);
 } return int r;
-given boot_a given boot_a given ty_setup given lexfix stdin "{ x = -1 }" ([0], "e"):(2) then calls int_type:()
-given boot_a given boot_a given ty_setup given lexfix stdin "x" ([0], ""):(0) then calls int_type:()
+given boot_a {
+  given boot_a given ty_setup given lexfix stdin "{ x = -1 }" ([0], "e"):(2) then calls int_type:()
+  given boot_a given ty_setup given lexfix stdin "x" ([0], ""):(0) then calls int_type:()
+}
 
 
 enum_items(int[] pos) {
@@ -29,6 +33,8 @@ enum_items(int[] pos) {
     scan_enums(pos);
   }
 } return void;
-given boot_a given ty_setup given lexfix stdin "{ x }" ([0]):([3])
-given boot_a given ty_setup given lexfix stdin "{ x , y }" ([0]):([5])
-given boot_a given ty_setup given lexfix stdin "x" ([0]):([0])
+given boot_a {
+  given ty_setup given lexfix stdin "{ x }" ([0]):([3])
+  given ty_setup given lexfix stdin "{ x , y }" ([0]):([5])
+  given ty_setup given lexfix stdin "x" ([0]):([0])
+}

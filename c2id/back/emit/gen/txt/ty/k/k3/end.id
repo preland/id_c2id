@@ -10,8 +10,10 @@ ety10(int id) {
     ty = ety11(id);
   }
 } return int ty;
-given txt_fixture (0):(0) then calls ety11:(0)
-given txt_fixture (5):(0) then calls ety11:(5)
+given txt_fixture {
+  (0):(0) then calls ety11:(0)
+  (5):(0) then calls ety11:(5)
+}
 
 // `c ? a : b` -- the value comes from one of the two arms, and they have to
 // be compatible, so the `then` arm answers for both. The *text* of a
@@ -25,8 +27,10 @@ ety11(int id) {
     ty = ety12(id);
   }
 } return int ty;
-given txt_fixture (0):(0) then calls ety12:(0)
-given txt_fixture (5):(0) then calls ety12:(5)
+given txt_fixture {
+  (0):(0) then calls ety12:(0)
+  (5):(0) then calls ety12:(5)
+}
 
 ety12(int id) {
   int ty = 0;
@@ -37,6 +41,8 @@ ety12(int id) {
     ty = ety13(id);
   }
 } return int ty;
-given txt_fixture given string_list_set((import nk), 0, "post") given integer_list_set((import na), 0, 1) given string_list_set((import nk), 1, "str") (0):(5)
-given txt_fixture (1):(0)
-given txt_fixture (0):(0)
+given txt_fixture {
+  given string_list_set((import nk), 0, "post") given integer_list_set((import na), 0, 1) given string_list_set((import nk), 1, "str") (0):(5)
+  (1):(0)
+  (0):(0)
+}

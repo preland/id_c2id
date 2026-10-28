@@ -5,8 +5,10 @@ wh_end2(int nxt, int alt, int[] l) {
   walk_list(l);
   loop_close(nxt, alt);
 } return void;
-given loop_pushed_fixture (0, 1, []):() then (import bkind)[0]:("jmp") then (import bsa)[0]:(0) then cur_blk:(1)
-given loop_pushed_fixture (3, 4, []):() then (import bsa)[0]:(3) then cur_blk:(4)
+given loop_pushed_fixture {
+  (0, 1, []):() then (import bkind)[0]:("jmp") then (import bsa)[0]:(0) then cur_blk:(1)
+  (3, 4, []):() then (import bsa)[0]:(3) then cur_blk:(4)
+}
 
 // wh_end2/wh_end/dw_end/dw_end_cont all reach loop_close, which pops the
 // break/continue stacks; dowhile_ast_fixture (and, through it,
@@ -23,5 +25,7 @@ do_dowhile2(int id, int blk, int c) {
   term_jmp(c, blk);
   dw_run(id, blk);
 } return void;
-given dowhile_ast_fixture ((import did), 3, 0):() then (import bkind)[0]:("jmp") then (import bsa)[0]:(3) then calls dw_run:[1]
-given dowhile_ast_fixture ((import did), 4, 0):() then (import bsa)[0]:(4)
+given dowhile_ast_fixture {
+  ((import did), 3, 0):() then (import bkind)[0]:("jmp") then (import bsa)[0]:(3) then calls dw_run:[1]
+  ((import did), 4, 0):() then (import bsa)[0]:(4)
+}

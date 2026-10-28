@@ -19,8 +19,10 @@ scan_len(word fmt, word[] st, word[] fs) {
     c = peek8(fmt + st[0]);
   }
 } return word c;
-given crt_fmt_fixture ((import fmtbuf), [3], [0, 0, 0, 0, 0]):(100) then calls take_len:[1]
-given crt_fmt_fixture ((import fmtbuf), [4], [0, 0, 0, 0, 0]):(100) then calls take_len:[0]
+given crt_fmt_fixture {
+  ((import fmtbuf), [3], [0, 0, 0, 0, 0]):(100) then calls take_len:[1]
+  ((import fmtbuf), [4], [0, 0, 0, 0, 0]):(100) then calls take_len:[0]
+}
 
 // 'l', 'h', 'z', and 'L' (a long double). glibc also accepts 'j', 't' and the
 // BSD 'q'; those are not implemented, so they are echoed rather than silently

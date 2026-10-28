@@ -9,8 +9,10 @@ cond_ty(int id) {
   int te = ex_ty(el[0]);
   int ty = fl_cond(tb, te);
 } return int ty;
-given txt_fixture given fl_fixture given fl_cond_fixture ((import flq)):(6)
-given txt_fixture given fl_fixture given fl_cond_fixture ((import fln)):(0)
+given txt_fixture {
+  given fl_fixture given fl_cond_fixture ((import flq)):(6)
+  given fl_fixture given fl_cond_fixture ((import fln)):(0)
+}
 
 fl_cond(int tb, int te) {
   int r = tb;
@@ -18,7 +20,9 @@ fl_cond(int tb, int te) {
     r = usual_ty(tb, te);
   }
 } return int r;
-given txt_fixture given fl_types (0, 6):(6)
-given txt_fixture (1, 0):(1)
-given txt_fixture (0, 2):(2)
-given txt_fixture (2, 0):(2)
+given txt_fixture {
+  given fl_types (0, 6):(6)
+  (1, 0):(1)
+  (0, 2):(2)
+  (2, 0):(2)
+}

@@ -11,8 +11,10 @@ mem_plain(int id) {
     s = text_plus(base_txt(id), off);
   }
 } return string s;
-given txt_fixture given ty_setup (0):("UNKNOWN_MEMBER_int")
-given txt_fixture given ty_setup (5):("UNKNOWN_MEMBER_")
+given txt_fixture {
+  given ty_setup (0):("UNKNOWN_MEMBER_int")
+  given ty_setup (5):("UNKNOWN_MEMBER_")
+}
 
 // `p->f` starts from the pointer's *value*; `s.f` starts from the record's
 // *address*. That is the only difference between the two operators.
@@ -24,8 +26,10 @@ base_txt(int id) {
     s = a_addr(id);
   }
 } return string s;
-given txt_fixture (0):("NOT_AN_LVALUE_prim") then calls a_addr:(0)
-given txt_fixture (1):("NOT_AN_LVALUE_prim") then calls a_addr:(1)
+given txt_fixture {
+  (0):("NOT_AN_LVALUE_prim") then calls a_addr:(0)
+  (1):("NOT_AN_LVALUE_prim") then calls a_addr:(1)
+}
 
 // Scaling by an element size, for `*` in pointer addition and `/` in pointer
 // subtraction. A size of 1 -- char, and every void * the kernel casts through

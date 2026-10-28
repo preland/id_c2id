@@ -9,8 +9,10 @@ ind_note(int in_id) {
     integer_list_set((import indn), in_n, 1);
   }
 } return void;
-given boot_a given boot_b given exprfix given bind_param("p", 0) stdin "p(1);" ((import extop)):() then (import indn):([0, 1, 0, 0, 0, 0, 0])
-given boot_a given boot_b given exprfix stdin "f(1);" ((import extop)):() then (import indn):([0, 0, 0, 0, 0, 0, 0])
+given boot_a {
+  given boot_b given exprfix given bind_param("p", 0) stdin "p(1);" ((import extop)):() then (import indn):([0, 1, 0, 0, 0, 0, 0])
+  given boot_b given exprfix stdin "f(1);" ((import extop)):() then (import indn):([0, 0, 0, 0, 0, 0, 0])
+}
 
 // The dispatch for an argument count some call through a pointer has and no function
 // the program defines matches: the pointer can only be to code the program does not
@@ -24,5 +26,7 @@ ind_stub(int is_n) {
   emit_out("  c_abort();");
   emit_cut("} return word r;");
 } return void;
-given boot_a given boot_b given init_gfn (2):() then prints:("==== FILE b/ax/bx/cx/dx/ex/fx/gx/hx/fa.id\ncrt_call2(word f, word a0, word a1) {\n  word r = 0;\n  c_abort();\n} return word r;\n")
-given boot_a given boot_b given init_gfn (0):() then prints:("==== FILE b/ax/bx/cx/dx/ex/fx/gx/hx/fa.id\ncrt_call0(word f) {\n  word r = 0;\n  c_abort();\n} return word r;\n")
+given boot_a {
+  given boot_b given init_gfn (2):() then prints:("==== FILE b/ax/bx/cx/dx/ex/fx/gx/hx/fa.id\ncrt_call2(word f, word a0, word a1) {\n  word r = 0;\n  c_abort();\n} return word r;\n")
+  given boot_b given init_gfn (0):() then prints:("==== FILE b/ax/bx/cx/dx/ex/fx/gx/hx/fa.id\ncrt_call0(word f) {\n  word r = 0;\n  c_abort();\n} return word r;\n")
+}

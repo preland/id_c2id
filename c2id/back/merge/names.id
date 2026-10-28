@@ -12,9 +12,11 @@ mg_call_end(string[] mgpcs, int mgi) {
     mgend = mg_close(mgpcs, mgi + 2);
   }
 } return int mgend;
-given mg_fixture (["tblk1_1", "t(", "tfp", "t)"], 0):(3)
-given mg_fixture (["tblk9_9", "t(", "tfp", "t)"], 0):(-1)
-given mg_fixture (["tblk1_1", "t;"], 0):(-1)
+given mg_fixture {
+  (["tblk1_1", "t(", "tfp", "t)"], 0):(3)
+  (["tblk9_9", "t(", "tfp", "t)"], 0):(-1)
+  (["tblk1_1", "t;"], 0):(-1)
+}
 
 mg_excluded(string mgnm) {
   int mgres = 0;

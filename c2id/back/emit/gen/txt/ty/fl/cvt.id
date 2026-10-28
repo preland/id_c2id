@@ -9,10 +9,12 @@ fl_cvt(int to, int from, string s) {
   int kf = ty_fkind(from);
   string out = fl_cvt1(to, from, s, kt, kf);
 } return string out;
-given txt_fixture given pend_setup given fl_types (6, 0, "t5"):("t0") then (import pend)[0]:("word t0 = cfl_of_int(t5);")
-given txt_fixture given pend_setup given fl_types (0, 6, "t5"):("t1") then (import pend)[0]:("word t0 = cfl_to_int(t5);")
-given txt_fixture given pend_setup given fl_types (7, 6, "t5"):("t0") then (import pend)[0]:("word t0 = cfl_rnd32(t5);")
-given txt_fixture given pend_setup given fl_types (6, 7, "t5"):("t5")
+given txt_fixture {
+  given pend_setup given fl_types (6, 0, "t5"):("t0") then (import pend)[0]:("word t0 = cfl_of_int(t5);")
+  given pend_setup given fl_types (0, 6, "t5"):("t1") then (import pend)[0]:("word t0 = cfl_to_int(t5);")
+  given pend_setup given fl_types (7, 6, "t5"):("t0") then (import pend)[0]:("word t0 = cfl_rnd32(t5);")
+  given pend_setup given fl_types (6, 7, "t5"):("t5")
+}
 
 fl_cvt2(int to, int from, string s, int kt, int kf) {
   string out = "";
@@ -22,8 +24,10 @@ fl_cvt2(int to, int from, string s, int kt, int kf) {
     out = fl_cvt3(to, from, s, kt, kf);
   }
 } return string out;
-given txt_fixture given pend_setup given fl_types (2, 6, "t5", 0, 2):("t0") then (import pend)[0]:("word t0 = cfl_to_int(t5);")
-given txt_fixture given pend_setup given fl_types (6, 0, "t5", 2, 0):("t0") then (import pend)[0]:("word t0 = cfl_of_int(t5);")
+given txt_fixture {
+  given pend_setup given fl_types (2, 6, "t5", 0, 2):("t0") then (import pend)[0]:("word t0 = cfl_to_int(t5);")
+  given pend_setup given fl_types (6, 0, "t5", 2, 0):("t0") then (import pend)[0]:("word t0 = cfl_of_int(t5);")
+}
 
 fl_cvt3(int to, int from, string s, int kt, int kf) {
   string out = s;
@@ -33,5 +37,7 @@ fl_cvt3(int to, int from, string s, int kt, int kf) {
     out = fl_narrow(kt, kf, s);
   }
 } return string out;
-given txt_fixture given pend_setup given fl_types (6, 3, "t5", 2, 0):("t0") then (import pend)[0]:("word t0 = cfl_of_uint(t5);")
-given txt_fixture given pend_setup given fl_types (7, 0, "t5", 1, 0):("t1") then (import pend)[1]:("word t1 = cfl_rnd32(t0);")
+given txt_fixture {
+  given pend_setup given fl_types (6, 3, "t5", 2, 0):("t0") then (import pend)[0]:("word t0 = cfl_of_uint(t5);")
+  given pend_setup given fl_types (7, 0, "t5", 1, 0):("t1") then (import pend)[1]:("word t1 = cfl_rnd32(t0);")
+}

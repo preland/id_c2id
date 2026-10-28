@@ -14,21 +14,27 @@ frame_add(string name, int t) {
   int al = type_align(t);
   int off = frame_add2(name, t, sz, al);
 } return int off;
-given init_frame given init_frame2 given tynode_fix ("x", 0):(8) then (import lvoff)[0]:(8)
-given init_frame given init_frame2 given tynode_fix ("y", 3):(8) then len((import lvoff)):(1)
+given init_frame {
+  given init_frame2 given tynode_fix ("x", 0):(8) then (import lvoff)[0]:(8)
+  given init_frame2 given tynode_fix ("y", 3):(8) then len((import lvoff)):(1)
+}
 
 frame_add2(string name, int t, int sz, int al) {
   int off = align_up(sz, al);
   int tsz = type_size(t);
   add_slot(name, off, tsz);
 } return int off;
-given init_frame given init_frame2 given tynode_fix ("x", 0, 8, 4):(8) then (import frsz)[0]:(12)
-given init_frame given init_frame2 given tynode_fix ("y", 3, 8, 4):(8) then (import frsz)[0]:(20)
+given init_frame {
+  given init_frame2 given tynode_fix ("x", 0, 8, 4):(8) then (import frsz)[0]:(12)
+  given init_frame2 given tynode_fix ("y", 3, 8, 4):(8) then (import frsz)[0]:(20)
+}
 
 add_slot(string name, int off, int sz) {
   push((import lvnames), name);
   push((import lvoff), off);
   bump_size(off, sz);
 } return void;
-given init_frame given init_frame2 ("x", 8, 4):() then (import frsz)[0]:(12) then len((import lvoff)):(1)
-given init_frame given init_frame2 ("y", 8, 12):() then (import frsz)[0]:(20) then len((import lvoff)):(1)
+given init_frame {
+  given init_frame2 ("x", 8, 4):() then (import frsz)[0]:(12) then len((import lvoff)):(1)
+  given init_frame2 ("y", 8, 12):() then (import frsz)[0]:(20) then len((import lvoff)):(1)
+}

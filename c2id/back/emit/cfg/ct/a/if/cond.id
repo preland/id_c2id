@@ -17,16 +17,20 @@ do_if(int id) {
   int alt = new_block();
   ifs_cond(id, nxt, alt);
 } return void;
-given walk_ast_fixture ((import wifid)):() then (import bkind)[0]:("cond") then (import bsa)[0]:(1) then (import bsb)[0]:(2)
-given walk_ast_fixture ((import wifid)):() then len((import bkind)):(4)
+given walk_ast_fixture {
+  ((import wifid)):() then (import bkind)[0]:("cond") then (import bsa)[0]:(1) then (import bsb)[0]:(2)
+  ((import wifid)):() then len((import bkind)):(4)
+}
 
 ifs_cond(int id, int nxt, int alt) {
   int blk = (import curb)[0];
   int a = (import na)[id];
   ifs_cond2(id, nxt, alt, blk, a);
 } return void;
-given walk_ast_fixture ((import wifid), 0, 0):() then (import bkind)[0]:("jmp") then (import bsa)[0]:(1) then cur_blk:(1)
-given walk_ast_fixture ((import wifid), 0, 0):() then len((import bkind)):(2)
+given walk_ast_fixture {
+  ((import wifid), 0, 0):() then (import bkind)[0]:("jmp") then (import bsa)[0]:(1) then cur_blk:(1)
+  ((import wifid), 0, 0):() then len((import bkind)):(2)
+}
 
 // cur_blk() is read *after* the branch is walked: the branch may have ended
 // somewhere else entirely (a nested if, a loop, a return), and it is that
@@ -36,5 +40,7 @@ ifs_then(int id, int alt) {
   walk_list(l);
   ifs_then2(id, alt);
 } return void;
-given walk_ast_fixture ((import wifid), 0):() then (import bkind)[0]:("jmp") then (import bsa)[0]:(1) then cur_blk:(1)
-given walk_ast_fixture ((import wifid), 0):() then len((import bkind)):(2)
+given walk_ast_fixture {
+  ((import wifid), 0):() then (import bkind)[0]:("jmp") then (import bsa)[0]:(1) then cur_blk:(1)
+  ((import wifid), 0):() then len((import bkind)):(2)
+}

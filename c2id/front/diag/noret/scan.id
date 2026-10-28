@@ -23,8 +23,10 @@ noret_add(string name) {
     push((import mxnames), name);
   }
 } return void;
-given noret_init ("die"):() then (import nrnames)[5]:("die") then (import mxnames)[5]:("die")
-given noret_init ("exit"):() then len((import nrnames)):(5)
+given noret_init {
+  ("die"):() then (import nrnames)[5]:("die") then (import mxnames)[5]:("die")
+  ("exit"):() then len((import nrnames)):(5)
+}
 
 noret_scan() {
   noret_init();
@@ -34,5 +36,7 @@ noret_scan() {
     i = i + 1;
   }
 } return void;
-given boot_a given lexfix stdin "_Noreturn void die(void);" ():() then (import nrnames)[5]:("die")
-given boot_a given lexfix stdin "void f(void);" ():() then len((import nrnames)):(5)
+given boot_a {
+  given lexfix stdin "_Noreturn void die(void);" ():() then (import nrnames)[5]:("die")
+  given lexfix stdin "void f(void);" ():() then len((import nrnames)):(5)
+}

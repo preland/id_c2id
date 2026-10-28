@@ -4,8 +4,10 @@ mx_hit(int id) {
     hit = mx_node(id);
   }
 } return int hit;
-given noret_init given boot_a given boot_b given lexfix given tu_load given mx_fixture stdin "void f(void) { exit(1); }" ((import mxb)):(1)
-given noret_init given boot_a given boot_b given lexfix given tu_load given mx_fixture stdin "int puts(char *s); void f(void) { puts(\"a\"); }" ((import mxb)):(0)
+given noret_init {
+  given boot_a given boot_b given lexfix given tu_load given mx_fixture stdin "void f(void) { exit(1); }" ((import mxb)):(1)
+  given boot_a given boot_b given lexfix given tu_load given mx_fixture stdin "int puts(char *s); void f(void) { puts(\"a\"); }" ((import mxb)):(0)
+}
 
 mx_node(int id) {
   int hit = mx_call(id);
@@ -13,10 +15,12 @@ mx_node(int id) {
     hit = mx_kids(id);
   }
 } return int hit;
-given noret_init given boot_a given boot_b given lexfix given tu_load given mx_fixture stdin "void f(void) { p(); }" ((import mxb)):(1)
-given noret_init given boot_a given boot_b given lexfix given tu_load given mx_fixture stdin "void g(void); void f(void) { g(); }" ((import mxb)):(0)
-given noret_init given boot_a given boot_b given lexfix given tu_load given mx_fixture stdin "void f(void) { if (1) { exit(1); } }" ((import mxb)):(1)
-given noret_init given boot_a given boot_b given lexfix given tu_load given mx_fixture stdin "int puts(char *s); void f(void) { if (1) { puts(\"a\"); } }" ((import mxb)):(0)
+given noret_init {
+  given boot_a given boot_b given lexfix given tu_load given mx_fixture stdin "void f(void) { p(); }" ((import mxb)):(1)
+  given boot_a given boot_b given lexfix given tu_load given mx_fixture stdin "void g(void); void f(void) { g(); }" ((import mxb)):(0)
+  given boot_a given boot_b given lexfix given tu_load given mx_fixture stdin "void f(void) { if (1) { exit(1); } }" ((import mxb)):(1)
+  given boot_a given boot_b given lexfix given tu_load given mx_fixture stdin "int puts(char *s); void f(void) { if (1) { puts(\"a\"); } }" ((import mxb)):(0)
+}
 
 // Whether a call node may exit: it names a function on mxnames, or goes through
 // a pointer, or names nothing the program declares. The closure over the program
@@ -27,6 +31,8 @@ mx_call(int id) {
     hit = call_ind(id);
   }
 } return int hit;
-given noret_init given boot_a given boot_b given lexfix given tu_load given mx_fixture stdin "void f(void) { exit(1); }" ((import mxc)):(1)
-given noret_init given boot_a given boot_b given lexfix given tu_load given mx_fixture stdin "void g(void); void f(void) { g(); }" ((import mxc)):(0)
-given noret_init given boot_a given boot_b given lexfix given tu_load given mx_fixture stdin "void f(void) { p(); }" ((import mxc)):(1)
+given noret_init {
+  given boot_a given boot_b given lexfix given tu_load given mx_fixture stdin "void f(void) { exit(1); }" ((import mxc)):(1)
+  given boot_a given boot_b given lexfix given tu_load given mx_fixture stdin "void g(void); void f(void) { g(); }" ((import mxc)):(0)
+  given boot_a given boot_b given lexfix given tu_load given mx_fixture stdin "void f(void) { p(); }" ((import mxc)):(1)
+}

@@ -5,8 +5,10 @@ emit_stmts(int b) {
   int i = 0;
   emit_each(xs, i);
 } return void;
-given cfg_body_fixture (0):() then calls emit_each:([], 0)
-given cfg_body_fixture (1):() then calls emit_each:([], 0)
+given cfg_body_fixture {
+  (0):() then calls emit_each:([], 0)
+  (1):() then calls emit_each:([], 0)
+}
 
 emit_each(int[] xs, int i) {
   while(i < len(xs)) {
@@ -27,5 +29,7 @@ emit_stmt1(int[] xs, int i) {
   flush_pend();
   emit_out("  " + txt);
 } return void;
-given txt_fixture given pend_setup ([0], 0):() then prints:("  // NEEDS_CFG prim\n")
-given txt_fixture given pend_setup ([5], 0):() then prints:("  // NEEDS_CFG ptr\n")
+given txt_fixture {
+  given pend_setup ([0], 0):() then prints:("  // NEEDS_CFG prim\n")
+  given pend_setup ([5], 0):() then prints:("  // NEEDS_CFG ptr\n")
+}

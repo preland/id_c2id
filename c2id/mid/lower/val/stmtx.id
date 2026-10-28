@@ -11,8 +11,10 @@ lower_sx(int e) {
     r = lower_v4(e);
   }
 } return int r;
-given low_fix given sx_fix (22):(26) then calls lower_stmtx:(22)
-given low_fix given sx_fix (6):(6) then calls lower_v4:(6)
+given low_fix {
+  given sx_fix (22):(26) then calls lower_stmtx:(22)
+  given sx_fix (6):(6) then calls lower_v4:(6)
+}
 
 lower_stmtx(int e) {
   int[] sl = (import nl)[e];
@@ -21,8 +23,10 @@ lower_stmtx(int e) {
 } chain (int e) {
   int r = stmtx_value(e);
 } return int r;
-given low_fix given sx_fix (22):(26) then (import bstmt)[0]:([28])
-given low_fix given sx_fix (23):(26) then (import bstmt)[0]:([21, 28])
+given low_fix {
+  given sx_fix (22):(26) then (import bstmt)[0]:([28])
+  given sx_fix (23):(26) then (import bstmt)[0]:([21, 28])
+}
 
 stmtx_value(int e) {
   int[] sl = (import nl)[e];
@@ -31,5 +35,7 @@ stmtx_value(int e) {
     r = stmtx_tail(sl[len(sl) - 1]);
   }
 } return int r;
-given low_fix given sx_fix (22):(26) then (import bstmt)[0]:([28])
-given low_fix given sx_fix (23):(26) then (import bstmt)[0]:([28])
+given low_fix {
+  given sx_fix (22):(26) then (import bstmt)[0]:([28])
+  given sx_fix (23):(26) then (import bstmt)[0]:([28])
+}

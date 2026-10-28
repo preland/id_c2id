@@ -8,5 +8,7 @@ tu_load() {
     parse_one(pos);
   }
 } return void;
-given boot_a given boot_b given lexfix stdin "int x; int y;" ():() then len((import dnames)):(2)
-given boot_a given boot_b given lexfix stdin "int f(void) { return 1; }" ():() then (import fnames):(["f"])
+given boot_a {
+  given boot_b given lexfix stdin "int x; int y;" ():() then len((import dnames)):(2)
+  given boot_b given lexfix stdin "int f(void) { return 1; }" ():() then (import fnames):(["f"])
+}

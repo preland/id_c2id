@@ -10,8 +10,10 @@ mg_number(string mgbody, string mgmask, int[] mgctr) {
     mgr = (import mgzp)[1] + mgpos;
   }
 } return string mgr;
-given mg_setup given mg_setup_c ("7", "01", [1]):("lv1")
-given mg_setup given mg_setup_c ("7", "01", [0]):("7")
+given mg_setup {
+  given mg_setup_c ("7", "01", [1]):("lv1")
+  given mg_setup_c ("7", "01", [0]):("7")
+}
 
 mg_copy(string[] mglines, string[] mgout, int mgs, int mge) {
   while(mgs <= mge) {
@@ -31,5 +33,7 @@ mg_emit_fn(string[] mglines, string[] mgout, int mgf) {
     mgout = mg_copy(mglines, mgout, (import mgzfs)[mgf] + 1, (import mgzfe)[mgf]);
   }
 } return string[] mgout;
-given mg_fixture (["==== FILE a.id", "blk1_0(word fp) {", "  word k0 = 0;", "  poke64(fp + 40, 7);", "} return word 3;", "blk1_1(word fp) {", "  word k1 = 1;", "  poke64(fp + 40, 9);", "} return word 5;", "dsp(word fp, word pc) {", "  if(pc < 1) { nxt = blk1_0(fp); } else { nxt = blk1_1(fp); }", "} return word nxt;"], [], 0):(["blk1_0(word fp, word lv1, word lv2) {", "  word k0 = 0;", "  poke64(fp + 40, lv1);", "} return word lv2;"])
-given mg_fixture (["==== FILE a.id", "blk1_0(word fp) {", "  word k0 = 0;", "  poke64(fp + 40, 7);", "} return word 3;", "blk1_1(word fp) {", "  word k1 = 1;", "  poke64(fp + 40, 9);", "} return word 5;", "dsp(word fp, word pc) {", "  if(pc < 1) { nxt = blk1_0(fp); } else { nxt = blk1_1(fp); }", "} return word nxt;"], [], 1):(["blk1_1(word fp) {", "  word k1 = 1;", "  poke64(fp + 40, 9);", "} return word 5;"])
+given mg_fixture {
+  (["==== FILE a.id", "blk1_0(word fp) {", "  word k0 = 0;", "  poke64(fp + 40, 7);", "} return word 3;", "blk1_1(word fp) {", "  word k1 = 1;", "  poke64(fp + 40, 9);", "} return word 5;", "dsp(word fp, word pc) {", "  if(pc < 1) { nxt = blk1_0(fp); } else { nxt = blk1_1(fp); }", "} return word nxt;"], [], 0):(["blk1_0(word fp, word lv1, word lv2) {", "  word k0 = 0;", "  poke64(fp + 40, lv1);", "} return word lv2;"])
+  (["==== FILE a.id", "blk1_0(word fp) {", "  word k0 = 0;", "  poke64(fp + 40, 7);", "} return word 3;", "blk1_1(word fp) {", "  word k1 = 1;", "  poke64(fp + 40, 9);", "} return word 5;", "dsp(word fp, word pc) {", "  if(pc < 1) { nxt = blk1_0(fp); } else { nxt = blk1_1(fp); }", "} return word nxt;"], [], 1):(["blk1_1(word fp) {", "  word k1 = 1;", "  poke64(fp + 40, 9);", "} return word 5;"])
+}

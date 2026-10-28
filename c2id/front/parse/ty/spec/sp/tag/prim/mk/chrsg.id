@@ -7,8 +7,10 @@ char_env() {
     integer_list_set((import chrsg), 0, 0);
   }
 } return void;
-given boot_a given environment_put("C2ID_UNSIGNED_CHAR", "1") ():() then (import chrsg):([0])
-given boot_a given environment_put("C2ID_UNSIGNED_CHAR", "0") ():() then (import chrsg):([1])
+given boot_a {
+  given environment_put("C2ID_UNSIGNED_CHAR", "1") ():() then (import chrsg):([0])
+  given environment_put("C2ID_UNSIGNED_CHAR", "0") ():() then (import chrsg):([1])
+}
 
 prim_sign(int pg_i) {
   int pg_s = (import prim_signs)[pg_i];
@@ -16,6 +18,8 @@ prim_sign(int pg_i) {
     pg_s = (import chrsg)[0];
   }
 } return int pg_s;
-given boot_a (7):(1)
-given boot_a (2):(1)
-given boot_a given integer_list_set((import chrsg), 0, 0) (2):(0)
+given boot_a {
+  (7):(1)
+  (2):(1)
+  given integer_list_set((import chrsg), 0, 0) (2):(0)
+}

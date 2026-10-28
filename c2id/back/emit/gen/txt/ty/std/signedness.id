@@ -5,9 +5,11 @@
 ty_std(int ty_k) {
   int ty = (import stdty)[ty_k];
 } return int ty;
-given txt_fixture (3):(3) then ty_std(4):(5)
-given txt_fixture (4):(5) then ty_std(2):(2)
-given txt_fixture (2):(2) then ty_std(3):(3)
+given txt_fixture {
+  (3):(3) then ty_std(4):(5)
+  (4):(5) then ty_std(2):(2)
+  (2):(2) then ty_std(3):(3)
+}
 
 // 1 when C's signed operators are the right ones for `ty`. A pointer, an
 // array and a record are all "not signed": nothing divides or shifts them,
@@ -19,5 +21,7 @@ ty_signed(int ty) {
     ok = (import nb)[ty];
   }
 } return int ok;
-given txt_fixture (0):(1)
-given txt_fixture (1):(0)
+given txt_fixture {
+  (0):(1)
+  (1):(0)
+}

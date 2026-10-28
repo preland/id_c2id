@@ -5,5 +5,7 @@ loop_close2(int alt) {
   pop_loop();
   set_cur(alt);
 } return void;
-given loop_ready_fixture (4):() then cur_blk:(4) then len((import btgt)):(0)
-given loop_ready_fixture (9):() then cur_blk:(9) then len((import ctgt)):(0)
+given loop_ready_fixture {
+  (4):() then cur_blk:(4) then len((import btgt)):(0)
+  (9):() then cur_blk:(9) then len((import ctgt)):(0)
+}

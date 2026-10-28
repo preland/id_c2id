@@ -6,8 +6,10 @@ ldt_make() {
   int t = newleaf("prim", 16, 1, "long double", "");
   integer_list_set((import fltys), 3, t);
 } return void;
-given txt_fixture ():() then (import fltys)[3]:(6)
-given txt_fixture ():() then (import ns)[6]:("long double")
+given txt_fixture {
+  ():() then (import fltys)[3]:(6)
+  ():() then (import ns)[6]:("long double")
+}
 
 ldt_types() {
   int made = (import fltys)[3];
@@ -15,12 +17,16 @@ ldt_types() {
     ldt_make();
   }
 } return void;
-given txt_fixture ():() then len((import nk)):(7)
-given txt_fixture given ldt_types ():() then len((import nk)):(7)
+given txt_fixture {
+  ():() then len((import nk)):(7)
+  given ldt_types ():() then len((import nk)):(7)
+}
 
 ty_ldbl() {
   ldt_types();
   int ty = (import fltys)[3];
 } return int ty;
-given txt_fixture ():(6)
-given txt_fixture ():(6) then ty_fltys_at(1):(7)
+given txt_fixture {
+  ():(6)
+  ():(6) then ty_fltys_at(1):(7)
+}

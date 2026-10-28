@@ -39,8 +39,10 @@ mg_setup_c() {
 } chain () {
   export string[] mgzx = [];
 } return void;
-given mg_setup ():() then hash_map_count((import mgzc)):(0)
-given mg_setup ():() then hash_map_count((import mgznc)):(0)
-given mg_setup ():() then (import mgzp)[0]:("blk")
-given mg_setup ():() then (import mgzp)[1]:("lv")
-given mg_setup ():() then len((import mgzx)):(0)
+given mg_setup {
+  ():() then hash_map_count((import mgzc)):(0)
+  ():() then hash_map_count((import mgznc)):(0)
+  ():() then (import mgzp)[0]:("blk")
+  ():() then (import mgzp)[1]:("lv")
+  ():() then len((import mgzx)):(0)
+}

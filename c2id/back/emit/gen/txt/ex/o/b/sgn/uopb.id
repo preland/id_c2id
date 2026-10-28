@@ -7,5 +7,7 @@ kid_cvb(int id, string name, int ty) {
     exb = conv_txt(ty, exb);
   }
 } return string exb;
-given txt_fixture given pend_setup (0, "udiv", 0):("t0")
-given txt_fixture given pend_setup (0, "ushr", 0):("NEEDS_CFG_prim")
+given txt_fixture {
+  given pend_setup (0, "udiv", 0):("t0")
+  given pend_setup (0, "ushr", 0):("NEEDS_CFG_prim")
+}
