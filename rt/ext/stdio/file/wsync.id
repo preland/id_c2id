@@ -15,7 +15,7 @@ rt_wsave(word rwf, word rwfl) {
 } chain (word rwf, word rwfl) {
   word rwd = peek64(rwf);
   int rwz = peek32(rwf + 8);
-  word rwv = fs_save(rwt, rwd, rwz);
+  word rwv = fs_save_bytes(rwt, bytes_of_memory(rwd, rwz));
 } chain (word rwf, word rwfl) {
   if(rwv >= 0) {
     poke64(rwf + 48, rwfl - 32);

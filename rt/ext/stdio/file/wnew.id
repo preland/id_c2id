@@ -3,7 +3,7 @@
 rt_wfresh(word rpath) {
   word rwn = c_strlen(rpath);
   string rwt = str_of_mem(rpath, rwn);
-  word rwv = fs_save(rwt, rpath, 0);
+  word rwv = fs_save_bytes(rwt, bytes_new(0));
 } chain (word rpath) {
   word rwf = 0;
   if(rwv >= 0) {
