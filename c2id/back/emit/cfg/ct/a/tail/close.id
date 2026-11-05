@@ -6,7 +6,7 @@ ifs_else(int id, int alt, int blk) {
   ifs_else2(blk, alt, m);
 } return void;
 given walk_ast_fixture {
-  ((import wifid), 0, 0):() then (import bkind)[0]:("jmp") then (import bsa)[0]:(1) then cur_blk:(1)
+  ((import wifid), 0, 0):() then (import bkind)[0]:("jmp") then (import bsa)[0]:(1) then (import curb)[0]:(1)
   ((import wifid), 0, 0):() then len((import bkind)):(2)
 }
 
@@ -16,7 +16,7 @@ ifs_join(int blk, int nxt) {
   join_at(nxt, alt);
 } return void;
 given walk_ast_fixture {
-  (0, 0):() then (import bkind)[0]:("jmp") then (import bsa)[0]:(1) then cur_blk:(1)
+  (0, 0):() then (import bkind)[0]:("jmp") then (import bsa)[0]:(1) then (import curb)[0]:(1)
   (0, 0):() then len((import bkind)):(2)
 }
 
@@ -25,6 +25,6 @@ join_at(int nxt, int alt) {
   set_cur(alt);
 } return void;
 given walk_ast_fixture {
-  (0, 0):() then (import bkind)[0]:("jmp") then (import bsa)[0]:(0) then cur_blk:(0)
-  (0, 5):() then (import bsa)[0]:(5) then cur_blk:(5)
+  (0, 0):() then (import bkind)[0]:("jmp") then (import bsa)[0]:(0) then (import curb)[0]:(0)
+  (0, 5):() then (import bsa)[0]:(5) then (import curb)[0]:(5)
 }

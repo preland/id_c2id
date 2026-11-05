@@ -18,7 +18,7 @@ do_jump(int[] tgts) {
   int b = top_of(tgts);
   jmp_open(c, b);
 } return void;
-given walk_ast_fixture ((import btgt)):() then (import bkind)[0]:("jmp") then (import bsa)[0]:(-1) then cur_blk:(1)
+given walk_ast_fixture ((import btgt)):() then (import bkind)[0]:("jmp") then (import bsa)[0]:(-1) then cur_state:("blk 1")
 given loop_pushed_fixture ((import btgt)):() then (import bkind)[0]:("jmp") then (import bsa)[0]:(99)
 given walk_ast_fixture ((import ctgt)):() then (import bkind)[0]:("jmp") then (import bsa)[0]:(-1)
 given loop_pushed_fixture ((import ctgt)):() then (import bkind)[0]:("jmp") then (import bsa)[0]:(98)

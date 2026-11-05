@@ -29,7 +29,7 @@ param_real(int[] pos, int[] ps) {
   int r = parse_declarator(pos, inner);
   string pn = (import dname)[0];
 } chain (int[] pos, int[] ps) {
-  lname_add(pn);
+  push((import lnames), pn);
   param_push(ps, r);
 } return void;
 given boot_a {

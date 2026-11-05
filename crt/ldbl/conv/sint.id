@@ -9,9 +9,9 @@ cld_of_int(word lxd, word lxw) {
   ld_put(lxd, lqr);
 } return word lxd;
 given ld_cells {
-  ((import ldz), -5):((import ldz)) then ld_zm:(-6917529027641081856) then ld_zs:(49153)
-  ((import ldz), 0):((import ldz)) then ld_zm:(0) then ld_zs:(0)
-  ((import ldz), -9223372036854775808):((import ldz)) then ld_zm:(-9223372036854775808) then ld_zs:(49214)
+  ((import ldz), -5):((import ldz)) then peek64((import ldz)):(-6917529027641081856) then ld_zs:(49153)
+  ((import ldz), 0):((import ldz)) then peek64((import ldz)):(0) then ld_zs:(0)
+  ((import ldz), -9223372036854775808):((import ldz)) then peek64((import ldz)):(-9223372036854775808) then ld_zs:(49214)
 }
 
 // long double to integer, truncating toward zero. A value that does not fit, an

@@ -6,7 +6,7 @@ enum_reg(string tag, int ty) {
   }
 } return void;
 given ty_setup {
-  ("e", 7):() then check_foo_ty:(-1)
+  ("e", 7):() then ty_find("foo"):(-1)
   ("", 7):() then len((import tynames)):(0)
 }
 

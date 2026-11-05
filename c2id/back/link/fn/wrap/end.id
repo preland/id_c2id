@@ -16,7 +16,7 @@ given boot_a {
 // the slot after the named ones. stdarg.h's va_start reads it.
 bind_va(int ft) {
   if((import nb)[ft] == 1) {
-    bind_param("__va", ty_std((import std_charp)));
+    bind_param("__va", (import stdty)[(import std_charp)]);
   }
 } return void;
 given boot_a {

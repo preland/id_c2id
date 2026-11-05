@@ -7,14 +7,6 @@ given init_cl {
   ("a", "b"):() then (import clpf):(["b"])
 }
 
-cl_end() {
-  string_list_set((import clsp), 0, "");
-} return void;
-given init_cl {
-  given string_list_set((import clsp), 0, "s") ():() then (import clsp):([""])
-  ():() then (import clsp):([""])
-}
-
 cl_fresh(string cf_prefix) {
   int cf_n = (import clcnt)[0];
   integer_list_set((import clcnt), 0, cf_n + 1);

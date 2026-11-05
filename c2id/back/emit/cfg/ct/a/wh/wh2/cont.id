@@ -1,13 +1,13 @@
 // Split out of wh_end and do_dowhile: a call may not be an argument to a
-// call, and naming l_of(id) or cur_blk() leaves no room in their own block
+// call, and naming l_of(id) or (import curb)[0] leaves no room in their own block
 // for the call that needed the name.
 wh_end2(int nxt, int alt, int[] l) {
   walk_list(l);
   loop_close(nxt, alt);
 } return void;
 given loop_pushed_fixture {
-  (0, 1, []):() then (import bkind)[0]:("jmp") then (import bsa)[0]:(0) then cur_blk:(1)
-  (3, 4, []):() then (import bsa)[0]:(3) then cur_blk:(4)
+  (0, 1, []):() then (import bkind)[0]:("jmp") then (import bsa)[0]:(0) then (import curb)[0]:(1)
+  (3, 4, []):() then (import bsa)[0]:(3) then (import curb)[0]:(4)
 }
 
 // wh_end2/wh_end/dw_end/dw_end_cont all reach loop_close, which pops the

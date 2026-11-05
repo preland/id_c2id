@@ -14,11 +14,11 @@ sc_right(int e, int t, int rb, int jb) {
   int ne = mk_ne(r);
 } chain (int e, int t, int rb, int jb) {
   assign_stmt(t, ne);
-  int cc = cur_blk();
+  int cc = (import curb)[0];
   term_jmp(cc, jb);
 } return void;
 given low_fix {
-  given sc_make(9, 6, 6, 1) (9, 6, 1, 3):() then calls lower_val:(7) then (import bsa)[1]:(3) then cur_blk:(1)
+  given sc_make(9, 6, 6, 1) (9, 6, 1, 3):() then calls lower_val:(7) then (import bsa)[1]:(3) then cur_state:("blk 1")
   given sc_make(9, 6, 6, 1) given exprfix stdin "x && (y || z);" ((import extop), 6, 1, 3):() then (import bsa)[6]:(3) then len((import bkind)):(7)
 }
 
@@ -34,6 +34,6 @@ sc_const(int t, int k, int cb, int jb) {
   set_cur(jb);
 } return void;
 given low_fix {
-  given sc_make(9, 6, 6, 1) (6, 1, 2, 3):() then calls mk_num:(0) then (import bsa)[2]:(3) then cur_blk:(3)
-  given sc_make(9, 6, 6, 1) (6, 2, 1, 3):() then calls mk_num:(1) then (import bsa)[1]:(3) then cur_blk:(3)
+  given sc_make(9, 6, 6, 1) (6, 1, 2, 3):() then calls mk_num:(0) then (import bsa)[2]:(3) then cur_state:("blk 3")
+  given sc_make(9, 6, 6, 1) (6, 2, 1, 3):() then calls mk_num:(1) then (import bsa)[1]:(3) then cur_state:("blk 3")
 }

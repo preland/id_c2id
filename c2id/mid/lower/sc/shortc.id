@@ -13,7 +13,7 @@ lower_sc(int e) {
   sc_make(e, t, lv, k);
 } return int t;
 given low_fix {
-  (9):(19) then (import bkind)[0]:("cond") then (import bsa)[0]:(1) then (import bsb)[0]:(2) then cur_blk:(3)
+  (9):(19) then (import bkind)[0]:("cond") then (import bsa)[0]:(1) then (import bsb)[0]:(2) then (import curb)[0]:(3)
   (10):(19) then (import bsa)[0]:(2) then (import bsb)[0]:(1) then len((import bkind)):(4)
 }
 
@@ -22,7 +22,7 @@ sc_make(int e, int t, int lv, int k) {
   int cb = new_block();
   int jb = new_block();
 } chain (int e, int t, int lv, int k) {
-  int c = cur_blk();
+  int c = (import curb)[0];
   if(k == 1) {
     term_cond(c, lv, rb, cb);
   } else {

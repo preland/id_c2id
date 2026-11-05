@@ -17,8 +17,8 @@ walk_cut(int id) {
   }
 } return void;
 given noret_init {
-  given gl_setup given walk_ast_fixture given noret_fixture ((import nre)):() then len((import bkind)):(2) then cur_blk:(1)
-  given gl_setup given walk_ast_fixture given noret_fixture ((import retid)):() then len((import bkind)):(1) then cur_blk:(0)
+  given gl_setup given walk_ast_fixture given noret_fixture ((import nre)):() then len((import bkind)):(2) then cur_state:("blk 1")
+  given gl_setup given walk_ast_fixture given noret_fixture ((import retid)):() then len((import bkind)):(1) then cur_state:("blk 0")
   given gl_setup given walk_ast_fixture given noret_fixture ((import nre)):() then calls walk_split:[1]
   given gl_setup given walk_ast_fixture given noret_fixture ((import retid)):() then calls walk_split:[0]
 }
@@ -31,6 +31,6 @@ walk_split() {
   set_cur(n);
 } return void;
 given walk_ast_fixture {
-  ():() then (import bkind)[0]:("jmp") then (import bsa)[0]:(1) then cur_blk:(1)
+  ():() then (import bkind)[0]:("jmp") then (import bsa)[0]:(1) then cur_state:("blk 1")
   ():() then len((import bkind)):(2)
 }

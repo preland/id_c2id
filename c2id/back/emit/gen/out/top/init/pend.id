@@ -20,12 +20,3 @@ pend_setup() {
 ():() then len((import pend)):(0)
 ():() then (import chp)[0]:("word fp")
 ():() then prints:("")
-
-// Each block function's temporaries start again at t0.
-pend_reset() {
-  integer_list_set((import pendn), 0, 0);
-} return void;
-given pend_setup {
-  given pend_grow_fixture ():() then (import pendn)[0]:(0)
-  ():() then (import pendn)[0]:(0)
-}

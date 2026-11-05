@@ -5,14 +5,13 @@ new_block2() {
   push_bterm();
   int n = len((import bkind)) - 1;
 } return int n;
-given cfg_init ():(0) then cfg_nblocks:(1)
-given cfg_body_fixture ():(2) then cfg_nblocks:(3)
+given cfg_init ():(0) then bkind_state:("1 blocks")
+given cfg_body_fixture ():(2) then bkind_state:("3 blocks")
 
-// How many blocks the graph has. It stays a named reader because a case
-// checks it with `then cfg_nblocks`, which docs/TESTS.md requires of any
-// function that reads bkind without writing it.
-cfg_nblocks() {
-  int n = len((import bkind));
-} return int n;
-given cfg_init ():(0)
-given cfg_body_fixture ():(2)
+// The block count, as one line of state: a case that only reads bkind would
+// repeat its own read, so it names this and compares the whole string.
+bkind_state() {
+  string s = "" + len((import bkind)) + " blocks";
+} return string s;
+given cfg_init ():("0 blocks")
+given cfg_body_fixture ():("2 blocks")

@@ -16,7 +16,6 @@ Seven functions. Everything else in this directory is machinery.
 | function | meaning |
 | --- | --- |
 | `cfg_build(id)` → `int` | build the graph for body statement node `id`; returns the entry block, always `0` |
-| `cfg_nblocks()` → `int` | how many blocks |
 | `cfg_stmts(blk)` → `int[]` | the straight-line statement nodes of block `blk`, in order |
 | `cfg_term(blk)` → `string` | `"jmp"`, `"cond"` or `"end"` |
 | `cfg_succ(blk)` → `int` | the target of a `"jmp"`, or the **true** edge of a `"cond"` |
@@ -34,7 +33,7 @@ The three terminators map onto the generated `id` exactly as
 
 `cfg_build` resets the graph, so the emitter builds and consumes one C
 function at a time — the same contract `emit/fr/` has for frame layout. Block
-numbers are dense and start at 0, so `cfg_nblocks()` is also the size of the
+numbers are dense and start at 0, so `len(bkind)` (the block count) is also the size of the
 dispatch tree.
 
 Every statement node id handed back is a real node in the parser's store

@@ -4,7 +4,7 @@
 // what makes them short-circuit with no temporary at all. The current block is
 // left as it was found, as the single edge this replaces left it.
 branch(int blk, int a, int nxt, int alt) {
-  int c0 = cur_blk();
+  int c0 = (import curb)[0];
   set_cur(blk);
   int k = branch_kind(a);
 } chain (int blk, int a, int nxt, int alt) {
@@ -12,8 +12,8 @@ branch(int blk, int a, int nxt, int alt) {
   set_cur(c0);
 } return void;
 given low_fix {
-  (0, 6, 1, 2):() then (import bkind)[0]:("cond") then (import bsa)[0]:(1) then (import bsb)[0]:(2) then cur_blk:(0)
-  (0, 9, 5, 2):() then (import bsa)[0]:(1) then (import bsb)[0]:(2) then (import bsa)[1]:(5) then cur_blk:(0)
+  (0, 6, 1, 2):() then (import bkind)[0]:("cond") then (import bsa)[0]:(1) then (import bsb)[0]:(2) then cur_state:("blk 0")
+  (0, 9, 5, 2):() then (import bsa)[0]:(1) then (import bsb)[0]:(2) then (import bsa)[1]:(5) then cur_state:("blk 0")
 }
 
 // 1 for `&&`, 2 for `||`, 3 for `!`, 0 for anything else.

@@ -1,5 +1,5 @@
 // Split out of cfg_build and cfg_walk: a call may not be an argument to a
-// call, and naming new_block()'s result (or cur_blk()'s) leaves no room in
+// call, and naming new_block()'s result (or (import curb)[0]'s) leaves no room in
 // either caller's own block for the calls that follow it.
 cfg_build_cont(int id, int nxt) {
   set_cur(nxt);

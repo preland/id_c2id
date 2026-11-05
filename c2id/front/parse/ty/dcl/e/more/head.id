@@ -17,12 +17,3 @@ answer_enum_fix() {
 } return void;
 ():() then calls en_add:("answer", 42)
 ():() then calls ty_setup:()
-
-// enum_val("answer") specifically, a zero-argument witness of what en_add
-// actually left (en_add itself calls nothing else, so there is no
-// delegation to record).
-check_answer_enum() {
-  int r = enum_val("answer");
-} return int r;
-given ty_setup ():(0)
-given answer_enum_fix ():(42)

@@ -10,7 +10,7 @@ merge_blk(word h, word nx) {
 } chain (word h, word nx) {
   fix_prev(h + hy, h);
 } return void;
-given crt_heap_fixture4 ((import h0), (import h1)):() then h0_word:(64)
+given crt_heap_fixture4 ((import h0), (import h1)):() then peek64((import h0)):(64)
 given crt_heap_fixture7 ((import trio0), (import trio1)):() then trio2_prev:(16)
 
 // The merged size written and the rover kept on a live block, split out of
@@ -20,8 +20,8 @@ merge_set(word h, word hz, word nx) {
   bset(h, hz + nz, 0);
   rover_fix(h, nx);
 } return void;
-given crt_heap_fixture4 ((import h0), 32, (import h1)):() then h0_word:(64)
-given crt_heap_fixture ((import h0), 10, (import h0)):() then h0_word:(74)
+given crt_heap_fixture4 ((import h0), 32, (import h1)):() then peek64((import h0)):(64)
+given crt_heap_fixture ((import h0), 10, (import h0)):() then peek64((import h0)):(74)
 
 // A rover standing on the block that was just absorbed would point into the
 // middle of its neighbour; move it to the block that now holds it.

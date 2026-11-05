@@ -34,6 +34,6 @@ heap_init2(word a) {
   init_rest((import crt_heap) + 16, a, 0);
 } return void;
 given crt_heap_fixture {
-  (32):() then h0_word:(32) then h0_prev:(0)
-  (64):() then h0_word:(64) then h0_prev:(0) then rover_off:(16) then sent_off:(80)
+  (32):() then peek64((import h0)):(32) then h0_prev:(0)
+  (64):() then peek64((import h0)):(64) then h0_prev:(0) then rover_off:(16) then sent_off:(80)
 }

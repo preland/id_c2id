@@ -33,6 +33,6 @@ walk_halt() {
   do_return2(c, 0 - 1);
 } return void;
 given walk_ast_fixture {
-  ():() then (import bkind)[0]:("end") then (import bex)[0]:(-1) then cur_blk:(1)
+  ():() then (import bkind)[0]:("end") then (import bex)[0]:(-1) then cur_state:("blk 1")
   ():() then len((import bkind)):(2)
 }

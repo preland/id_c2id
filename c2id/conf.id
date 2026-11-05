@@ -173,7 +173,7 @@ string[] ce_mul_ops = ["*", "/", "%"];
 int[] space_codes = [32, 9, 10, 13];
 int[] exp_codes = [101, 69, 112, 80];
 
-// The cells of stdty that call sites name (ty_std in emit/gen/txt/ty/std/signedness.id): long, unsigned long and
+// The cells of stdty that call sites name (read as stdty[...] inline): long, unsigned long and
 // char *. fl_double and fl_float are the slots of fltys that ty_fltys_at reads (emit/gen/txt/ty/fl/pair.id).
 int std_long = 2;
 int std_ulong = 3;

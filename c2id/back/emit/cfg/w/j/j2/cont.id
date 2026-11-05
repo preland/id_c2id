@@ -1,5 +1,5 @@
 // Split out of do_return and do_goto: a call may not be an argument to a
-// call, and naming cur_blk()/a_of(id) (or s_of(id)) leaves no room in
+// call, and naming (import curb)[0]/a_of(id) (or s_of(id)) leaves no room in
 // either caller's own block for the terminator call, new_block and set_cur
 // too.
 do_return2(int c, int a) {
@@ -8,7 +8,7 @@ do_return2(int c, int a) {
   set_cur(n);
 } return void;
 given walk_ast_fixture {
-  (0, -1):() then (import bkind)[0]:("end") then (import bex)[0]:(-1) then cur_blk:(1)
+  (0, -1):() then (import bkind)[0]:("end") then (import bex)[0]:(-1) then (import curb)[0]:(1)
   (0, 5):() then (import bex)[0]:(5)
 }
 
@@ -18,6 +18,6 @@ do_goto2(int blk, string s) {
   set_cur(n);
 } return void;
 given walk_ast_fixture {
-  (0, "lbl"):() then (import bkind)[0]:("jmp") then (import bsa)[0]:(-1) then cur_blk:(1)
-  (0, "xyz"):() then (import bsa)[0]:(-1) then cur_blk:(1)
+  (0, "lbl"):() then (import bkind)[0]:("jmp") then (import bsa)[0]:(-1) then (import curb)[0]:(1)
+  (0, "xyz"):() then (import bsa)[0]:(-1) then (import curb)[0]:(1)
 }

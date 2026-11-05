@@ -10,8 +10,8 @@ split_blk(word h, word need) {
   }
 } return void;
 given crt_heap_fixture {
-  ((import h0), 32):() then h0_word:(32)
-  ((import h0), 64):() then h0_word:(64)
+  ((import h0), 32):() then peek64((import h0)):(32)
+  ((import h0), 64):() then peek64((import h0)):(64)
 }
 
 re_min(word a, word b) {

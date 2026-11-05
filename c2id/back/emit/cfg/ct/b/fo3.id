@@ -1,10 +1,10 @@
 fo_step(int id, int nxt, int stp) {
-  int c0 = cur_blk();
+  int c0 = (import curb)[0];
   set_cur(stp);
   int b = (import nb)[id];
 } chain (int id, int nxt, int stp) {
   fo_incr(b, stp);
-  int c = cur_blk();
+  int c = (import curb)[0];
   term_jmp(c, nxt);
 } chain (int id, int nxt, int stp) {
   set_cur(c0);

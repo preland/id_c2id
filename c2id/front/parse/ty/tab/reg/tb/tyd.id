@@ -15,8 +15,8 @@ ty_add(string name, int ty) {
   push((import tyids), ty);
 } return void;
 given ty_setup {
-  ("foo", 5):() then check_foo_ty:(5)
-  ("bar", 9):() then check_foo_ty:(-1)
+  ("foo", 5):() then ty_find("foo"):(5)
+  ("bar", 9):() then ty_find("foo"):(-1)
 }
 
 // the type node registered for `name`, or -1

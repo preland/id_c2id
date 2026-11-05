@@ -4,8 +4,8 @@ wh_end(int id, int nxt, int blk, int alt) {
   wh_end2(nxt, alt, l);
 } return void;
 given loop_pushed_fixture {
-  ((import wid), 0, 1, 2):() then cur_blk:(2) then calls loop_close:[1]
-  ((import wid), 0, 3, 4):() then cur_blk:(4)
+  ((import wid), 0, 1, 2):() then (import curb)[0]:(2) then calls loop_close:[1]
+  ((import wid), 0, 3, 4):() then (import curb)[0]:(4)
 }
 
 // `do B while (c)`:

@@ -1,5 +1,5 @@
 // Split out of do_for and fo_cond: a call may not be an argument to a call,
-// and naming l_of(id) or cur_blk() leaves no room in their own block for
+// and naming l_of(id) or (import curb)[0] leaves no room in their own block for
 // the call that needed the name.
 do_for2(int id) {
   int nxt = new_block();

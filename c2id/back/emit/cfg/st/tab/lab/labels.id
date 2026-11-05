@@ -12,8 +12,8 @@ lab_add(string name, int blk) {
   set_cur(blk);
 } return void;
 given cfg_init {
-  ("L1", 2):() then cur_blk:(2)
-  ("L2", 5):() then cur_blk:(5)
+  ("L1", 2):() then (import curb)[0]:(2)
+  ("L2", 5):() then (import curb)[0]:(5)
 }
 
 // The block a label names, or -1 if it has not been seen yet.

@@ -3,8 +3,8 @@ case_add(int a, int blk) {
   push((import casb), blk);
   set_cur(blk);
 } return void;
-given cfg_init (5, 2):() then len((import casv)):(1) then cur_blk:(2)
-given case_ready_fixture (9, 3):() then len((import casv)):(3) then cur_blk:(3)
+given cfg_init (5, 2):() then len((import casv)):(1) then (import curb)[0]:(2)
+given case_ready_fixture (9, 3):() then len((import casv)):(3) then (import curb)[0]:(3)
 
 pop_case() {
   pop((import casv));

@@ -12,7 +12,7 @@ item_reset() {
 given boot_a {
   given boot_b given integer_list_set((import statk), 0, 1) ():() then (import statk):([0])
   given boot_b given integer_list_set((import usedk), 0, 1) ():() then (import usedk):([0])
-  given boot_b given lname_add("a") ():() then len((import lnames)):(0)
+  given boot_b given list_string_insert((import lnames), 0, "a") ():() then len((import lnames)):(0)
   given boot_b given ty_add("t", 3) ():() then (import itm0):([0, 1])
 }
 

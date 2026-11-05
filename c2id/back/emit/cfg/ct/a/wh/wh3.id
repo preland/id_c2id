@@ -4,8 +4,8 @@ dw_body(int id, int blk, int nxt, int alt) {
   dw_end(id, blk, nxt, alt);
 } return void;
 given dowhile_ast_fixture {
-  ((import did), 0, 1, 2):() then (import bkind)[0]:("jmp") then (import bsa)[0]:(1) then cur_blk:(2)
-  ((import did), 0, 3, 4):() then (import bsa)[0]:(3) then cur_blk:(4)
+  ((import did), 0, 1, 2):() then (import bkind)[0]:("jmp") then (import bsa)[0]:(1) then (import curb)[0]:(2)
+  ((import did), 0, 3, 4):() then (import bsa)[0]:(3) then (import curb)[0]:(4)
 }
 
 // The condition block is terminated last, once the body's entry block number
@@ -16,8 +16,8 @@ dw_end(int id, int blk, int nxt, int alt) {
   dw_end_cont(id, blk, nxt, alt);
 } return void;
 given loop_pushed_fixture {
-  ((import did), 0, 1, 2):() then (import bkind)[0]:("jmp") then (import bsa)[0]:(1) then cur_blk:(2)
-  ((import did), 0, 3, 4):() then (import bsa)[0]:(3) then cur_blk:(4)
+  ((import did), 0, 1, 2):() then (import bkind)[0]:("jmp") then (import bsa)[0]:(1) then (import curb)[0]:(2)
+  ((import did), 0, 3, 4):() then (import bsa)[0]:(3) then (import curb)[0]:(4)
 }
 
 dw_end_cont(int id, int blk, int nxt, int alt) {

@@ -1,13 +1,4 @@
-// What the cell ldz holds: its significand word, and its sign and exponent word.
-ld_zm() {
-  word lxp = (import ldz);
-  word lxr = peek64(lxp);
-} return word lxr;
-given ld_cells {
-  given ld_cset((import ldz), 5, 6) ():(5)
-  given ld_cset((import ldz), -3, 6) ():(-3)
-}
-
+// What the cell ldz holds in its sign and exponent word.
 ld_zs() {
   word lxp = (import ldz);
   word lxr = peek64(lxp + 8);

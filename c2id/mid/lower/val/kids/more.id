@@ -21,5 +21,5 @@ lower_comma(int e) {
 } return int r;
 given low_fix {
   (15):(7) then (import bstmt)[0]:([19])
-  given integer_list_set((import na), 15, 9) (15):(7) then len((import bkind)):(4) then cur_blk:(3)
+  given integer_list_set((import na), 15, 9) (15):(7) then len((import bkind)):(4) then (import curb)[0]:(3)
 }

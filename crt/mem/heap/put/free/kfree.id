@@ -15,8 +15,8 @@ free_at(word h) {
   bset(h, hz, 0);
   coal_both(h);
 } return void;
-given crt_heap_fixture ((import h0)):() then h0_word:(64) then calls coal_both:[1]
-given crt_heap_fixture4 ((import h0)):() then h0_word:(64) then calls coal_both:[1]
+given crt_heap_fixture ((import h0)):() then peek64((import h0)):(64) then calls coal_both:[1]
+given crt_heap_fixture4 ((import h0)):() then peek64((import h0)):(64) then calls coal_both:[1]
 
 // The rover moves to the freed block, then both directions are merged. Split
 // out of free_at so its block stays under the three-action limit.

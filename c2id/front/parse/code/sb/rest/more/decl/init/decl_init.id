@@ -32,7 +32,7 @@ decl_leaf(int[] pos, int b, string name) {
   int b2 = complete_arr(b, a);
   int id = newleaf("decl", a, b2, name, "");
 } chain (int[] pos, int b, string name) {
-  lname_add(name);
+  push((import lnames), name);
 } return int id;
 given boot_a {
   given ty_setup given lexfix stdin ";" ([0], 0, "x"):(0) then (import lnames):(["x"])

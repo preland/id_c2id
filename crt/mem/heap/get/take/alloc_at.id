@@ -20,6 +20,6 @@ take_at(word h, word need) {
   bset(h, sz, 1);
 } return void;
 given crt_heap_fixture {
-  ((import h0), 32):() then h0_word:(33)
-  ((import h0), 64):() then h0_word:(65)
+  ((import h0), 32):() then peek64((import h0)):(33)
+  ((import h0), 64):() then peek64((import h0)):(65)
 }

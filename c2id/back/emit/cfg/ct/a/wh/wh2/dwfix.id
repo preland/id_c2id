@@ -13,4 +13,4 @@ dowhile_ast_fixture() {
   export int did = newnode("dowhile", c2, 0, "", "", empty, empty);
 } return void;
 ():() then len((import bkind)):(6)
-():() then cur_blk:(0)
+():() then (import curb)[0]:(0)

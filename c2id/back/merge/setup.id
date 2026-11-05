@@ -40,8 +40,8 @@ mg_setup_c() {
   export string[] mgzx = [];
 } return void;
 given mg_setup {
-  ():() then hash_map_count((import mgzc)):(0)
-  ():() then hash_map_count((import mgznc)):(0)
+  ():() then (import mgzc)[0]:(0)
+  ():() then (import mgznc)[0]:(0)
   ():() then (import mgzp)[0]:("blk")
   ():() then (import mgzp)[1]:("lv")
   ():() then len((import mgzx)):(0)

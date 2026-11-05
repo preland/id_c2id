@@ -7,7 +7,7 @@ init_cfg2() {
   export int[] bex = [];
   export int[] curb = [0];
 } return void export curb;
-():() then cur_blk:(0)
+():() then (import curb)[0]:(0)
 ():() then len((import bsb)):(0)
 ():() then eprints:("")
 

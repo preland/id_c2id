@@ -36,7 +36,7 @@ given txt_fixture {
 ety9(int id) {
   int ty = 0;
   if((import nk)[id] == "sizeof") {
-    ty = ty_std((import std_ulong));
+    ty = (import stdty)[(import std_ulong)];
   } else {
     ty = ety10(id);
   }

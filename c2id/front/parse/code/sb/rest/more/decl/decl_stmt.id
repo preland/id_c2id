@@ -13,7 +13,7 @@ parse_decl_stmt(int[] pos) {
 } chain (int[] pos) {
   int id = newlist("block", 0, 0, "", l);
   mark_static(l, st0);
-  cl_end();
+  string_list_set((import clsp), 0, "");
 } return int id;
 given boot_a {
   given ty_setup given lexfix stdin "int x;" ([0]):(2) then calls one_decl:[1]

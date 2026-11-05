@@ -6,7 +6,7 @@ do_label(int id) {
   do_label_cont(id, cur, blk);
 } return void;
 given walk_ast_fixture {
-  (2):() then (import bkind)[0]:("jmp") then (import bsa)[0]:(1) then cur_blk:(1)
+  (2):() then (import bkind)[0]:("jmp") then (import bsa)[0]:(1) then cur_state:("blk 1")
   (1):() then (import labb)[0]:(1) then (import lbls)[0]:("lbl")
   (2):() then calls lab_add:[1]
 }
@@ -30,7 +30,7 @@ do_case(int id) {
   do_case2(id, blk, c);
 } return void;
 given walk_ast_fixture {
-  (6):() then (import bkind)[0]:("jmp") then (import bsa)[0]:(1) then cur_blk:(1)
+  (6):() then (import bkind)[0]:("jmp") then (import bsa)[0]:(1) then cur_state:("blk 1")
   (6):() then (import casv)[0]:(3) then (import casb)[0]:(1)
   (6):() then calls case_add:[1]
 }

@@ -28,11 +28,11 @@ ifs_cond(int id, int nxt, int alt) {
   ifs_cond2(id, nxt, alt, blk, a);
 } return void;
 given walk_ast_fixture {
-  ((import wifid), 0, 0):() then (import bkind)[0]:("jmp") then (import bsa)[0]:(1) then cur_blk:(1)
+  ((import wifid), 0, 0):() then (import bkind)[0]:("jmp") then (import bsa)[0]:(1) then cur_state:("blk 1")
   ((import wifid), 0, 0):() then len((import bkind)):(2)
 }
 
-// cur_blk() is read *after* the branch is walked: the branch may have ended
+// (import curb)[0] is read *after* the branch is walked: the branch may have ended
 // somewhere else entirely (a nested if, a loop, a return), and it is that
 // block, not the branch's entry, that has to reach the join.
 ifs_then(int id, int alt) {
@@ -41,6 +41,6 @@ ifs_then(int id, int alt) {
   ifs_then2(id, alt);
 } return void;
 given walk_ast_fixture {
-  ((import wifid), 0):() then (import bkind)[0]:("jmp") then (import bsa)[0]:(1) then cur_blk:(1)
+  ((import wifid), 0):() then (import bkind)[0]:("jmp") then (import bsa)[0]:(1) then cur_state:("blk 1")
   ((import wifid), 0):() then len((import bkind)):(2)
 }

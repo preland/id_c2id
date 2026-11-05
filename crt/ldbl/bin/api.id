@@ -17,12 +17,12 @@ cld_arith(word lxo, word lxd, word lxa, word lxb) {
   ld_put(lxd, lqr);
 } return word lxd;
 given ld_cells {
-  (0, (import ldz), (import ldx), (import ldy)):((import ldz)) then ld_zm:(-9223372036854775808) then ld_zs:(49150)
-  (0, (import ldz), (import ldx), (import ldx)):((import ldz)) then ld_zm:(-4611686018427387904) then ld_zs:(16384)
-  (1, (import ldz), (import ldx), (import ldy)):((import ldz)) then ld_zm:(-2305843009213693952) then ld_zs:(16384)
-  (1, (import ldz), (import ldy), (import ldx)):((import ldz)) then ld_zm:(-2305843009213693952) then ld_zs:(49152)
-  (2, (import ldz), (import ldx), (import ldy)):((import ldz)) then ld_zm:(-4611686018427387904) then ld_zs:(49152)
-  (2, (import ldz), (import ldx), (import ldx)):((import ldz)) then ld_zm:(-8070450532247928832) then ld_zs:(16384)
-  (3, (import ldz), (import ldx), (import ldy)):((import ldz)) then ld_zm:(-4611686018427387904) then ld_zs:(49150)
-  (3, (import ldz), (import ldx), (import ldx)):((import ldz)) then ld_zm:(-9223372036854775808) then ld_zs:(16383)
+  (0, (import ldz), (import ldx), (import ldy)):((import ldz)) then peek64((import ldz)):(-9223372036854775808) then ld_zs:(49150)
+  (0, (import ldz), (import ldx), (import ldx)):((import ldz)) then peek64((import ldz)):(-4611686018427387904) then ld_zs:(16384)
+  (1, (import ldz), (import ldx), (import ldy)):((import ldz)) then peek64((import ldz)):(-2305843009213693952) then ld_zs:(16384)
+  (1, (import ldz), (import ldy), (import ldx)):((import ldz)) then peek64((import ldz)):(-2305843009213693952) then ld_zs:(49152)
+  (2, (import ldz), (import ldx), (import ldy)):((import ldz)) then peek64((import ldz)):(-4611686018427387904) then ld_zs:(49152)
+  (2, (import ldz), (import ldx), (import ldx)):((import ldz)) then peek64((import ldz)):(-8070450532247928832) then ld_zs:(16384)
+  (3, (import ldz), (import ldx), (import ldy)):((import ldz)) then peek64((import ldz)):(-4611686018427387904) then ld_zs:(49150)
+  (3, (import ldz), (import ldx), (import ldx)):((import ldz)) then peek64((import ldz)):(-9223372036854775808) then ld_zs:(16383)
 }

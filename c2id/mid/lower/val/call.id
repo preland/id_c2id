@@ -23,7 +23,7 @@ hoist_call(int e) {
 } return int r;
 given low_fix {
   (17):(19) then len((import bkind)):(2) then (import bstmt)[0]:([21])
-  (17):(19) then cur_blk:(1)
+  (17):(19) then (import curb)[0]:(1)
 }
 
 // A call with a value goes into a temporary that stands for it; a void one has

@@ -31,4 +31,4 @@ walk_ast_fixture() {
   integer_list_set((import na), wswid, wsub);
 } return void;
 ():() then len((import bkind)):(1)
-():() then cur_blk:(0)
+():() then (import curb)[0]:(0)

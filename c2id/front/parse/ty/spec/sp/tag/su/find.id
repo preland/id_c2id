@@ -12,11 +12,3 @@ typedef_x_fix() {
 } return void;
 ():() then calls ty_add:("foo", 5)
 ():() then calls ty_setup:()
-
-// The node registered for "foo" specifically, for ty_add's own cases (a
-// zero-argument witness of what a literal-argument push actually left).
-check_foo_ty() {
-  int r = ty_find("foo");
-} return int r;
-given ty_setup ():(-1)
-given typedef_x_fix ():(5)

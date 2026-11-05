@@ -41,7 +41,7 @@ given low_fix {
 
 jmp_split(int cn, int rb) {
   effect_stmt(cn);
-  int c = cur_blk();
+  int c = (import curb)[0];
   term_jmp(c, rb);
 } chain (int cn, int rb) {
   set_cur(rb);

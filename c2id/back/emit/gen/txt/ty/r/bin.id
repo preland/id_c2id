@@ -36,7 +36,7 @@ given txt_fixture {
 bin_ty3(int id) {
   int ty = pair_uty(id);
   if(is_ptr_kids(id, 1) == 1) {
-    ty = ty_std((import std_long));
+    ty = (import stdty)[(import std_long)];
   }
 } return int ty;
 given txt_fixture {

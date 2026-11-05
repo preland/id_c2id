@@ -1,5 +1,5 @@
 // Split out of do_while and wh_run: a call may not be an argument to a
-// call, and naming cur_blk() or a_of(id) leaves no room in their own block
+// call, and naming (import curb)[0] or a_of(id) leaves no room in their own block
 // for the call that needed the name.
 do_while2(int id, int nxt, int blk) {
   term_jmp(blk, nxt);
@@ -15,8 +15,8 @@ wh_run2(int id, int nxt, int blk, int alt) {
   wh_end(id, nxt, blk, alt);
 } return void;
 given while_ast_fixture {
-  ((import wid), 0, 1, 2):() then (import bkind)[1]:("jmp") then (import bsa)[1]:(0) then cur_blk:(2)
-  ((import wid), 3, 2, 1):() then (import bsa)[2]:(3) then cur_blk:(1)
+  ((import wid), 0, 1, 2):() then (import bkind)[1]:("jmp") then (import bsa)[1]:(0) then (import curb)[0]:(2)
+  ((import wid), 3, 2, 1):() then (import bsa)[2]:(3) then (import curb)[0]:(1)
   ((import wid), 0, 1, 2):() then calls push_loop:[1] then calls loop_close:[1]
   ((import wid), 3, 1, 2):() then calls wh_end:[1]
 }

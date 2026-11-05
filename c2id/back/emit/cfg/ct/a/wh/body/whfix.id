@@ -26,4 +26,4 @@ while_ast_fixture() {
   new_block();
 } return void;
 ():() then len((import bkind)):(6)
-():() then cur_blk:(0)
+():() then (import curb)[0]:(0)

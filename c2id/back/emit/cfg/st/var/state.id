@@ -22,7 +22,7 @@ cfg_init() {
   init_cfg2();
   cfg_init2();
 } return void;
-():() then cfg_nblocks:(0)
+():() then len((import bkind)):(0)
 ():() then len((import casv)):(0)
 ():() then calls cfg_init2:[1]
 
