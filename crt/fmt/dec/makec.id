@@ -1,9 +1,6 @@
 // The number of digits after the decimal point that fd_apply produced.
 fd_k(int fdi) {
-  int fdk = 0;
-  if(fdi < 0) {
-    fdk = 0 - fdi;
-  }
+  int fdk = fixed_point_maximum(0, 0 - fdi);
 } return int fdk;
 (-3):(3)
 (4):(0)
