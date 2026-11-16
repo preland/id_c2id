@@ -6,6 +6,9 @@
 //           out of the source -- the type of an integer literal, of a string
 //           literal, of sizeof. Built once, so that ex_ty can hand back a
 //           node id without allocating one per call.
+//           The numbers live in conf.id as std_long, std_ulong and std_charp; call
+//           sites read stdty with those names. Cell 1 (unsigned int) is read
+//           inline by num_uty.
 //   lvtys   the C type of each local, running parallel to emit/fr's
 //           lvnames / lvoff / lvwid. fr records where a local lives and how
 //           wide it is, which is all a frame needs; it does not record

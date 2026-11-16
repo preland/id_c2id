@@ -1,3 +1,0 @@
-// The standard types, by name: call sites read stdty with std_long, std_ulong or std_charp from conf.id, so the
-// number has one place and a name. An earlier version had one function per cell (ty_long, ty_ulong, ty_charp),
-// which were literal-only duplicates of one another (E0407). Cell 1 (unsigned int) is read inline by num_uty.
