@@ -11,8 +11,8 @@ ce_name2(int[] pos) {
     v = ce_skip(pos);
   }
 } return int v;
-given ty_setup given lexfix stdin "foo" ([0]):(0) then calls ce_ident:([1])
-given lexfix stdin ")" ([0]):(0) then calls ce_skip:([1])
+given ty_setup given lexfix stdin "foo" ([0]):(0) then calls ce_ident:([0])
+given lexfix stdin ")" ([0]):(0) then calls ce_skip:([0])
 
 ce_ident(int[] pos) {
   string s = cur_text(pos);

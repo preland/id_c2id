@@ -9,8 +9,8 @@ lit_esc(string raw, string[] acc, int i) {
 } chain (string raw, string[] acc, int i) {
   lit_code(acc, v);
 } return int j;
-("\"a\\nb\"", ["\"a"], 2):(4) then calls lit_code:(["\"a\" + chr(10) + \""], 10)
-("\"\\x41\"", ["\""], 1):(5) then calls lit_code:(["\"\" + chr(65) + \""], 65)
+("\"a\\nb\"", ["\"a"], 2):(4) then calls lit_code:(["\"a"], 10)
+("\"\\x41\"", ["\""], 1):(5) then calls lit_code:(["\""], 65)
 
 lit_code(string[] acc, int v) {
   string piece = acc[0] + chr(34) + " + chr(" + v + ") + " + chr(34);

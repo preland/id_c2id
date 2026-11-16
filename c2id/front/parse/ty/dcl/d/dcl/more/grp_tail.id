@@ -19,7 +19,7 @@ grp_rewind(int[] pos, int i, int r) {
 } return int r2;
 given boot_a {
   given ty_setup given lexfix stdin "* x )" ([3], 0, 0):(0) then calls newleaf:("ptr", 0, 0, "", "")
-  given ty_setup given lexfix stdin "x )" ([2], 0, 0):(0) then calls grp_inner:([2], 0, 2)
+  given ty_setup given lexfix stdin "x )" ([2], 0, 0):(0) then calls grp_inner:([0], 0, 2)
 }
 
 grp_inner(int[] pos, int inner, int n) {

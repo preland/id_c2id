@@ -10,7 +10,7 @@ dcl_group(int[] pos, int inner) {
   int r = grp_suffix(pos, inner, i);
 } return int r;
 given boot_a {
-  given ty_setup given lexfix stdin "( x )" ([0], 0):(0) then calls dcl_group_open:([3])
+  given ty_setup given lexfix stdin "( x )" ([0], 0):(0) then calls dcl_group_open:([0])
   given ty_setup given lexfix stdin "( * x )" ([0], 0):(0) then calls newleaf:("ptr", 0, 0, "", "")
 }
 

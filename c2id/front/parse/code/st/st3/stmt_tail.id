@@ -7,8 +7,8 @@ parse_stmt10(int[] pos) {
   }
 } return int id;
 given boot_a {
-  given lexfix stdin "continue;" ([0]):(0) then calls parse_jump:([2], "continue")
-  given lexfix stdin ";" ([0]):(0) then calls leaf_after:([1], "block", "")
+  given lexfix stdin "continue;" ([0]):(0) then calls parse_jump:([0], "continue")
+  given lexfix stdin ";" ([0]):(0) then calls leaf_after:([0], "block", "")
 }
 
 parse_stmt11(int[] pos) {
@@ -21,7 +21,7 @@ parse_stmt11(int[] pos) {
 } return int id;
 given boot_a {
   given lexfix stdin "case 1:" ([0]):(1) then calls parse_case:[1]
-  given lexfix stdin ";" ([0]):(0) then calls leaf_after:([1], "block", "")
+  given lexfix stdin ";" ([0]):(0) then calls leaf_after:([0], "block", "")
 }
 
 parse_stmt12(int[] pos) {
@@ -34,5 +34,5 @@ parse_stmt12(int[] pos) {
 } return int id;
 given boot_a {
   given lexfix stdin "default:" ([0]):(0) then calls parse_default:[1]
-  given lexfix stdin ";" ([0]):(0) then calls leaf_after:([1], "block", "")
+  given lexfix stdin ";" ([0]):(0) then calls leaf_after:([0], "block", "")
 }

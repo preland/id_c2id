@@ -24,7 +24,7 @@ dcl_direct(int[] pos, int inner) {
 } return int r;
 given boot_a {
   given ty_setup given lexfix stdin "x" ([0], 0):(0)
-  given ty_setup given lexfix stdin "( x )" ([0], 0):(0) then calls dcl_group_open:([3])
+  given ty_setup given lexfix stdin "( x )" ([0], 0):(0) then calls dcl_group_open:([0])
 }
 
 // The name is recorded *after* the suffixes, because a function suffix parses
